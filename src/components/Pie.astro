@@ -1,0 +1,16 @@
+---
+// A pie on its plate with whichever details the page needs
+import Plate from './Plate.astro';
+import { bakerOf, meetupOf } from '../lib/site.js';
+const { pie, as: Heading = 'h3', result = '', award = '', meetup = false, baker = false, description = false, sizes, ...rest } = Astro.props;
+---
+<article class="pie" {...rest}>
+  <Plate pie={pie} sizes={sizes} />
+  {result && <p class="result">{result}</p>}
+  <Heading>{pie.name}</Heading>
+  {meetup && <p class="links"><a class="meetup" href={meetupOf(pie).href}>{meetupOf(pie).theme}</a></p>}
+  {baker && <p class="links"><a href={bakerOf(pie).href}>{pie.baker}</a></p>}
+  {award && <p class="result">{award}</p>}
+  {description && <p>{pie.description}</p>}
+  {pie.recipe && <a class="read" href={pie.recipe}>Read the recipe<span class="sr-only"> for {pie.name}</span></a>}
+</article>

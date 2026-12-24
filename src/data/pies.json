@@ -1,0 +1,682 @@
+[
+  {
+    "id": "01-ben-key-lime",
+    "meetup": 1,
+    "baker": "Ben Greenwald",
+    "pie": "Key Lime",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "01-boris-blueberry",
+    "meetup": 1,
+    "baker": "Boris Yuditskiy",
+    "pie": "Blueberry",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "01-doug-key-lime",
+    "meetup": 1,
+    "baker": "Doug Sutton",
+    "pie": "Key Lime",
+    "homemadeCrust": false,
+    "glutenFree": true
+  },
+  {
+    "id": "01-nikos-apricot-blueberry-cherry",
+    "meetup": 1,
+    "baker": "Nikos Fytilis",
+    "pie": "Apricot Blueberry Cherry",
+    "homemadeCrust": false,
+    "glutenFree": false
+  },
+  {
+    "id": "01-rob-chocolate-bourbon-pecan",
+    "meetup": 1,
+    "baker": "Rob Greenwald",
+    "pie": "Chocolate Bourbon Pecan",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "01-scott-blueberry",
+    "meetup": 1,
+    "baker": "Scott Curtis",
+    "pie": "Blueberry",
+    "homemadeCrust": false,
+    "glutenFree": false
+  },
+  {
+    "id": "02-ben-spinach-goat-cheese-sundried-tomato-quiche",
+    "meetup": 2,
+    "baker": "Ben Greenwald",
+    "pie": "Spinach Goat Cheese Sundried Tomato Quiche",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "02-boris-mixed-berry-ginger",
+    "meetup": 2,
+    "baker": "Boris Yuditskiy",
+    "pie": "Mixed Berry Ginger",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "02-dallas-tomato-pie",
+    "meetup": 2,
+    "baker": "Dallas Mellott",
+    "pie": "Tomato Pie",
+    "homemadeCrust": false,
+    "glutenFree": false
+  },
+  {
+    "id": "02-dan-minced-fruit",
+    "meetup": 2,
+    "baker": "Dan Baer",
+    "pie": "Minced Fruit",
+    "homemadeCrust": false,
+    "glutenFree": false
+  },
+  {
+    "id": "02-doug-sour-cream-pear",
+    "meetup": 2,
+    "baker": "Doug Sutton",
+    "pie": "Sour Cream Pear",
+    "homemadeCrust": false,
+    "glutenFree": true
+  },
+  {
+    "id": "02-nikos-spanakopita",
+    "meetup": 2,
+    "baker": "Nikos Fytilis",
+    "pie": "Spanakopita",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "02-pat-pecan",
+    "meetup": 2,
+    "baker": "Pat Strickler",
+    "pie": "Pecan",
+    "homemadeCrust": false,
+    "glutenFree": false
+  },
+  {
+    "id": "02-rob-eggplant-tomato",
+    "meetup": 2,
+    "baker": "Rob Greenwald",
+    "pie": "Eggplant Tomato",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "02-ryan-beef-hand-pies",
+    "meetup": 2,
+    "baker": "Ryan Harrington",
+    "pie": "Beef Hand Pies",
+    "homemadeCrust": false,
+    "glutenFree": false
+  },
+  {
+    "id": "02-scott-spinach-ricotta-torte",
+    "meetup": 2,
+    "baker": "Scott Curtis",
+    "pie": "Spinach Ricotta Torte",
+    "homemadeCrust": false,
+    "glutenFree": false
+  },
+  {
+    "id": "03-ben-bees-knees",
+    "meetup": 3,
+    "baker": "Ben Greenwald",
+    "pie": "Bees Knees",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "03-boris-piroshki-hand-pies",
+    "meetup": 3,
+    "baker": "Boris Yuditskiy",
+    "pie": "Piroshki Hand Pies",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "03-dallas-blueberry-lemon-chia",
+    "meetup": 3,
+    "baker": "Dallas Mellott",
+    "pie": "Blueberry Lemon Chia",
+    "homemadeCrust": false,
+    "glutenFree": true
+  },
+  {
+    "id": "03-dan-blueberry",
+    "meetup": 3,
+    "baker": "Dan Baer",
+    "pie": "Blueberry",
+    "homemadeCrust": false,
+    "glutenFree": false
+  },
+  {
+    "id": "03-doug-bbq-pork",
+    "meetup": 3,
+    "baker": "Doug Sutton",
+    "pie": "BBQ Pork",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "03-nikos-orange",
+    "meetup": 3,
+    "baker": "Nikos Fytilis",
+    "pie": "Orange",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "03-pat-peanut-butter-oreo",
+    "meetup": 3,
+    "baker": "Pat Strickler",
+    "pie": "Peanut Butter Oreo",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "03-rob-dark-chocolate-shoofly",
+    "meetup": 3,
+    "baker": "Rob Greenwald",
+    "pie": "Dark Chocolate Shoofly",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "03-ryan-chocolate-peanut-butter",
+    "meetup": 3,
+    "baker": "Ryan Harrington",
+    "pie": "Chocolate Peanut Butter",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "03-scott-apple-nut-date",
+    "meetup": 3,
+    "baker": "Scott Curtis",
+    "pie": "Apple Nut Date",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "04-ben-tex-mex",
+    "meetup": 4,
+    "baker": "Ben Greenwald",
+    "pie": "Tex Mex",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "04-boris-desperation",
+    "meetup": 4,
+    "baker": "Boris Yuditskiy",
+    "pie": "Desperation",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "04-dan-onion",
+    "meetup": 4,
+    "baker": "Dan Baer",
+    "pie": "Onion",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "04-doug-smores",
+    "meetup": 4,
+    "baker": "Doug Sutton",
+    "pie": "S'mores",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "04-rob-lemon-pistachio",
+    "meetup": 4,
+    "baker": "Rob Greenwald",
+    "pie": "Lemon Pistachio",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "04-ryan-peach-salad",
+    "meetup": 4,
+    "baker": "Ryan Harrington",
+    "pie": "Peach Salad",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "04-scott-american-flag",
+    "meetup": 4,
+    "baker": "Scott Curtis",
+    "pie": "American Flag",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "05-ben-balsamic-mushroom-caramelized-onion-fig",
+    "meetup": 5,
+    "baker": "Ben Greenwald",
+    "pie": "Balsamic Mushroom Caramelized Onion Fig",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "05-boris-tomato-pie",
+    "meetup": 5,
+    "baker": "Boris Yuditskiy",
+    "pie": "Tomato Pie",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "05-dan-banoffee",
+    "meetup": 5,
+    "baker": "Dan Baer",
+    "pie": "Banoffee",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "05-pat-savory-pumpkin",
+    "meetup": 5,
+    "baker": "Pat Strickler",
+    "pie": "Savory Pumpkin",
+    "homemadeCrust": false,
+    "glutenFree": false
+  },
+  {
+    "id": "05-rob-blueberry-poptart",
+    "meetup": 5,
+    "baker": "Rob Greenwald",
+    "pie": "Blueberry Poptart",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "05-ryan-french-onion-soup",
+    "meetup": 5,
+    "baker": "Ryan Harrington",
+    "pie": "French Onion Soup",
+    "homemadeCrust": false,
+    "glutenFree": false
+  },
+  {
+    "id": "05-scott-chicken-pot-pie",
+    "meetup": 5,
+    "baker": "Scott Curtis",
+    "pie": "Chicken Pot Pie",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "06-ben-pear-ginger",
+    "meetup": 6,
+    "baker": "Ben Greenwald",
+    "pie": "Pear Ginger",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "06-boris-lemon-meringue",
+    "meetup": 6,
+    "baker": "Boris Yuditskiy",
+    "pie": "Lemon Meringue",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "06-dan-sweet-mexican-corn",
+    "meetup": 6,
+    "baker": "Dan Baer",
+    "pie": "Sweet Mexican Corn",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "06-doug-potato-pesto-pistachio",
+    "meetup": 6,
+    "baker": "Doug Sutton",
+    "pie": "Potato Pesto Pistachio",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "06-jordan-key-lime-2",
+    "meetup": 6,
+    "baker": "Jordan Keiffer",
+    "pie": "Key Lime (2)",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "06-nikos-christmas-cookie",
+    "meetup": 6,
+    "baker": "Nikos Fytilis",
+    "pie": "Christmas Cookie",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "06-nikos-chocolate-bonanza",
+    "meetup": 6,
+    "baker": "Nikos Fytilis",
+    "pie": "Chocolate Bonanza",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "06-pat-double-cheeseburger-gf",
+    "meetup": 6,
+    "baker": "Pat Strickler",
+    "pie": "Double Cheeseburger (GF)",
+    "homemadeCrust": false,
+    "glutenFree": true
+  },
+  {
+    "id": "06-rob-cheesy-orange-marmalade-tart",
+    "meetup": 6,
+    "baker": "Rob Greenwald",
+    "pie": "Cheesy Orange Marmalade Tart",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "06-ryan-raspberry-brownie-hand-pies",
+    "meetup": 6,
+    "baker": "Ryan Harrington",
+    "pie": "Raspberry Brownie Hand Pies",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "06-scott-spinach-leek-quiche",
+    "meetup": 6,
+    "baker": "Scott Curtis",
+    "pie": "Spinach Leek Quiche",
+    "homemadeCrust": false,
+    "glutenFree": true
+  },
+  {
+    "id": "07-ben-pemdas-quiche",
+    "meetup": 7,
+    "baker": "Ben Greenwald",
+    "pie": "PEMDAS Quiche",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "07-boris-tangelo-lime",
+    "meetup": 7,
+    "baker": "Boris Yuditskiy",
+    "pie": "Tangelo Lime",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "07-doug-bourbon-waffle",
+    "meetup": 7,
+    "baker": "Doug Sutton",
+    "pie": "Bourbon Waffle",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "07-jordan-beef-and-ale-hand-pies",
+    "meetup": 7,
+    "baker": "Jordan Keiffer",
+    "pie": "Beef & Ale Hand Pies",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "07-nikos-tahini-chocolate",
+    "meetup": 7,
+    "baker": "Nikos Fytilis",
+    "pie": "Tahini Chocolate",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "07-rob-newton-two-ways",
+    "meetup": 7,
+    "baker": "Rob Greenwald",
+    "pie": "Newton Two Ways",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "07-ryan-pepperoni-hot-honey",
+    "meetup": 7,
+    "baker": "Ryan Harrington",
+    "pie": "Pepperoni Hot Honey",
+    "homemadeCrust": false,
+    "glutenFree": false
+  },
+  {
+    "id": "08-ben-kedjenou-stew",
+    "meetup": 8,
+    "baker": "Ben Greenwald",
+    "pie": "Kedjenou Stew",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "08-boris-kok-samsa",
+    "meetup": 8,
+    "baker": "Boris Yuditskiy",
+    "pie": "K'ok Samsa",
+    "homemadeCrust": false,
+    "glutenFree": false
+  },
+  {
+    "id": "08-chris-chicken-pot-pie",
+    "meetup": 8,
+    "baker": "Chris Curtis",
+    "pie": "Chicken Pot Pie",
+    "homemadeCrust": false,
+    "glutenFree": false
+  },
+  {
+    "id": "08-doug-group-j",
+    "meetup": 8,
+    "baker": "Doug Sutton",
+    "pie": "Group J",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "08-jordan-panama-papaya",
+    "meetup": 8,
+    "baker": "Jordan Keiffer",
+    "pie": "Panama Papaya",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "08-rob-quindim",
+    "meetup": 8,
+    "baker": "Rob Greenwald",
+    "pie": "Quindim",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "08-ryan-mango-tart",
+    "meetup": 8,
+    "baker": "Ryan Harrington",
+    "pie": "Mango Tart",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "08-scott-cherry-almond-custard",
+    "meetup": 8,
+    "baker": "Scott Curtis",
+    "pie": "Cherry Almond Custard",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "09-ben-plumble",
+    "meetup": 9,
+    "baker": "Ben Greenwald",
+    "pie": "Plumble",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "09-boris-pikachu-empanadas",
+    "meetup": 9,
+    "baker": "Boris Yuditskiy",
+    "pie": "Pikachu Empanadas",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "09-chris-chocolate-hazelnut",
+    "meetup": 9,
+    "baker": "Chris Curtis",
+    "pie": "Chocolate Hazelnut",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "09-dan-eskimo",
+    "meetup": 9,
+    "baker": "Dan Baer",
+    "pie": "Eskimo",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "09-jordan-apple",
+    "meetup": 9,
+    "baker": "Jordan Keiffer",
+    "pie": "Apple",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "09-rob-corn-dog",
+    "meetup": 9,
+    "baker": "Rob Greenwald",
+    "pie": "Corn Dog",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "09-ryan-ube-yuzu",
+    "meetup": 9,
+    "baker": "Ryan Harrington",
+    "pie": "Ube Yuzu",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "09-scott-sweet-potato-shepherds",
+    "meetup": 9,
+    "baker": "Scott Curtis",
+    "pie": "Sweet Potato Shepherd's",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "10-ben-raspberry-lemon-rosemary",
+    "meetup": 10,
+    "baker": "Ben Greenwald",
+    "pie": "Raspberry Lemon Rosemary",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "10-boris-vatrushki",
+    "meetup": 10,
+    "baker": "Boris Yuditskiy",
+    "pie": "Vatrushki",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "10-chris-beef-wellington",
+    "meetup": 10,
+    "baker": "Chris Curtis",
+    "pie": "Beef Wellington",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "10-dan-pecan",
+    "meetup": 10,
+    "baker": "Dan Baer",
+    "pie": "Pecan",
+    "homemadeCrust": false,
+    "glutenFree": false
+  },
+  {
+    "id": "10-doug-key-lime",
+    "meetup": 10,
+    "baker": "Doug Sutton",
+    "pie": "Key Lime",
+    "homemadeCrust": false,
+    "glutenFree": false
+  },
+  {
+    "id": "10-gabriel-sun-and-moon",
+    "meetup": 10,
+    "baker": "Gabriel Pestre",
+    "pie": "Sun & Moon",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "10-gabriel-onion-shallot-ricotta",
+    "meetup": 10,
+    "baker": "Gabriel Pestre",
+    "pie": "Onion Shallot Ricotta",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "10-nikos-chocolate-pecan-cognac",
+    "meetup": 10,
+    "baker": "Nikos Fytilis",
+    "pie": "Chocolate Pecan Cognac",
+    "homemadeCrust": true,
+    "glutenFree": false
+  },
+  {
+    "id": "10-rob-gingerbread-candy-cane",
+    "meetup": 10,
+    "baker": "Rob Greenwald",
+    "pie": "Gingerbread Candy Cane",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "10-ryan-charcuterie-hand-pies",
+    "meetup": 10,
+    "baker": "Ryan Harrington",
+    "pie": "Charcuterie Hand Pies",
+    "homemadeCrust": true,
+    "glutenFree": true
+  },
+  {
+    "id": "10-scott-bullseye-cheese-pie",
+    "meetup": 10,
+    "baker": "Scott Curtis",
+    "pie": "Bullseye Cheese Pie",
+    "homemadeCrust": true,
+    "glutenFree": true
+  }
+]

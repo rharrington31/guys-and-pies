@@ -1,0 +1,29 @@
+---
+// The row of every baker or every meetup at the top of their pages
+import Plate from './Plate.astro';
+import { bakers, meetups } from '../lib/site.js';
+const { kind, current } = Astro.props;
+---
+<nav class:list={['strip', kind]} aria-label={kind === 'bakers' ? 'All bakers' : 'All meetups'}>
+  <ul>
+    {kind === 'bakers' && bakers.map((b) => (
+      <li><a href={b.href} aria-current={b.slug === current ? 'page' : undefined}><Plate pie={b.signature} sizes="60px" medal={false} decorative />{b.first}</a></li>
+    ))}
+    {kind === 'meetups' && meetups.map((m) => (
+      <li><a href={m.href} aria-current={m.slug === current ? 'page' : undefined}>{m.shortDate}<strong>{m.theme}</strong></a></li>
+    ))}
+  </ul>
+</nav>
+<script>
+  // On narrow screens, start with the current page centered in the strip
+  const list = document.querySelector<HTMLElement>('.strip ul');
+  const here = list?.querySelector('[aria-current]');
+  const center = () => {
+    if (!list || !here) return;
+    const a = list.getBoundingClientRect();
+    const b = here.getBoundingClientRect();
+    list.scrollLeft += b.left - a.left - (a.width - b.width) / 2;
+  };
+  center();
+  document.fonts.ready.then(center); // widths change once the fonts arrive
+</script>

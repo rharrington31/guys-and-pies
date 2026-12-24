@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import Medal from './Medal.astro';
+import { url } from '../lib/site.js';
+const { pie, sizes = '232px', medal = true, decorative = false, eager = false } = Astro.props;
+const winner = pie.place === 1;
+const alt = decorative ? '' : pie.photo ? `${pie.name} by ${pie.baker}` : `${pie.name}, drawing until a photo is added`;
+const loading = eager ? 'eager' : 'lazy';
+---
+<div class:list={['plate', { winner }]}>
+  <img class="rim" src={url(winner ? '/plate-winner.svg' : '/plate.svg')} alt="" width="232" height="232" loading={loading} />
+  {pie.photo
+    ? <Image class="photo" src={pie.photo} alt={alt} widths={[160, 320, 640]} sizes={sizes} loading={loading} />
+    : <img class="photo" src={url(`/pie-${pie.type}.svg`)} alt={alt} width="232" height="232" loading={loading} />}
+  {medal && pie.medal > 0 && <Medal place={pie.medal} />}
+</div>

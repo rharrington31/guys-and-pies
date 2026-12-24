@@ -1,0 +1,11 @@
+---
+import Medal from './Medal.astro';
+const { meetup: m } = Astro.props;
+---
+<a class="meetup-card" href={m.href} style={`--bg: ${m.bg}; --fg: ${m.fg}`}>
+  <div><span class="date">{m.shortDate}</span><h3>{m.theme}</h3></div>
+  <div class="win">
+    <Medal place={m.winner ? 1 : 0} />
+    <span>{m.winner ? <><strong>{m.winner.name}</strong><br />{m.winner.baker}</> : <><strong>Where it all started</strong><br />{m.pies.length} bakers, {m.pies.length} pies</>}</span>
+  </div>
+</a>

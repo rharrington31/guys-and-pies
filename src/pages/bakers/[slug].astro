@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import Strip from '../../components/Strip.astro';
+import Plate from '../../components/Plate.astro';
+import Pie from '../../components/Pie.astro';
+import Medal from '../../components/Medal.astro';
+import { bakers } from '../../lib/site.js';
+
+export function getStaticPaths() {
+  return bakers.map((b, i) => ({ params: { slug: b.slug }, props: { b, before: bakers.at(i - 1), after: bakers[(i + 1) % bakers.length] } }));
+}
+const { b, before, after } = Astro.props;
+const medals = [[1, 'first-place'], [2, 'second-place'], [3, 'third-place']]
+  .map(([place, words]) => ({ place, words, n: b.medals.filter((p) => p.medal === place).length }))
+  .filter((m) => m.n);
+const facts = [[b.pies.length, 'pies'], [b.crusts, 'homemade crusts'], [b.glutenFree, 'gluten-free'], [b.votes, b.votes === 1 ? 'first-choice vote' : 'first-choice votes']]
+  .filter(([n, words]) => n > 1 || (n === 1 && words === 'first-choice vote'));
+const medalWords = ['', 'World’s Best Pie', '2nd place', '3rd place'];
+---
+<Base title={b.name} description={`${b.name}: ${b.highlight}. Baking with Guys & Pies since ${b.since}.`}>
+  <Strip slot="strip" kind="bakers" current={b.slug} />
+  <section class="band" style={`background: ${b.band}; color: var(--cream)`}>
+    <h1>{b.name}</h1>
+    <p>{b.highlight}. Baking with us since {b.since}.</p>
+  </section>
+  <div class="content">
+    <section class="about section-gap">
+      <div class="lift-pie signature"><Plate pie={b.signature} sizes="(max-width: 760px) 70vw, 390px" eager /><p>{b.signature.name}</p></div>
+      <div>
+        <h2 class="section-title">Baking style</h2>
+        <p class="style">{b.style}</p>
+        <ul class="known" aria-label="Known for">{b.knownFor.map((k) => <li>{k}</li>)}</ul>
+        <div class="split">
+          {b.sweet > 0 && <span style={`flex-grow: ${b.sweet}; background: var(--brick)`}>{b.sweet} sweet</span>}
+          {b.savory > 0 && <span style={`flex-grow: ${b.savory}; background: var(--navy)`}>{b.savory} savory</span>}
+        </div>
+        <div class="facts">
+          {medals.map((m) => <div class="won"><Medal place={m.place} />{m.n} {m.words} {m.n === 1 ? 'pie' : 'pies'}</div>)}
+          {facts.map(([n, words]) => <div><strong>{n}</strong> {words}</div>)}
+        </div>
+        {b.quote && <blockquote>“{b.quote}”</blockquote>}
+      </div>
+    </section>
+    <section>
+      <h2 class="section-title">Every pie by {b.first}</h2>
+      {/* Baker pages show medals only. Other placings belong on meetup pages. */}
+      <div class="grid">{[...b.pies].reverse().map((p) => <Pie pie={p} meetup description award={medalWords[p.medal]} />)}</div>
+    </section>
+    <nav class="next-prev" aria-label="More bakers">
+      <a href={before.href}><small>Previous baker</small>{before.name}</a>
+      <a href={after.href}><small>Next baker</small>{after.name}</a>
+    </nav>
+  </div>
+</Base>
+<style>
+  .about { display: grid; grid-template-columns: minmax(260px, 480px) minmax(0, 1fr); gap: 40px 80px; align-items: center; }
+  .signature > p { text-align: center; font-weight: 600; margin-top: 14px; }
+  .signature :global(.medal) { --size: 104px; }
+  .about .section-title { margin-bottom: 16px; }
+  .style { font-size: clamp(20px, 1.8vw, 25px); max-width: 32em; margin-bottom: 24px; }
+  .known { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+  .known li { padding: 9px 15px; background: var(--card); border-radius: 4px; font-weight: 600; font-size: 17px; line-height: 1.4; }
+  .split { display: flex; height: 48px; border-radius: 4px; overflow: hidden; max-width: 640px; margin-bottom: 30px; color: var(--cream); font-weight: 700; font-size: 17px; }
+  .split span { flex: 1 1 90px; display: flex; align-items: center; padding: 0 16px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; }
+  .facts > div { display: flex; align-items: baseline; gap: 9px; }
+  .facts > .won { align-items: center; gap: 12px; font-weight: 600; }
+  .facts strong { font: 700 40px/1 var(--display); }
+  .won :global(.medal) { --size: 62px; }
+  blockquote { margin: 28px 0 0; font: 700 26px/1.3 var(--display); color: var(--brick); max-width: 24em; }
+  @media (max-width: 760px) { .about { grid-template-columns: minmax(0, 1fr); } }
+</style>

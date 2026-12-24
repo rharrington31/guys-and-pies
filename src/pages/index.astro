@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Shelf from '../components/Shelf.astro';
+import Pie from '../components/Pie.astro';
+import BakerCard from '../components/BakerCard.astro';
+import MeetupCard from '../components/MeetupCard.astro';
+import { pies, bakers, meetups, nextMeetup, url } from '../lib/site.js';
+import laws from '../content/pie-laws.json';
+
+// The home page rows show pies with photos: recipes first, then medals, then newest
+const row = (type) => pies
+  .filter((p) => p.type === type && p.photo)
+  .sort((a, b) => !!b.recipe - !!a.recipe || (a.medal || 9) - (b.medal || 9) || b.meetup - a.meetup);
+const picked = laws.onHomePage.map((n) => laws.laws.find((l) => l.number === n));
+const firstSentence = (text) => text.split('. ')[0].replace(/\.$/, '') + '.';
+---
+<Base description="Pies, recipes and results from Guys & Pies, getting crusty since 2024.">
+  <Hero />
+
+  <section id="recipes" class="recipes">
+    <div class="edge intro">
+      <div><h2>Recipes</h2><p class="lede">Scroll through the favorites, or search the full list by ingredient, baker, meetup and more.</p></div>
+      <a class="pill" href={url('/recipes/')}>Browse all {pies.length} pies</a>
+    </div>
+    <div class="row"><Shelf label="Sweet pies"><h3 slot="head">Sweet</h3>{row('sweet').map((p) => <Pie pie={p} as="h4" baker />)}</Shelf></div>
+    <Shelf label="Savory pies"><h3 slot="head">Savory</h3>{row('savory').map((p) => <Pie pie={p} as="h4" baker />)}</Shelf>
+  </section>
+
+  <section id="bakers" class="bakers">
+    <Shelf label="Bakers">
+      <Fragment slot="head"><h2>The bakers</h2><p class="lede">One plate for every pie. Gold, silver and bronze plates finished first, second and third.</p></Fragment>
+      {bakers.map((b) => <BakerCard baker={b} />)}
+    </Shelf>
+  </section>
+
+  <section id="meetups" class="meetups">
+    {nextMeetup && (
+      <div class="edge next"><div>
+        <h2>Next up: {nextMeetup.theme}</h2>
+        <p><strong>{nextMeetup.longDate}.</strong> {nextMeetup.brief}</p>
+      </div></div>
+    )}
+    <Shelf label="Meetups">
+      <Fragment slot="head"><h2>Meetups</h2><p class="lede">Pick a meetup to see every pie and how it finished.</p></Fragment>
+      {[...meetups].reverse().map((m) => <MeetupCard meetup={m} />)}
+    </Shelf>
+  </section>
+
+  <section class="laws on-dark">
+    <Shelf label="Pie Laws">
+      <Fragment slot="head"><h2>The Pie Laws</h2><p class="lede">{laws.mission}</p></Fragment>
+      {picked.map((l) => (
+        <article class="law">
+          <span class="number" style={`background-image: url(${url('/plate.svg')})`}>{l.number}</span>
+          <h3>{l.title}</h3><p>{firstSentence(l.text[0])}</p>
+        </article>
+      ))}
+    </Shelf>
+    <div class="edge"><a class="pill light" href={url('/pie-laws/')}>Read all the Pie Laws</a></div>
+  </section>
+</Base>
+<style>
+  section { padding: 84px 0; }
+  .recipes { padding-top: clamp(84px, 9vw, 110px); }
+  .intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; margin-bottom: 44px; }
+  .row { margin-bottom: 44px; }
+  .bakers { background: var(--gold); }
+  .bakers :global(.shelf) { gap: 24px; }
+  .meetups :global(.shelf), .laws :global(.shelf) { gap: 18px; }
+  .next { margin-bottom: 44px; }
+  .next > div { background: var(--navy); color: var(--cream); border-radius: 6px; padding: 32px clamp(22px, 3vw, 44px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 14px 48px; align-items: center; }
+  .next h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.1; }
+  .laws { background: var(--navy); color: var(--cream); }
+  .law { flex: 0 0 290px; background: var(--card); color: var(--navy); border-radius: 6px; padding: 24px; }
+  .law h3 { font-size: 27px; margin-bottom: 8px; }
+  .law p { font-size: 17px; }
+  .number { display: flex; align-items: center; justify-content: center; width: 92px; height: 92px; margin-bottom: 18px; background-size: cover; color: var(--brick); font: 700 36px/1 var(--display); }
+</style>

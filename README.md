@@ -1,0 +1,55 @@
+# Guys & Pies
+
+The website for Guys & Pies: the pies, the people who bake them and the meetups where they are eaten. Getting crusty since 2024.
+
+It is built with [Astro](https://astro.build) and hosted on GitHub Pages at https://rharrington31.github.io/guys-and-pies/.
+
+## See it on your computer
+
+You need [Node](https://nodejs.org) 22.23.4 or newer.
+
+```
+npm install
+npm run dev
+```
+
+Then open http://localhost:4321/guys-and-pies/.
+
+## After each meetup
+
+1. Update the Google Sheet as usual.
+2. Run `Rscript scripts/refresh_data.R`. It lists what the new pies still need. The first run needs `PIE_DB_ID` set, as described at the top of the script.
+3. Add placings to `src/data/results.json`, using the pie ids from `src/data/pies.json`.
+4. Add descriptions, photos and recipes (below).
+5. Run `npm run build`, which also runs the checks, then push to `main`. The site updates itself.
+
+## Where things are
+
+| What | Where |
+| --- | --- |
+| Pies and meetup dates, copied from the sheet | `src/data/pies.json`, `src/data/meetups.json` |
+| Placings and first-choice votes | `src/data/results.json` |
+| Pie descriptions, ingredients and shape | `src/content/pies.json` |
+| Baker highlights, baking styles and card stats | `src/content/bakers.json` |
+| Meetup names and themes | `src/content/meetups.json` |
+| Pie Laws | `src/content/pie-laws.json` |
+| Recipes, one file each | `src/content/recipes/` |
+| Pie photos, named by pie id | `src/assets/pies/` |
+
+**Placings:** `"tied": true` shows "Tied for 5th". `"pair": true` shows "7th as a pair", for two pies judged together.
+
+**Photos:** save the photo as `src/assets/pies/<pie id>.jpg`, cropped around the pie, then run `npm run clean-photos`. That makes it square and removes hidden camera data. A pie without a photo shows a drawn one.
+
+**Recipes:** copy `src/content/recipes/sweet-mexican-corn.md`, set `pie` to the pie's id and fill it in. With `draft: true` it appears only in `npm run dev`. Remove that line when the recipe is finished.
+
+**Baker quotes:** add `"quote": "..."` to a baker in `src/content/bakers.json` and it appears on their page.
+
+## Rules for what goes in
+
+This repo is public, including its history.
+
+- Never add a meetup's location, host or start time.
+- Never add emails, home addresses or family details.
+- Baker cards and pages are a celebration: medals, wins and strengths, never averages, zeros or placings below third. Full placings belong on meetup pages.
+
+`npm run check` looks for the common mistakes and stops the build when it finds one. It cannot catch everything, so read what you add.

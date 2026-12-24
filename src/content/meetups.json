@@ -1,0 +1,68 @@
+[
+  {
+    "number": 1,
+    "slug": "bring-a-pie-you-like",
+    "theme": "Bring a pie you like",
+    "brief": "Any pie you like to share, dessert if possible."
+  },
+  {
+    "number": 2,
+    "slug": "sweet-or-savory-lunch",
+    "theme": "Sweet or savory lunch",
+    "brief": "Either kind, served at lunchtime."
+  },
+  {
+    "number": 3,
+    "slug": "the-first-invitational",
+    "theme": "The first Invitational",
+    "brief": "Bring a guest, and a pie that means something to you."
+  },
+  {
+    "number": 4,
+    "slug": "as-american-as",
+    "theme": "As American as ____",
+    "brief": "Fill in the blank with a pie, for Independence Day."
+  },
+  {
+    "number": 5,
+    "slug": "sweet-versus-savory",
+    "theme": "Sweet versus savory",
+    "brief": "Each baker was randomly assigned a side."
+  },
+  {
+    "number": 6,
+    "slug": "anti-thanksgiving",
+    "theme": "Anti-Thanksgiving",
+    "brief": "No turkey, cranberry, apple, pumpkin, sweet potato or pecan."
+  },
+  {
+    "number": 7,
+    "slug": "pi-day",
+    "theme": "Pi Day",
+    "brief": "A pie with some connection to mathematics."
+  },
+  {
+    "number": 8,
+    "slug": "world-cup-invitational",
+    "theme": "World Cup Invitational",
+    "brief": "A pie from a country in your assigned group."
+  },
+  {
+    "number": 9,
+    "slug": "sweet-or-savory",
+    "theme": "Sweet or savory",
+    "brief": "Baker’s choice."
+  },
+  {
+    "number": 10,
+    "slug": "winter-holidays",
+    "theme": "Winter holidays",
+    "brief": "Any winter holiday, except Thanksgiving."
+  },
+  {
+    "number": 11,
+    "slug": "movies-tv-and-books",
+    "theme": "Movies, TV and books",
+    "brief": "Bring a pie inspired by a movie, TV show, book or other story."
+  }
+]

@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import Medal from './Medal.astro';
+import { url } from '../lib/site.js';
+const { baker: b } = Astro.props;
+const count = (n) => b.pies.filter((p) => p.medal === n).length;
+const medals = [[1, 'first place'], [2, 'second place'], [3, 'third place']].filter(([n]) => count(n)).map(([n, words]) => `${count(n)} ${words}`);
+const label = `${b.pies.length} pies` + (medals.length ? `: ${medals.join(', ')}` : '');
+---
+<article class="baker-card">
+  <div class="top" style={`background: ${b.band}`}><h3>{b.name}</h3><p>{b.highlight}</p></div>
+  {b.signature.photo
+    ? <Image src={b.signature.photo} alt="" widths={[190, 380]} sizes="190px" loading="lazy" />
+    : <img src={url(`/pie-${b.signature.type}.svg`)} alt="" width="190" height="190" loading="lazy" />}
+  <p class="signature">{b.signature.name}</p>
+  <dl>{b.stats.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>
+  <div class="little-plates" role="img" aria-label={label}>{b.pies.map((p) => <Medal place={p.medal} />)}</div>
+  <a class="more" href={b.href}>More about {b.first}</a>
+</article>

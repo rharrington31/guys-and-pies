@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Plate from '../../components/Plate.astro';
+import Pie from '../../components/Pie.astro';
+import { pies, bakerOf, meetupOf } from '../../lib/site.js';
+
+export async function getStaticPaths() {
+  const recipes = await getCollection('recipes', ({ data }) => import.meta.env.DEV || !data.draft);
+  return recipes.map((r) => ({ params: { slug: r.id }, props: { recipe: r.data } }));
+}
+const { recipe } = Astro.props;
+const pie = pies.find((p) => p.id === recipe.pie);
+if (!pie) throw new Error(`Recipe points to an unknown pie: ${recipe.pie}`);
+const baker = bakerOf(pie);
+const meetup = meetupOf(pie);
+const more = pies
+  .filter((p) => p.id !== pie.id && p.type === pie.type && p.photo && p.madeWith.some((t) => pie.madeWith.includes(t)))
+  .sort((a, b) => (a.medal || 9) - (b.medal || 9))
+  .slice(0, 4);
+---
+<Base title={pie.name} description={pie.description}>
+  <div class="content">
+    <section class="top section-gap">
+      <div class="lift-pie"><Plate pie={pie} sizes="(max-width: 760px) 70vw, 390px" eager /></div>
+      <div>
+        <h1>{pie.name}</h1>
+        <p class="about">{pie.description}</p>
+        <dl>
+          <dt>Baker</dt><dd><a href={baker.href}>{pie.baker}</a></dd>
+          <dt>Meetup</dt><dd><a href={meetup.href}>{meetup.theme}</a>, {meetup.shortDate}</dd>
+          {pie.medal > 0 && <><dt>Result</dt><dd>{pie.result}</dd></>}
+          <dt>Bake</dt><dd>{recipe.bake}</dd>
+          {recipe.serves && <><dt>Serves</dt><dd>{recipe.serves}</dd></>}
+        </dl>
+      </div>
+    </section>
+    <div class="cook section-gap">
+      <section><h2>Ingredients</h2><ul>{recipe.ingredients.map((i) => <li><span>{i.item}</span><strong>{i.amount}</strong></li>)}</ul>
+        {recipe.credit && <p class="credit">{baker.first} worked from <a href={recipe.credit.url}>{recipe.credit.text}</a>.</p>}</section>
+      <section><h2>How {baker.first} made it</h2><ol>{recipe.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol></section>
+    </div>
+    {more.length > 0 && <section><h2 class="section-title">More like this</h2><div class="grid">{more.map((p) => <Pie pie={p} baker />)}</div></section>}
+  </div>
+</Base>
+<style>
+  .top { display: grid; grid-template-columns: minmax(260px, 560px) minmax(0, 1fr); gap: 40px 64px; align-items: center; }
+  h1 { font-size: clamp(46px, 5.6vw, 80px); }
+  .about { font-size: 21px; margin: 18px 0 28px; max-width: 32em; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 28px; line-height: 1.4; }
+  dt { font-weight: 700; }
+  .cook { display: grid; grid-template-columns: 1fr 1.8fr; gap: 56px 80px; }
+  .cook h2 { font-size: 36px; margin-bottom: 18px; }
+  .cook ul { list-style: none; padding: 0; border-top: 3px solid var(--navy); }
+  .cook ul li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #1c274255; }
+  .cook ol { padding-left: 28px; font: 700 25px/1.2 var(--display); color: var(--brick); }
+  .cook ol li { padding: 0 0 26px 10px; }
+  .cook ol h3 { font-size: 25px; color: var(--navy); margin-bottom: 6px; }
+  .cook ol p { font: 400 18px/1.55 var(--body); color: var(--navy); }
+  .credit { margin-top: 22px; font-size: 17px; }
+  @media (max-width: 760px) { .top, .cook { grid-template-columns: minmax(0, 1fr); } }
+</style>

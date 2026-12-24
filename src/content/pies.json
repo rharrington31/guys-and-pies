@@ -1,0 +1,839 @@
+{
+  "01-ben-key-lime": {
+    "name": "Key Lime",
+    "description": "Lime custard in a gluten-free graham cracker crust.",
+    "type": "sweet",
+    "madeWith": [
+      "Citrus",
+      "Custard and cream"
+    ],
+    "shape": "Whole pies"
+  },
+  "01-boris-blueberry": {
+    "name": "Blueberry",
+    "description": "Double-crust blueberry with a buttery homemade crust and less sugar than usual.",
+    "type": "sweet",
+    "madeWith": [
+      "Fruit"
+    ],
+    "shape": "Whole pies"
+  },
+  "01-doug-key-lime": {
+    "name": "Key Lime",
+    "description": "Lime filling in a gluten-free crust.",
+    "type": "sweet",
+    "madeWith": [
+      "Citrus",
+      "Custard and cream"
+    ],
+    "shape": "Whole pies"
+  },
+  "01-nikos-apricot-blueberry-cherry": {
+    "name": "Apricot Blueberry Cherry",
+    "description": "Three fruits in one pie, from an Italian bakery.",
+    "type": "sweet",
+    "madeWith": [
+      "Fruit"
+    ],
+    "shape": "Whole pies"
+  },
+  "01-rob-chocolate-bourbon-pecan": {
+    "name": "Chocolate Bourbon Pecan",
+    "description": "Pecan pie with whiskey, chocolate and maple syrup.",
+    "type": "sweet",
+    "madeWith": [
+      "Chocolate",
+      "Nuts"
+    ],
+    "shape": "Whole pies"
+  },
+  "01-scott-blueberry": {
+    "name": "Blueberry",
+    "description": "Blueberry kept tart with extra lemon juice and zest.",
+    "type": "sweet",
+    "madeWith": [
+      "Fruit",
+      "Citrus"
+    ],
+    "shape": "Whole pies"
+  },
+  "02-ben-spinach-goat-cheese-sundried-tomato-quiche": {
+    "name": "Spinach Goat Cheese Sundried Tomato Quiche",
+    "description": "Spinach, goat cheese and sundried tomato over a rosemary cracker crust.",
+    "type": "savory",
+    "madeWith": [
+      "Vegetables",
+      "Cheese"
+    ],
+    "shape": "Quiches"
+  },
+  "02-boris-mixed-berry-ginger": {
+    "name": "Mixed Berry Ginger",
+    "description": "Strawberry, blueberry, blackberry and raspberry with ginger.",
+    "type": "sweet",
+    "madeWith": [
+      "Fruit",
+      "Ginger and spice"
+    ],
+    "shape": "Whole pies"
+  },
+  "02-dallas-tomato-pie": {
+    "name": "Tomato Pie",
+    "description": "Philadelphia-style tomato pie from Corropolese Bakery.",
+    "type": "savory",
+    "madeWith": [
+      "Vegetables"
+    ],
+    "shape": "Whole pies"
+  },
+  "02-dan-minced-fruit": {
+    "name": "Minced Fruit",
+    "description": "Mincemeat-style filling with nuts, figs and citrus under a lattice.",
+    "type": "sweet",
+    "madeWith": [
+      "Fruit",
+      "Nuts"
+    ],
+    "shape": "Whole pies"
+  },
+  "02-doug-sour-cream-pear": {
+    "name": "Sour Cream Pear",
+    "description": "Pear and sour cream with a gluten-free crumble on top.",
+    "type": "sweet",
+    "madeWith": [
+      "Fruit",
+      "Custard and cream"
+    ],
+    "shape": "Whole pies"
+  },
+  "02-nikos-spanakopita": {
+    "name": "Spanakopita",
+    "description": "Homemade phyllo around spinach and zucchini, from a family recipe.",
+    "type": "savory",
+    "madeWith": [
+      "Vegetables"
+    ],
+    "shape": "Whole pies"
+  },
+  "02-pat-pecan": {
+    "name": "Pecan",
+    "description": "Classic pecan pie.",
+    "type": "sweet",
+    "madeWith": [
+      "Nuts"
+    ],
+    "shape": "Whole pies"
+  },
+  "02-rob-eggplant-tomato": {
+    "name": "Eggplant Tomato",
+    "description": "Eggplant and tomato with mozzarella and parmesan, topped with sour cream and more cheese.",
+    "type": "savory",
+    "madeWith": [
+      "Vegetables",
+      "Cheese"
+    ],
+    "shape": "Whole pies"
+  },
+  "02-ryan-beef-hand-pies": {
+    "name": "Beef Hand Pies",
+    "description": "Ground beef, onion, carrot and celery in a pastry pocket.",
+    "type": "savory",
+    "madeWith": [
+      "Meat",
+      "Vegetables"
+    ],
+    "shape": "Hand pies"
+  },
+  "02-scott-spinach-ricotta-torte": {
+    "name": "Spinach Ricotta Torte",
+    "description": "Spinach, ricotta and parmesan folded up in crisp phyllo.",
+    "type": "savory",
+    "madeWith": [
+      "Vegetables",
+      "Cheese"
+    ],
+    "shape": "Whole pies"
+  },
+  "03-ben-bees-knees": {
+    "name": "Bees Knees",
+    "description": "Lemon custard over raspberry jam, finished with honey and fresh raspberries.",
+    "type": "sweet",
+    "madeWith": [
+      "Citrus",
+      "Fruit",
+      "Custard and cream"
+    ],
+    "shape": "Whole pies"
+  },
+  "03-boris-piroshki-hand-pies": {
+    "name": "Piroshki Hand Pies",
+    "description": "Two fillings: mushroom with potato, and cabbage with pepper.",
+    "type": "savory",
+    "madeWith": [
+      "Vegetables"
+    ],
+    "shape": "Hand pies"
+  },
+  "03-dallas-blueberry-lemon-chia": {
+    "name": "Blueberry Lemon Chia",
+    "description": "A no-bake blueberry and lemon pie thickened with chia.",
+    "type": "sweet",
+    "madeWith": [
+      "Fruit",
+      "Citrus"
+    ],
+    "shape": "Whole pies"
+  },
+  "03-dan-blueberry": {
+    "name": "Blueberry",
+    "description": "Family-recipe blueberry with a peace sign on the lattice.",
+    "type": "sweet",
+    "madeWith": [
+      "Fruit"
+    ],
+    "shape": "Whole pies"
+  },
+  "03-doug-bbq-pork": {
+    "name": "BBQ Pork",
+    "description": "BBQ pork, mashed potatoes and brussels sprouts in layers.",
+    "type": "savory",
+    "madeWith": [
+      "Meat",
+      "Vegetables"
+    ],
+    "shape": "Whole pies"
+  },
+  "03-nikos-orange": {
+    "name": "Orange",
+    "description": "Greek orange pie soaked in syrup, with the crust baked into the filling.",
+    "type": "sweet",
+    "madeWith": [
+      "Citrus"
+    ],
+    "shape": "Whole pies"
+  },
+  "03-pat-peanut-butter-oreo": {
+    "name": "Peanut Butter Oreo",
+    "description": "Whipped peanut butter in an Oreo crust with chopped peanuts.",
+    "type": "sweet",
+    "madeWith": [
+      "Nuts",
+      "Chocolate"
+    ],
+    "shape": "Whole pies"
+  },
+  "03-rob-dark-chocolate-shoofly": {
+    "name": "Dark Chocolate Shoofly",
+    "description": "Pennsylvania shoofly pie made with dark chocolate.",
+    "type": "sweet",
+    "madeWith": [
+      "Chocolate"
+    ],
+    "shape": "Whole pies"
+  },
+  "03-ryan-chocolate-peanut-butter": {
+    "name": "Chocolate Peanut Butter",
+    "description": "Peanut butter and dark chocolate in thick layers over shortbread.",
+    "type": "sweet",
+    "madeWith": [
+      "Nuts",
+      "Chocolate"
+    ],
+    "shape": "Whole pies"
+  },
+  "03-scott-apple-nut-date": {
+    "name": "Apple Nut Date",
+    "description": "Shredded apple with a nut and date crust and topping.",
+    "type": "sweet",
+    "madeWith": [
+      "Fruit",
+      "Nuts"
+    ],
+    "shape": "Whole pies"
+  },
+  "04-ben-tex-mex": {
+    "name": "Tex Mex",
+    "description": "Veggie chili in a cornbread crust with melted cheese, Fritos and green onion.",
+    "type": "savory",
+    "madeWith": [
+      "Vegetables",
+      "Cheese"
+    ],
+    "shape": "Whole pies"
+  },
+  "04-boris-desperation": {
+    "name": "Desperation",
+    "description": "Buttermilk pie, made from what was already in the pantry.",
+    "type": "sweet",
+    "madeWith": [
+      "Custard and cream"
+    ],
+    "shape": "Whole pies"
+  },
+  "04-dan-onion": {
+    "name": "Onion",
+    "description": "Apple, onion, potato and hard-boiled duck egg.",
+    "type": "savory",
+    "madeWith": [
+      "Vegetables",
+      "Fruit"
+    ],
+    "shape": "Whole pies"
+  },
+  "04-doug-smores": {
+    "name": "S'mores",
+    "description": "Chocolate graham crust, chocolate ganache and marshmallow ganache.",
+    "type": "sweet",
+    "madeWith": [
+      "Chocolate"
+    ],
+    "shape": "Whole pies"
+  },
+  "04-rob-lemon-pistachio": {
+    "name": "Lemon Pistachio",
+    "description": "Lemon custard in a pistachio graham crust with pistachio whipped cream.",
+    "type": "sweet",
+    "madeWith": [
+      "Citrus",
+      "Nuts",
+      "Custard and cream"
+    ],
+    "shape": "Whole pies"
+  },
+  "04-ryan-peach-salad": {
+    "name": "Peach Salad",
+    "description": "Cream cheese filling in a graham crust, topped with grilled peaches.",
+    "type": "sweet",
+    "madeWith": [
+      "Fruit",
+      "Cheese"
+    ],
+    "shape": "Whole pies"
+  },
+  "04-scott-american-flag": {
+    "name": "American Flag",
+    "description": "White peach, strawberry and blueberry laid out as a flag, with rosemary and lime.",
+    "type": "sweet",
+    "madeWith": [
+      "Fruit"
+    ],
+    "shape": "Whole pies"
+  },
+  "05-ben-balsamic-mushroom-caramelized-onion-fig": {
+    "name": "Balsamic Mushroom Caramelized Onion Fig",
+    "description": "Fig jam, balsamic mushrooms, caramelized onion and gruyere.",
+    "type": "savory",
+    "madeWith": [
+      "Vegetables",
+      "Cheese",
+      "Fruit"
+    ],
+    "shape": "Whole pies"
+  },
+  "05-boris-tomato-pie": {
+    "name": "Tomato Pie",
+    "description": "Homemade dough, no-cook tomato sauce and parmesan.",
+    "type": "savory",
+    "madeWith": [
+      "Vegetables",
+      "Cheese"
+    ],
+    "shape": "Whole pies"
+  },
+  "05-dan-banoffee": {
+    "name": "Banoffee",
+    "description": "Ripe banana and slow-cooked toffee in a gluten-free graham crust.",
+    "type": "sweet",
+    "madeWith": [
+      "Fruit",
+      "Custard and cream"
+    ],
+    "shape": "Whole pies"
+  },
+  "05-pat-savory-pumpkin": {
+    "name": "Savory Pumpkin",
+    "description": "Pumpkin with garlic, onion, rosemary and cream.",
+    "type": "savory",
+    "madeWith": [
+      "Vegetables",
+      "Custard and cream"
+    ],
+    "shape": "Whole pies"
+  },
+  "05-rob-blueberry-poptart": {
+    "name": "Blueberry Poptart",
+    "description": "One giant pop-tart: fresh blueberries, homemade blueberry frosting, sprinkles.",
+    "type": "sweet",
+    "madeWith": [
+      "Fruit"
+    ],
+    "shape": "Whole pies"
+  },
+  "05-ryan-french-onion-soup": {
+    "name": "French Onion Soup",
+    "description": "Caramelized onion and provolone in puff pastry with melted gruyere and thyme.",
+    "type": "savory",
+    "madeWith": [
+      "Vegetables",
+      "Cheese"
+    ],
+    "shape": "Hand pies"
+  },
+  "05-scott-chicken-pot-pie": {
+    "name": "Chicken Pot Pie",
+    "description": "Roast chicken, both light and dark meat, with gravy made from the drippings.",
+    "type": "savory",
+    "madeWith": [
+      "Meat",
+      "Vegetables"
+    ],
+    "shape": "Whole pies"
+  },
+  "06-ben-pear-ginger": {
+    "name": "Pear Ginger",
+    "description": "Pear with candied and powdered ginger in a gluten-free ginger snap crust.",
+    "type": "sweet",
+    "madeWith": [
+      "Fruit",
+      "Nuts",
+      "Ginger and spice"
+    ],
+    "shape": "Whole pies"
+  },
+  "06-boris-lemon-meringue": {
+    "name": "Lemon Meringue",
+    "description": "Zesty lemon under a meringue top.",
+    "type": "sweet",
+    "madeWith": [
+      "Citrus"
+    ],
+    "shape": "Whole pies"
+  },
+  "06-dan-sweet-mexican-corn": {
+    "name": "Sweet Mexican Corn",
+    "description": "Fresh white corn pressed into a sweet, creamy custard, in a gluten-free crust.",
+    "type": "sweet",
+    "madeWith": [
+      "Vegetables",
+      "Custard and cream"
+    ],
+    "shape": "Whole pies"
+  },
+  "06-doug-potato-pesto-pistachio": {
+    "name": "Potato Pesto Pistachio",
+    "description": "Fried potato, pesto, red onion and pistachio on a pizza crust.",
+    "type": "savory",
+    "madeWith": [
+      "Vegetables",
+      "Nuts",
+      "Cheese"
+    ],
+    "shape": "Whole pies"
+  },
+  "06-jordan-key-lime-2": {
+    "name": "Key Lime",
+    "description": "Hand-squeezed key limes in a graham cracker crust.",
+    "type": "sweet",
+    "madeWith": [
+      "Citrus"
+    ],
+    "shape": "Whole pies"
+  },
+  "06-nikos-christmas-cookie": {
+    "name": "Christmas Cookie",
+    "description": "A spiced Greek Christmas cookie base with chocolate ganache.",
+    "type": "sweet",
+    "madeWith": [
+      "Chocolate",
+      "Ginger and spice"
+    ],
+    "shape": "Whole pies"
+  },
+  "06-nikos-chocolate-bonanza": {
+    "name": "Chocolate Bonanza",
+    "description": "Chocolate ganache pudding with whipped cream, nuts and chocolate curls.",
+    "type": "sweet",
+    "madeWith": [
+      "Chocolate",
+      "Nuts"
+    ],
+    "shape": "Whole pies"
+  },
+  "06-pat-double-cheeseburger-gf": {
+    "name": "Double Cheeseburger",
+    "description": "Burger, ketchup, mustard, pickle and onion under melted cheese.",
+    "type": "savory",
+    "madeWith": [
+      "Meat",
+      "Cheese"
+    ],
+    "shape": "Whole pies"
+  },
+  "06-rob-cheesy-orange-marmalade-tart": {
+    "name": "Cheesy Orange Marmalade Tart",
+    "description": "Cream cheese and mascarpone with homemade orange marmalade.",
+    "type": "sweet",
+    "madeWith": [
+      "Citrus",
+      "Cheese"
+    ],
+    "shape": "Whole pies"
+  },
+  "06-ryan-raspberry-brownie-hand-pies": {
+    "name": "Raspberry Brownie Hand Pies",
+    "description": "Flourless brownie and raspberry jam in homemade shortbread.",
+    "type": "sweet",
+    "madeWith": [
+      "Chocolate",
+      "Fruit"
+    ],
+    "shape": "Hand pies"
+  },
+  "06-scott-spinach-leek-quiche": {
+    "name": "Spinach Leek Quiche",
+    "description": "Spinach and leek with gruyere, parmesan, nutmeg and lemon zest.",
+    "type": "savory",
+    "madeWith": [
+      "Vegetables",
+      "Cheese"
+    ],
+    "shape": "Quiches"
+  },
+  "07-ben-pemdas-quiche": {
+    "name": "PEMDAS Quiche",
+    "description": "Pesto, egg, mushroom, dijon, asiago and sundried tomato, in that order.",
+    "type": "savory",
+    "madeWith": [
+      "Vegetables",
+      "Cheese"
+    ],
+    "shape": "Quiches"
+  },
+  "07-boris-tangelo-lime": {
+    "name": "Tangelo Lime",
+    "description": "Tangelo and lime custard with tangelo slices and lime icing.",
+    "type": "sweet",
+    "madeWith": [
+      "Citrus",
+      "Custard and cream"
+    ],
+    "shape": "Whole pies"
+  },
+  "07-doug-bourbon-waffle": {
+    "name": "Bourbon Waffle",
+    "description": "Waffle bread pudding with bourbon and churro sauce.",
+    "type": "sweet",
+    "madeWith": [
+      "Custard and cream"
+    ],
+    "shape": "Whole pies"
+  },
+  "07-jordan-beef-and-ale-hand-pies": {
+    "name": "Beef & Ale Hand Pies",
+    "description": "Beef stew with Guinness, sealed into individual pies.",
+    "type": "savory",
+    "madeWith": [
+      "Meat"
+    ],
+    "shape": "Hand pies"
+  },
+  "07-nikos-tahini-chocolate": {
+    "name": "Tahini Chocolate",
+    "description": "Open-faced pastry with tahini, honey, cinnamon and chocolate.",
+    "type": "sweet",
+    "madeWith": [
+      "Chocolate",
+      "Ginger and spice"
+    ],
+    "shape": "Whole pies"
+  },
+  "07-rob-newton-two-ways": {
+    "name": "Newton Two Ways",
+    "description": "A giant fig newton with orange and honey.",
+    "type": "sweet",
+    "madeWith": [
+      "Fruit",
+      "Citrus"
+    ],
+    "shape": "Whole pies"
+  },
+  "07-ryan-pepperoni-hot-honey": {
+    "name": "Pepperoni Hot Honey",
+    "description": "Detroit-style pizza with pepperoni and hot honey.",
+    "type": "savory",
+    "madeWith": [
+      "Meat",
+      "Cheese"
+    ],
+    "shape": "Whole pies"
+  },
+  "08-ben-kedjenou-stew": {
+    "name": "Kedjenou Stew",
+    "description": "Ivorian spiced chicken stew with eggplant and pepper in a polenta crust.",
+    "type": "savory",
+    "madeWith": [
+      "Meat",
+      "Vegetables"
+    ],
+    "shape": "Whole pies"
+  },
+  "08-boris-kok-samsa": {
+    "name": "K'ok Samsa",
+    "description": "Uzbek pastry with spinach, onion, dill and sesame.",
+    "type": "savory",
+    "madeWith": [
+      "Vegetables"
+    ],
+    "shape": "Hand pies"
+  },
+  "08-chris-chicken-pot-pie": {
+    "name": "Chicken Pot Pie",
+    "description": "Chicken pot pie with a homemade filling.",
+    "type": "savory",
+    "madeWith": [
+      "Meat",
+      "Vegetables"
+    ],
+    "shape": "Whole pies"
+  },
+  "08-doug-group-j": {
+    "name": "Group J",
+    "description": "Beef with ras el hanout, cherries and almonds, plus a pomegranate yogurt sauce.",
+    "type": "savory",
+    "madeWith": [
+      "Meat",
+      "Fruit",
+      "Nuts"
+    ],
+    "shape": "Whole pies"
+  },
+  "08-jordan-panama-papaya": {
+    "name": "Panama Papaya",
+    "description": "Papaya cooked with sugar and spices, topped with toasted coconut and macadamia.",
+    "type": "sweet",
+    "madeWith": [
+      "Fruit",
+      "Nuts"
+    ],
+    "shape": "Whole pies"
+  },
+  "08-rob-quindim": {
+    "name": "Quindim",
+    "description": "Brazilian egg yolk and coconut custard that makes its own crust.",
+    "type": "sweet",
+    "madeWith": [
+      "Custard and cream"
+    ],
+    "shape": "Hand pies"
+  },
+  "08-ryan-mango-tart": {
+    "name": "Mango Tart",
+    "description": "Mango over citrus yogurt cream with a hibiscus syrup drizzle.",
+    "type": "sweet",
+    "madeWith": [
+      "Fruit",
+      "Citrus",
+      "Custard and cream"
+    ],
+    "shape": "Whole pies"
+  },
+  "08-scott-cherry-almond-custard": {
+    "name": "Cherry Almond Custard",
+    "description": "Kirsch cherry custard under a layer of almonds.",
+    "type": "sweet",
+    "madeWith": [
+      "Fruit",
+      "Nuts",
+      "Custard and cream"
+    ],
+    "shape": "Whole pies"
+  },
+  "09-ben-plumble": {
+    "name": "Plumble",
+    "description": "Plum and orange in an oat crumble crust.",
+    "type": "sweet",
+    "madeWith": [
+      "Fruit",
+      "Citrus"
+    ],
+    "shape": "Whole pies"
+  },
+  "09-boris-pikachu-empanadas": {
+    "name": "Pikachu Empanadas",
+    "description": "Argentine cheese and onion empanadas in a turmeric dough.",
+    "type": "savory",
+    "madeWith": [
+      "Cheese",
+      "Vegetables"
+    ],
+    "shape": "Hand pies"
+  },
+  "09-chris-chocolate-hazelnut": {
+    "name": "Chocolate Hazelnut",
+    "description": "Chocolate and hazelnut with orange and a candied rosemary sprig.",
+    "type": "sweet",
+    "madeWith": [
+      "Chocolate",
+      "Nuts",
+      "Citrus"
+    ],
+    "shape": "Whole pies"
+  },
+  "09-dan-eskimo": {
+    "name": "Eskimo",
+    "description": "Oreos, butter, ice cream and Cool Whip.",
+    "type": "sweet",
+    "madeWith": [
+      "Chocolate"
+    ],
+    "shape": "Whole pies"
+  },
+  "09-jordan-apple": {
+    "name": "Apple",
+    "description": "Granny Smith apples with cinnamon under a glazed lattice.",
+    "type": "sweet",
+    "madeWith": [
+      "Fruit",
+      "Ginger and spice"
+    ],
+    "shape": "Whole pies"
+  },
+  "09-rob-corn-dog": {
+    "name": "Corn Dog",
+    "description": "Cornbread and hot dogs baked inside a pie crust.",
+    "type": "savory",
+    "madeWith": [
+      "Meat",
+      "Vegetables"
+    ],
+    "shape": "Whole pies"
+  },
+  "09-ryan-ube-yuzu": {
+    "name": "Ube Yuzu",
+    "description": "Ube with yuzu curd, latticed on top, in a coconut crust.",
+    "type": "sweet",
+    "madeWith": [
+      "Citrus",
+      "Custard and cream"
+    ],
+    "shape": "Whole pies"
+  },
+  "09-scott-sweet-potato-shepherds": {
+    "name": "Sweet Potato Shepherd's",
+    "description": "Ground beef, corn, peas and carrots under mashed sweet potato.",
+    "type": "savory",
+    "madeWith": [
+      "Meat",
+      "Vegetables"
+    ],
+    "shape": "Whole pies"
+  },
+  "10-ben-raspberry-lemon-rosemary": {
+    "name": "Raspberry Lemon Rosemary",
+    "description": "Raspberry lemon curd on a rosemary shortbread crust.",
+    "type": "sweet",
+    "madeWith": [
+      "Fruit",
+      "Citrus",
+      "Custard and cream"
+    ],
+    "shape": "Whole pies"
+  },
+  "10-boris-vatrushki": {
+    "name": "Vatrushki",
+    "description": "Soft kefir dough filled with farmer's cheese and jam.",
+    "type": "sweet",
+    "madeWith": [
+      "Cheese",
+      "Fruit"
+    ],
+    "shape": "Hand pies"
+  },
+  "10-chris-beef-wellington": {
+    "name": "Beef Wellington",
+    "description": "Beef tenderloin, mushroom duxelles and prosciutto under puff pastry.",
+    "type": "savory",
+    "madeWith": [
+      "Meat",
+      "Vegetables"
+    ],
+    "shape": "Whole pies"
+  },
+  "10-dan-pecan": {
+    "name": "Pecan",
+    "description": "Classic pecan pie.",
+    "type": "sweet",
+    "madeWith": [
+      "Nuts"
+    ],
+    "shape": "Whole pies"
+  },
+  "10-doug-key-lime": {
+    "name": "Key Lime",
+    "description": "Classic key lime pie.",
+    "type": "sweet",
+    "madeWith": [
+      "Citrus",
+      "Custard and cream"
+    ],
+    "shape": "Whole pies"
+  },
+  "10-gabriel-sun-and-moon": {
+    "name": "Sun & Moon",
+    "description": "A roasted carrot and onion galette.",
+    "type": "savory",
+    "madeWith": [
+      "Vegetables"
+    ],
+    "shape": "Whole pies"
+  },
+  "10-gabriel-onion-shallot-ricotta": {
+    "name": "Onion Shallot Ricotta",
+    "description": "Onion, shallot and ricotta with a little harissa.",
+    "type": "savory",
+    "madeWith": [
+      "Vegetables",
+      "Cheese"
+    ],
+    "shape": "Whole pies"
+  },
+  "10-nikos-chocolate-pecan-cognac": {
+    "name": "Chocolate Pecan Cognac",
+    "description": "Chocolate and pecan with plenty of cognac.",
+    "type": "sweet",
+    "madeWith": [
+      "Chocolate",
+      "Nuts"
+    ],
+    "shape": "Whole pies"
+  },
+  "10-rob-gingerbread-candy-cane": {
+    "name": "Gingerbread Candy Cane",
+    "description": "Gingerbread, buttercream and crushed candy cane.",
+    "type": "sweet",
+    "madeWith": [
+      "Ginger and spice"
+    ],
+    "shape": "Whole pies"
+  },
+  "10-ryan-charcuterie-hand-pies": {
+    "name": "Charcuterie Hand Pies",
+    "description": "Brie, jam, bresaola and prosciutto on a cracker crust.",
+    "type": "savory",
+    "madeWith": [
+      "Meat",
+      "Cheese"
+    ],
+    "shape": "Hand pies"
+  },
+  "10-scott-bullseye-cheese-pie": {
+    "name": "Bullseye Cheese Pie",
+    "description": "Cheesecake, cocoa and coffee in rings, in a gluten-free graham crust.",
+    "type": "sweet",
+    "madeWith": [
+      "Cheese",
+      "Chocolate"
+    ],
+    "shape": "Whole pies"
+  }
+}

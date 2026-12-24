@@ -1,0 +1,233 @@
+[
+  {
+    "name": "Ben Greenwald",
+    "slug": "ben-greenwald",
+    "signaturePie": "03-ben-bees-knees",
+    "highlight": "The most first-choice votes of anyone",
+    "cardStats": [
+      "firstChoiceVotes",
+      "homemadeCrusts",
+      "topThrees"
+    ],
+    "style": "Ben builds the crust to suit the filling: rosemary crackers under a quiche, ginger snaps under pear, cornbread under chili, polenta under an Ivorian stew. The names get the same care, from Bees Knees to PEMDAS Quiche to Plumble.",
+    "knownFor": [
+      "Custom crusts",
+      "Quiche",
+      "Fruit curds",
+      "Punny names"
+    ]
+  },
+  {
+    "name": "Boris Yuditskiy",
+    "slug": "boris-yuditskiy",
+    "signaturePie": "09-boris-pikachu-empanadas",
+    "highlight": "A pie at every single meetup",
+    "cardStats": [
+      "pies",
+      "homemadeCrusts",
+      "firstChoiceVotes"
+    ],
+    "style": "Boris bakes places and memories: piroshki, Uzbek samsa, vatrushki, and empanadas from a trip to Argentina. The sweet pies go easy on the sugar so the fruit comes through, over a crust with plenty of butter.",
+    "knownFor": [
+      "Filled doughs",
+      "Less sugar",
+      "Homemade tomato sauce",
+      "Travel pies"
+    ]
+  },
+  {
+    "name": "Chris Curtis",
+    "slug": "chris-curtis",
+    "signaturePie": "09-chris-chocolate-hazelnut",
+    "highlight": "Won World’s Best Pie at a second meetup",
+    "cardStats": [
+      "wins",
+      "topThrees",
+      "firstChoiceVotes"
+    ],
+    "style": "Chris brings dinner-party cooking to a pie tin. One pie wrapped beef tenderloin, mushrooms and prosciutto in pastry. Another set chocolate and hazelnut against orange and candied rosemary.",
+    "knownFor": [
+      "Rich layers",
+      "Beef Wellington",
+      "Chocolate",
+      "Candied rosemary"
+    ]
+  },
+  {
+    "name": "Dallas Mellott",
+    "slug": "dallas-mellott",
+    "signaturePie": "03-dallas-blueberry-lemon-chia",
+    "highlight": "One sweet pie, one savory pie",
+    "cardStats": [
+      "pies",
+      "firstChoiceVotes",
+      "glutenFree"
+    ],
+    "style": "Dallas covers both ends of the table: a Philadelphia-style tomato pie at one meetup, then a no-bake blueberry and lemon pie thickened with chia at the next.",
+    "knownFor": [
+      "No-bake",
+      "Blueberry and lemon",
+      "Tomato pie"
+    ]
+  },
+  {
+    "name": "Dan Baer",
+    "slug": "dan-baer",
+    "signaturePie": "06-dan-sweet-mexican-corn",
+    "highlight": "Anti-Thanksgiving champion",
+    "cardStats": [
+      "wins",
+      "topThrees",
+      "firstChoiceVotes"
+    ],
+    "style": "Dan likes a pie with a story and a decorated top. One lattice carried a big letter D, another a peace sign. The fillings range from strained white corn custard to toffee cooked down slowly.",
+    "knownFor": [
+      "Decorated lattice",
+      "Family recipes",
+      "Corn custard",
+      "Slow-cooked toffee"
+    ]
+  },
+  {
+    "name": "Doug Sutton",
+    "slug": "doug-sutton",
+    "signaturePie": "07-doug-bourbon-waffle",
+    "highlight": "Top-three pies, both sweet and savory",
+    "cardStats": [
+      "topThrees",
+      "firstChoiceVotes",
+      "homemadeCrusts"
+    ],
+    "style": "Doug builds in layers and finishes with a sauce: barbecue pork under mashed potatoes, spiced beef with cherries and pomegranate yogurt, waffle bread pudding with churro sauce. Most of it is gluten-free.",
+    "knownFor": [
+      "Layers",
+      "Sauces",
+      "Gluten-free",
+      "Sweet meets savory"
+    ]
+  },
+  {
+    "name": "Gabriel Pestre",
+    "slug": "gabriel-pestre",
+    "signaturePie": "10-gabriel-onion-shallot-ricotta",
+    "highlight": "Brought two pies to a first meetup",
+    "cardStats": [
+      "pies",
+      "homemadeCrusts",
+      "savory"
+    ],
+    "style": "Gabriel arrived with two savory pies at once, both built around onions: a galette with roasted carrot, and another with shallot, ricotta and a little harissa.",
+    "knownFor": [
+      "Savory",
+      "Galettes",
+      "Harissa"
+    ]
+  },
+  {
+    "name": "Jordan Keiffer",
+    "slug": "jordan-keiffer",
+    "signaturePie": "07-jordan-beef-and-ale-hand-pies",
+    "highlight": "Pi Day champion",
+    "cardStats": [
+      "wins",
+      "homemadeCrusts",
+      "firstChoiceVotes"
+    ],
+    "style": "Jordan makes familiar flavors by hand: key limes squeezed one at a time, apples under a glazed lattice, and beef and Guinness sealed into single-serving pies. Papaya with toasted coconut was a trip to Panama.",
+    "knownFor": [
+      "Hand pies",
+      "Guinness gravy",
+      "Glazed lattice",
+      "Key lime"
+    ]
+  },
+  {
+    "name": "Nikos Fytilis",
+    "slug": "nikos-fytilis",
+    "signaturePie": "03-nikos-orange",
+    "highlight": "Champion of the first Invitational",
+    "cardStats": [
+      "wins",
+      "topThrees",
+      "firstChoiceVotes"
+    ],
+    "style": "Greek baking runs through Nikos’s pies: homemade phyllo, orange soaked in syrup, tahini and honey in boat-shaped pastry, and a spiced Christmas cookie base under chocolate ganache.",
+    "knownFor": [
+      "Greek classics",
+      "Homemade phyllo",
+      "Chocolate",
+      "Citrus syrup"
+    ]
+  },
+  {
+    "name": "Pat Strickler",
+    "slug": "pat-strickler",
+    "signaturePie": "03-pat-peanut-butter-oreo",
+    "highlight": "Runner-up at two meetups in a row",
+    "cardStats": [
+      "topThrees",
+      "firstChoiceVotes",
+      "savory"
+    ],
+    "style": "Pat makes comfort food in a crust. Whipped peanut butter goes into Oreo, pumpkin turns savory with garlic and rosemary, and a double cheeseburger arrives with the pickles on top.",
+    "knownFor": [
+      "Comfort food",
+      "Peanut butter",
+      "Savory pumpkin"
+    ]
+  },
+  {
+    "name": "Rob Greenwald",
+    "slug": "rob-greenwald",
+    "signaturePie": "04-rob-lemon-pistachio",
+    "highlight": "Two-time World’s Best Pie winner",
+    "cardStats": [
+      "wins",
+      "homemadeCrusts",
+      "firstChoiceVotes"
+    ],
+    "style": "Rob asks what else could be a pie, then makes it: a giant pop-tart, a giant fig newton, a corn dog baked in a crust. Every one of them has had a homemade crust, including the pistachio graham that won.",
+    "knownFor": [
+      "Giant versions",
+      "Homemade crusts",
+      "Whipped toppings",
+      "Reinvented classics"
+    ]
+  },
+  {
+    "name": "Ryan Harrington",
+    "slug": "ryan-harrington",
+    "signaturePie": "08-ryan-mango-tart",
+    "highlight": "World Cup Invitational champion",
+    "cardStats": [
+      "wins",
+      "topThrees",
+      "firstChoiceVotes"
+    ],
+    "style": "Ryan pairs flavors from far apart: ube with yuzu, mango with hibiscus, brie with bresaola and jam. Hand pies are a specialty, from ground beef to raspberry brownie to charcuterie.",
+    "knownFor": [
+      "Hand pies",
+      "Global flavors",
+      "Fruit and cream",
+      "Charcuterie"
+    ]
+  },
+  {
+    "name": "Scott Curtis",
+    "slug": "scott-curtis",
+    "signaturePie": "10-scott-bullseye-cheese-pie",
+    "highlight": "Two-time World’s Best Pie winner",
+    "cardStats": [
+      "wins",
+      "topThrees",
+      "firstChoiceVotes"
+    ],
+    "style": "Scott gives a pie a strong look: an American flag in peach and berries, a bullseye in cheesecake and cocoa. The savory side is just as careful, with gravy made from a home-roasted chicken’s own drippings.",
+    "knownFor": [
+      "Pies with a picture",
+      "From-scratch gravy",
+      "Cheesecake",
+      "Fruit and nuts"
+    ]
+  }
+]

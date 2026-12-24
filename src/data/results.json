@@ -1,0 +1,340 @@
+{
+  "02-ben-spinach-goat-cheese-sundried-tomato-quiche": {
+    "place": 6,
+    "tied": true,
+    "firstChoiceVotes": 0
+  },
+  "02-boris-mixed-berry-ginger": {
+    "place": 6,
+    "tied": true,
+    "firstChoiceVotes": 0
+  },
+  "02-dallas-tomato-pie": {
+    "place": 5,
+    "firstChoiceVotes": 1
+  },
+  "02-dan-minced-fruit": {
+    "place": 2,
+    "tied": true,
+    "firstChoiceVotes": 2
+  },
+  "02-doug-sour-cream-pear": {
+    "place": 2,
+    "tied": true,
+    "firstChoiceVotes": 2
+  },
+  "02-nikos-spanakopita": {
+    "place": 2,
+    "tied": true,
+    "firstChoiceVotes": 2
+  },
+  "02-pat-pecan": {
+    "place": 6,
+    "tied": true,
+    "firstChoiceVotes": 0
+  },
+  "02-rob-eggplant-tomato": {
+    "place": 1,
+    "firstChoiceVotes": 3
+  },
+  "02-ryan-beef-hand-pies": {
+    "place": 6,
+    "tied": true,
+    "firstChoiceVotes": 0
+  },
+  "02-scott-spinach-ricotta-torte": {
+    "place": 6,
+    "tied": true,
+    "firstChoiceVotes": 0
+  },
+  "03-ben-bees-knees": {
+    "place": 2,
+    "firstChoiceVotes": 4
+  },
+  "03-boris-piroshki-hand-pies": {
+    "place": 5,
+    "tied": true,
+    "firstChoiceVotes": 1
+  },
+  "03-dallas-blueberry-lemon-chia": {
+    "place": 8,
+    "tied": true,
+    "firstChoiceVotes": 0
+  },
+  "03-dan-blueberry": {
+    "place": 5,
+    "tied": true,
+    "firstChoiceVotes": 1
+  },
+  "03-doug-bbq-pork": {
+    "place": 4,
+    "firstChoiceVotes": 2
+  },
+  "03-nikos-orange": {
+    "place": 1,
+    "firstChoiceVotes": 5
+  },
+  "03-pat-peanut-butter-oreo": {
+    "place": 3,
+    "firstChoiceVotes": 3
+  },
+  "03-rob-dark-chocolate-shoofly": {
+    "place": 5,
+    "tied": true,
+    "firstChoiceVotes": 1
+  },
+  "03-ryan-chocolate-peanut-butter": {
+    "place": 8,
+    "tied": true,
+    "firstChoiceVotes": 0
+  },
+  "03-scott-apple-nut-date": {
+    "place": 8,
+    "tied": true,
+    "firstChoiceVotes": 0
+  },
+  "04-ben-tex-mex": {
+    "place": 6,
+    "firstChoiceVotes": 0
+  },
+  "04-boris-desperation": {
+    "place": 4,
+    "firstChoiceVotes": 1
+  },
+  "04-dan-onion": {
+    "place": 7,
+    "firstChoiceVotes": 0
+  },
+  "04-doug-smores": {
+    "place": 5,
+    "firstChoiceVotes": 0
+  },
+  "04-rob-lemon-pistachio": {
+    "place": 1,
+    "firstChoiceVotes": 2
+  },
+  "04-ryan-peach-salad": {
+    "place": 2,
+    "firstChoiceVotes": 2
+  },
+  "04-scott-american-flag": {
+    "place": 3,
+    "firstChoiceVotes": 2
+  },
+  "05-ben-balsamic-mushroom-caramelized-onion-fig": {
+    "place": 7,
+    "firstChoiceVotes": 0
+  },
+  "05-boris-tomato-pie": {
+    "place": 4,
+    "firstChoiceVotes": 1
+  },
+  "05-dan-banoffee": {
+    "place": 5,
+    "firstChoiceVotes": 0
+  },
+  "05-pat-savory-pumpkin": {
+    "place": 2,
+    "firstChoiceVotes": 1
+  },
+  "05-rob-blueberry-poptart": {
+    "place": 3,
+    "firstChoiceVotes": 1
+  },
+  "05-ryan-french-onion-soup": {
+    "place": 6,
+    "firstChoiceVotes": 0
+  },
+  "05-scott-chicken-pot-pie": {
+    "place": 1,
+    "firstChoiceVotes": 4
+  },
+  "06-ben-pear-ginger": {
+    "place": 9,
+    "firstChoiceVotes": 0
+  },
+  "06-boris-lemon-meringue": {
+    "place": 8,
+    "firstChoiceVotes": 0
+  },
+  "06-dan-sweet-mexican-corn": {
+    "place": 1,
+    "firstChoiceVotes": 4
+  },
+  "06-doug-potato-pesto-pistachio": {
+    "place": 10,
+    "firstChoiceVotes": 0
+  },
+  "06-jordan-key-lime-2": {
+    "place": 6,
+    "firstChoiceVotes": 0
+  },
+  "06-nikos-christmas-cookie": {
+    "place": 7,
+    "pair": true,
+    "firstChoiceVotes": 0
+  },
+  "06-nikos-chocolate-bonanza": {
+    "place": 7,
+    "pair": true,
+    "firstChoiceVotes": 0
+  },
+  "06-pat-double-cheeseburger-gf": {
+    "place": 2,
+    "firstChoiceVotes": 3
+  },
+  "06-rob-cheesy-orange-marmalade-tart": {
+    "place": 5,
+    "firstChoiceVotes": 1
+  },
+  "06-ryan-raspberry-brownie-hand-pies": {
+    "place": 4,
+    "firstChoiceVotes": 1
+  },
+  "06-scott-spinach-leek-quiche": {
+    "place": 3,
+    "firstChoiceVotes": 1
+  },
+  "07-ben-pemdas-quiche": {
+    "place": 2,
+    "firstChoiceVotes": 2
+  },
+  "07-boris-tangelo-lime": {
+    "place": 4,
+    "firstChoiceVotes": 0
+  },
+  "07-doug-bourbon-waffle": {
+    "place": 3,
+    "firstChoiceVotes": 1
+  },
+  "07-jordan-beef-and-ale-hand-pies": {
+    "place": 1,
+    "firstChoiceVotes": 4
+  },
+  "07-nikos-tahini-chocolate": {
+    "place": 6,
+    "tied": true,
+    "firstChoiceVotes": 0
+  },
+  "07-rob-newton-two-ways": {
+    "place": 5,
+    "firstChoiceVotes": 0
+  },
+  "07-ryan-pepperoni-hot-honey": {
+    "place": 6,
+    "tied": true,
+    "firstChoiceVotes": 0
+  },
+  "08-ben-kedjenou-stew": {
+    "place": 2,
+    "firstChoiceVotes": 5
+  },
+  "08-boris-kok-samsa": {
+    "place": 7,
+    "firstChoiceVotes": 0
+  },
+  "08-chris-chicken-pot-pie": {
+    "place": 4,
+    "firstChoiceVotes": 2
+  },
+  "08-doug-group-j": {
+    "place": 3,
+    "firstChoiceVotes": 2
+  },
+  "08-jordan-panama-papaya": {
+    "place": 6,
+    "firstChoiceVotes": 0
+  },
+  "08-rob-quindim": {
+    "place": 5,
+    "firstChoiceVotes": 1
+  },
+  "08-ryan-mango-tart": {
+    "place": 1,
+    "firstChoiceVotes": 6
+  },
+  "08-scott-cherry-almond-custard": {
+    "place": 8,
+    "firstChoiceVotes": 0
+  },
+  "09-ben-plumble": {
+    "place": 6,
+    "firstChoiceVotes": 0
+  },
+  "09-boris-pikachu-empanadas": {
+    "place": 2,
+    "firstChoiceVotes": 3
+  },
+  "09-chris-chocolate-hazelnut": {
+    "place": 1,
+    "firstChoiceVotes": 3
+  },
+  "09-dan-eskimo": {
+    "place": 8,
+    "firstChoiceVotes": 0
+  },
+  "09-jordan-apple": {
+    "place": 7,
+    "firstChoiceVotes": 0
+  },
+  "09-rob-corn-dog": {
+    "place": 5,
+    "firstChoiceVotes": 0
+  },
+  "09-ryan-ube-yuzu": {
+    "place": 3,
+    "firstChoiceVotes": 2
+  },
+  "09-scott-sweet-potato-shepherds": {
+    "place": 4,
+    "firstChoiceVotes": 0
+  },
+  "10-ben-raspberry-lemon-rosemary": {
+    "place": 4,
+    "firstChoiceVotes": 2
+  },
+  "10-boris-vatrushki": {
+    "place": 6,
+    "firstChoiceVotes": 0
+  },
+  "10-chris-beef-wellington": {
+    "place": 3,
+    "firstChoiceVotes": 2
+  },
+  "10-dan-pecan": {
+    "place": 9,
+    "tied": true,
+    "firstChoiceVotes": 0
+  },
+  "10-doug-key-lime": {
+    "place": 9,
+    "tied": true,
+    "firstChoiceVotes": 0
+  },
+  "10-gabriel-sun-and-moon": {
+    "place": 8,
+    "pair": true,
+    "firstChoiceVotes": 0
+  },
+  "10-gabriel-onion-shallot-ricotta": {
+    "place": 8,
+    "pair": true,
+    "firstChoiceVotes": 0
+  },
+  "10-nikos-chocolate-pecan-cognac": {
+    "place": 5,
+    "firstChoiceVotes": 1
+  },
+  "10-rob-gingerbread-candy-cane": {
+    "place": 7,
+    "firstChoiceVotes": 0
+  },
+  "10-ryan-charcuterie-hand-pies": {
+    "place": 2,
+    "firstChoiceVotes": 1
+  },
+  "10-scott-bullseye-cheese-pie": {
+    "place": 1,
+    "firstChoiceVotes": 4
+  }
+}

@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site.js';
+import laws from '../content/pie-laws.json';
+const updated = new Date(laws.updated + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
+const plate = `background-image: url(${url('/plate.svg')})`;
+---
+<Base title="The Pie Laws" description={laws.mission}>
+  <section class="band" style="background: var(--brick); color: var(--cream)"><h1>The Pie Laws</h1><p>{laws.mission}</p></section>
+  <div class="content cols">
+    <nav aria-label="Pie Laws"><ol>{laws.laws.map((l) => <li><a href={`#law-${l.number}`}><span>{l.number}</span>{l.title}</a></li>)}</ol></nav>
+    <div>
+      {laws.laws.map((l) => (
+        <article id={`law-${l.number}`}>
+          <span class="number" style={plate}>{l.number}</span>
+          <div><h2>{l.title}</h2>{l.text.map((t) => <p>{t}</p>)}{l.list.length > 0 && <ul>{l.list.map((t) => <li>{t}</li>)}</ul>}</div>
+        </article>
+      ))}
+      <section class="voting"><h2>Voting procedure</h2><ul>{laws.votingProcedure.map((t) => <li>{t}</li>)}</ul></section>
+      <p class="updated">Last updated {updated}.</p>
+    </div>
+  </div>
+</Base>
+<style>
+  h1 { font-size: clamp(52px, 8.6vw, 124px); }
+  h2 { font-size: clamp(30px, 3vw, 40px); margin-bottom: 12px; }
+  .cols { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 72px; align-items: start; }
+  nav { position: sticky; top: 28px; }
+  nav ol { list-style: none; padding: 0; }
+  nav a { display: flex; gap: 12px; align-items: center; min-height: 36px; text-decoration: none; color: var(--navy); font-weight: 600; font-size: 16px; line-height: 1.2; }
+  nav a:hover { color: var(--brick); text-decoration: underline; }
+  nav span { font-family: var(--display); font-weight: 700; color: var(--brick); min-width: 24px; }
+  article { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 32px; padding-bottom: 52px; scroll-margin-top: 28px; }
+  article p, li { font-size: 19px; line-height: 1.6; max-width: 36em; }
+  article p + p { margin-top: 12px; }
+  ul { padding-left: 22px; margin-top: 12px; }
+  .number { display: flex; align-items: center; justify-content: center; width: 104px; height: 104px; background-size: cover; color: var(--brick); font: 700 40px/1 var(--display); }
+  .voting { background: var(--gold); border-radius: 6px; padding: clamp(24px, 3.4vw, 48px); }
+  .voting li + li { margin-top: 8px; }
+  .updated { margin-top: 32px; font-size: 16px; }
+  @media (max-width: 900px) {
+    .cols { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    nav { position: static; }
+    nav ol { columns: 2; }
+    nav a { min-height: 44px; break-inside: avoid; }
+    article { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  }
+</style>

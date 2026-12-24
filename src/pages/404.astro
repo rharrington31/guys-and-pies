@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site.js';
+---
+<Base title="Page not found" description="This page does not exist.">
+  <div class="content"><h1>No pie here</h1><p class="lede" style="margin-bottom: 28px">This page does not exist, or it has moved.</p><a class="pill" href={url('/recipes/')}>See all the pies</a></div>
+</Base>

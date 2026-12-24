@@ -1,0 +1,25 @@
+---
+// A row that scrolls sideways, with arrow buttons
+const { label } = Astro.props;
+---
+<div class="shelf-wrap">
+  <div class="shelf-head edge">
+    <div><slot name="head" /></div>
+    <div class="arrows">
+      <button type="button" class="round" data-dir="-1" aria-label={`Scroll ${label} back`}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+      <button type="button" class="round" data-dir="1" aria-label={`Scroll ${label} forward`}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+    </div>
+  </div>
+  <div class="shelf edge" tabindex="0" role="group" aria-label={label}><slot /></div>
+</div>
+<script>
+  for (const wrap of document.querySelectorAll('.shelf-wrap')) {
+    const shelf = wrap.querySelector<HTMLElement>('.shelf')!;
+    for (const button of wrap.querySelectorAll<HTMLElement>('.arrows button')) {
+      button.addEventListener('click', () => {
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        shelf.scrollBy({ left: Number(button.dataset.dir) * shelf.clientWidth * 0.8, behavior: still ? 'auto' : 'smooth' });
+      });
+    }
+  }
+</script>

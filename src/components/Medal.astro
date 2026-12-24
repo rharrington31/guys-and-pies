@@ -1,0 +1,7 @@
+---
+// 0 is a plain plate, 1 to 3 are gold, silver and bronze
+import { url } from '../lib/site.js';
+const { place = 0 } = Astro.props;
+const file = ['plate-small', 'medal-gold', 'medal-silver', 'medal-bronze'][place];
+---
+<span class="medal"><img src={url(`/${file}.svg`)} alt="" width="58" height="58" loading="lazy" />{place > 0 && <span>{place}</span>}</span>

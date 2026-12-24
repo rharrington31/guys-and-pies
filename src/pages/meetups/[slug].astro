@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import Strip from '../../components/Strip.astro';
+import Pie from '../../components/Pie.astro';
+import { meetups, url } from '../../lib/site.js';
+
+export function getStaticPaths() {
+  return meetups.map((m, i) => ({ params: { slug: m.slug }, props: { m, before: meetups[i - 1], after: meetups[i + 1] } }));
+}
+const { m, before, after } = Astro.props;
+const top = m.winner ? m.pies.slice(0, 3) : [];
+const rest = m.pies.slice(top.length);
+// Several pies can share second or third place, and then the podium is not exactly a top three
+const clean = m.pies.filter((p) => p.medal).length === 3;
+const all = { href: url('/#meetups'), theme: 'All meetups' };
+---
+<Base title={m.theme} description={`${m.pies.length} pies from the ${m.theme} meetup, ${m.shortDate}.`}>
+  <Strip slot="strip" kind="meetups" current={m.slug} />
+  <section class="band" style={`background: ${m.bg}; color: ${m.fg}`}>
+    <p class="when">{m.shortDate}, {m.pies.length} pies</p>
+    <h1>{m.theme}</h1>
+    <p>{m.brief} {m.winner ? 'Voted by everyone at the table.' : 'There was no vote at the first one, just pie.'}</p>
+  </section>
+  <div class="content">
+    {top.length > 0 && (
+      <section class="section-gap">
+        <h2 class="section-title">{clean ? 'Top three' : 'On the podium'}</h2>
+        <div class="podium">{top.map((p) => <Pie pie={p} result={p.result} baker description sizes="(max-width: 760px) 70vw, 330px" />)}</div>
+      </section>
+    )}
+    <section>
+      <h2 class="section-title">{top.length ? 'The rest of the table' : `All ${rest.length} pies`}</h2>
+      <div class="grid">{rest.map((p) => <Pie pie={p} result={p.result} baker description />)}</div>
+    </section>
+    <nav class="next-prev" aria-label="More meetups">
+      <a href={(before ?? all).href}><small>{before ? 'Earlier meetup' : 'Back to'}</small>{(before ?? all).theme}</a>
+      <a href={(after ?? all).href}><small>{after ? 'Later meetup' : 'Back to'}</small>{(after ?? all).theme}</a>
+    </nav>
+  </div>
+</Base>
