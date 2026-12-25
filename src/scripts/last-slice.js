@@ -10,31 +10,42 @@ const SLEEVES = [['#1c2742', '#f5eedf'], ['#f5eedf', '#1c2742'], ['#3f6b5c', '#f
 // from: seconds before this visitor turns up. slow: how long it takes compared with an ordinary hand.
 const KINDS = {
   hand: { from: 0, often: 6, slow: 1, hits: 1, label: 'Hands, assorted', thief: 'A hand', says: ['No.', 'Not yours.', 'Ask the baker.', 'Hands off.', 'We saw that.'] },
-  fork: { from: 9, often: 2.4, slow: 0.95, hits: 1, label: 'Forks', thief: 'A fork', says: ['Fork noted.', 'Bold.', 'Put it down.'] },
-  sneak: { from: 16, often: 2, slow: 1.35, hits: 1, label: 'Hands, assorted', thief: 'A hand that was “just resting”', says: ['Just resting?', 'Nice try.'] },
-  paw: { from: 22, often: 2.2, slow: 0.72, hits: 1, label: 'Dog', thief: 'An unapologetic dog', says: ['That was a dog.', 'Same dog.', 'Good dog. No.'] },
-  impostor: { from: 27, often: 1.5, slow: 1.1, hits: 1, label: 'Impostors', thief: 'Someone in the wrong oven mitt', says: ['That was not the baker.', 'Wrong mitt.'] },
-  glove: { from: 36, often: 1.2, slow: 1.7, hits: 2, label: 'Astronauts', thief: 'An astronaut', says: ['Long way to come.', 'Go home.'] },
-  raccoon: { from: 42, often: 1.3, slow: 0.95, hits: 1, label: 'Raccoon paws', thief: 'A raccoon', says: ['Raccoon.', 'Both of them.', 'Check the bins.'] },
-  tentacle: { from: 50, often: 1.4, slow: 1.5, hits: 2, label: 'Unclear', thief: 'Something with suckers', says: ['That is not a guy.', 'No, thank you.'] },
+  fork: { from: 12, often: 2.4, slow: 0.95, hits: 1, label: 'Forks', thief: 'A fork', says: ['Fork noted.', 'Bold.', 'Put it down.'] },
+  sneak: { from: 28, often: 2, slow: 1.35, hits: 1, label: 'Hands, assorted', thief: 'A hand that was “just resting”', says: ['Just resting?', 'Nice try.'] },
+  paw: { from: 40, often: 2.2, slow: 0.72, hits: 1, label: 'Dog', thief: 'An unapologetic dog', says: ['That was a dog.', 'Same dog.', 'Good dog. No.'] },
+  impostor: { from: 55, often: 1.5, slow: 1.1, hits: 1, label: 'Impostors', thief: 'Someone in the wrong oven mitt', says: ['That was not the baker.', 'Wrong mitt.'] },
+  glove: { from: 75, often: 1.2, slow: 1.7, hits: 2, label: 'Astronauts', thief: 'An astronaut', says: ['Long way to come.', 'Go home.'] },
+  raccoon: { from: 95, often: 1.3, slow: 0.95, hits: 1, label: 'Raccoon paws', thief: 'A raccoon', says: ['Raccoon.', 'Both of them.', 'Check the bins.'] },
+  tentacle: { from: 115, often: 1.4, slow: 1.5, hits: 2, label: 'Unclear', thief: 'Something with suckers', says: ['That is not a guy.', 'No, thank you.'] },
 };
-// Coasters turn up on the table, one for each meetup's theme. Smack one to use it.
-// The number is the meetup's, and lasts is in seconds. A new meetup has no power-up until one is added here.
+// Smacks fill a meter. It pays out a coaster, then a choice of spoon upgrade, then a coaster, and so on.
+// Each one belongs to a meetup and shows its theme. A new meetup has none until you add one here.
+// Coasters are used once. lasts is in seconds.
 const POWERS = [
   { id: 'whole', meetup: 1, does: 'A whole pie. Plate refilled.' },
-  { id: 'ladle', meetup: 2, lasts: 8, does: 'Lunch is served with a ladle. It hits everything nearby.' },
-  { id: 'guest', meetup: 3, lasts: 8, does: 'You brought a guest. The guest brought a spoon.' },
   { id: 'fireworks', meetup: 4, does: 'Everybody back up.' },
   { id: 'versus', meetup: 5, lasts: 8, does: 'Sides were assigned. They are fighting.' },
   { id: 'turkey', meetup: 6, lasts: 7, does: 'Nobody will touch the turkey.' },
-  { id: 'stop', meetup: 7, lasts: 3.14, does: 'Time stops for 3.14 seconds.' },
+  { id: 'stop', meetup: 7, lasts: 3.14, does: 'Time stops.' },
   { id: 'ball', meetup: 8, lasts: 8, does: 'The ball is defending.' },
   { id: 'choice', meetup: 9, does: '' }, // Baker's choice: any of the others
   { id: 'snow', meetup: 10, lasts: 8, does: 'Everyone slows down.' },
   { id: 'rewind', meetup: 11, does: 'Take two. Everyone back to their places.' },
 ];
-const rankFor = (n) => n < 5 ? 'Bystander' : n < 20 ? 'Assistant to the Spoon' : n < 45 ? 'Keeper of the Slice' : n < 80 ? 'Table Marshal' : 'Undefeated, Until Now';
-const moodFor = (t) => t < 14 ? 'civil' : t < 32 ? 'peckish' : t < 55 ? 'grabby' : t < 85 ? 'lawless' : 'a disgrace';
+// Upgrades stay for the rest of the game. does has one line for each level.
+const UPGRADES = [
+  { id: 'whole', meetup: 1, name: 'A generous baker', does: ['The baker brings pie more often.', 'Even more often.'] },
+  { id: 'ladle', meetup: 2, name: 'A bigger bowl', does: ['Smacks hit every hand nearby.', 'Smacks reach further.', 'Now it’s basically a ladle.'] },
+  { id: 'guest', meetup: 3, name: 'A second spoon', does: ['A guest stays and smacks on their own.', 'The guest gets quicker.', 'The guest is showing off.'] },
+  { id: 'fireworks', meetup: 4, name: 'A sparkler on the handle', does: ['Every 20th smack sends everyone home.', 'Every 16th smack sends everyone home.', 'Every 12th smack sends everyone home.'] },
+  { id: 'versus', meetup: 5, name: 'A double-sided spoon', does: ['Tough visitors leave after one smack.'] },
+  { id: 'stop', meetup: 7, name: '3.14 more seconds', does: ['Coasters last 3.14 seconds longer.', 'And another 3.14 seconds.'] },
+  { id: 'ball', meetup: 8, name: 'Extra bounce', does: ['Each smack knocks back one more hand.', 'Each smack knocks back two more hands.'] },
+  { id: 'snow', meetup: 10, name: 'A frosted spoon', does: ['Hands move 8% slower.', 'Hands move 16% slower.', 'Hands move 24% slower.'] },
+  { id: 'rewind', meetup: 11, name: 'Take two', does: ['If the last slice goes, you get it back. Once.', 'One more second chance.', 'And one more after that.'] },
+];
+const rankFor = (n) => n < 10 ? 'Bystander' : n < 50 ? 'Assistant to the Spoon' : n < 120 ? 'Keeper of the Slice' : n < 250 ? 'Table Marshal' : 'Undefeated, Until Now';
+const moodFor = (t) => t < 25 ? 'civil' : t < 60 ? 'peckish' : t < 110 ? 'grabby' : t < 180 ? 'lawless' : 'a disgrace';
 
 const readBest = () => { try { return Number(localStorage.getItem(BEST)) || 0; } catch { return 0; } };
 const saveBest = (n) => { try { localStorage.setItem(BEST, String(n)); } catch { /* not kept */ } };
@@ -90,7 +101,8 @@ class LastSlice {
   begin() {
     this.clock = 0; this.time = 0; this.score = 0; this.counts = {}; this.struck = 0; this.rescued = 0;
     this.slices = []; this.arms = []; this.words = []; this.crumbs = []; this.banned = 0;
-    this.powers = new Map(); this.used = 0; this.bag = []; this.coaster = null; this.nextCoaster = 8; this.streak = 0;
+    this.powers = new Map(); this.used = 0; this.bag = []; this.coaster = null; this.streak = 0;
+    this.levels = {}; this.charge = 0; this.rewards = 0; this.smacks = 0; this.saves = 0;
     this.sparks = []; this.guest = { x: 0, y: 0, mouse: true, swing: 0, wait: 0 };
     this.wait = 0.4; this.ending = 0; this.thief = null; this.bestBefore = this.best; this.playing = false;
     const old = this.pie;
@@ -108,7 +120,14 @@ class LastSlice {
     this.part('best').textContent = this.best;
     const mood = this.part('mood'), now = moodFor(this.time);
     if (mood.textContent !== now) mood.textContent = now;
+    const next = this.part('next'), coming = this.upgradeNext() ? 'Spoon upgrade' : 'Coaster';
+    if (next.textContent !== coming) next.textContent = coming;
+    this.part('charge').style.width = Math.min(1, this.charge / this.need()) * 100 + '%';
   }
+  level(id) { return this.levels[id] ?? 0; }
+  need() { return Math.min(26, 8 + this.rewards * 1.5); }
+  upgradeNext() { return this.rewards % 2 === 1 && this.upgradesLeft().length > 0; }
+  upgradesLeft() { return UPGRADES.filter((g) => this.themes[g.meetup] && this.level(g.id) < g.does.length); }
   size() {
     const W = this.canvas.clientWidth, H = this.canvas.clientHeight, m = Math.min(W, H);
     const cx = W / 2, cy = H / 2 + (H > W ? 14 : 24);
@@ -130,7 +149,8 @@ class LastSlice {
     const open = Object.entries(KINDS).filter(([name, k]) => this.time >= k.from && !(name === 'tentacle' && this.arms.some((a) => a.kind === name)));
     let roll = Math.random() * open.reduce((n, [, k]) => n + k.often, 0);
     const kind = (open.find(([, k]) => (roll -= k.often) < 0) ?? open[0])[0];
-    const pace = Math.max(1.15, 3.9 * Math.exp(-this.time / 62));
+    // Gentle for six minutes, then quicker for whoever is still going
+    const pace = (1.1 + 2.8 * Math.exp(-this.time / 170)) / (1 + Math.max(0, this.time - 360) / 200);
     const angle = this.freeAngle();
     this.arms.push(this.arm(kind, angle, pace * KINDS[kind].slow));
     if (kind === 'raccoon') this.arms.push(this.arm(kind, angle + 0.42, pace * KINDS[kind].slow * 1.12)); // it has two
@@ -162,9 +182,10 @@ class LastSlice {
       const [px, py] = this.coasterAt(s);
       if (Math.hypot(x - px, y - py) < Math.max(38, s.u * 0.85)) { this.use(this.coaster.power); return; }
     }
-    if (this.powers.has('ladle')) {
-      const near = this.arms.filter((a) => { const t = this.tip(a, s); return a.kind !== 'baker' && this.reaching(a) && Math.hypot(t.x - x, t.y - y) < s.u * 3.4; });
-      if (near.length) { for (const a of near) this.knock(a); return; }
+    const reach = [0, 1.5, 2.1, 2.8][this.level('ladle')] * s.u;
+    if (reach) {
+      const near = this.arms.filter((a) => { const t = this.tip(a, s); return a.kind !== 'baker' && this.reaching(a) && Math.hypot(t.x - x, t.y - y) < reach; });
+      if (near.length) { for (const a of near) this.hit(a, x, y); return; }
     }
     let found = null, closest = Infinity;
     for (const a of this.arms) {
@@ -199,15 +220,21 @@ class LastSlice {
       this.say('That was the baker. Spoon confiscated.', x, y, 1.6);
       return;
     }
-    a.stars = 1; a.hits--;
+    a.stars = 1; a.hits -= this.level('versus') ? 2 : 1;
     const kind = KINDS[a.kind];
     if (a.hits > 0) { a.t = Math.max(0, a.t - a.takes * 0.3); a.p = this.progress(a); this.say(kind.says[0], x, y); return; }
     if (a.slice) this.say('Put it back.', x, y);
     else if (kind.hits > 1) this.say(kind.says[1], x, y);
     else if (!this.counts[a.kind] || Math.random() < 0.3) this.say(this.counts[a.kind] ? pick(kind.says) : kind.says[0], x, y);
     this.knock(a);
-    if (++this.streak % 10 === 0 && !this.coaster) { this.putCoaster(); this.say(`${this.streak} without a miss. Have a coaster.`, x, y, 1.4); }
+    this.charge++; this.smacks++;
+    if (++this.streak % 10 === 0 && this.charge < this.need()) { this.charge = this.need(); this.say(`${this.streak} without a miss. Very good.`, x, y, 1.4); }
+    const others = this.arms.filter((b) => b.kind !== 'baker' && this.reaching(b) && b.p > 0.1).sort((b, c) => c.p - b.p);
+    others.slice(0, this.level('ball')).forEach((b) => this.knock(b));
+    if (this.sparkler() === 0) this.fireworks();
   }
+  // Smacks left until the sparkler goes off, or -1 without one. 0 means it goes off now.
+  sparkler() { const every = [0, 20, 16, 12][this.level('fireworks')]; return every ? (every - this.smacks % every) % every : -1; }
   // Sends an arm home, whoever did it
   knock(a) {
     if (a.slice) { this.slices.push(a.slice); a.slice = null; this.rescued++; }
@@ -225,32 +252,67 @@ class LastSlice {
   }
   coasterAt({ W, H, cx, cy, u, R }) {
     const { angle } = this.coaster;
-    return [clamp(cx + Math.cos(angle) * R * 1.55, u, W - u), clamp(cy + Math.sin(angle) * R * 1.55, 100 + u * 0.8, H - 70 - u * 0.8)];
+    return [clamp(cx + Math.cos(angle) * R * 1.55, u, W - u), clamp(cy + Math.sin(angle) * R * 1.55, (W < 700 ? 150 : 100) + u * 0.8, H - 70 - u * 0.8)];
+  }
+  reward() { this.charge = 0; this.rewards++; }
+  // Everything waits while an upgrade is chosen
+  choose() {
+    const offers = this.upgradesLeft().sort(() => Math.random() - 0.5).slice(0, 3);
+    this.part('offers').replaceChildren(...offers.map((g) => {
+      const button = document.createElement('button'), picture = document.createElement('canvas'), level = this.level(g.id);
+      button.type = 'button'; picture.width = picture.height = 144;
+      const c = picture.getContext('2d'); c.translate(72, 72); c.scale(58, 58); this.icon(c, g.id);
+      const words = document.createElement('span');
+      const add = (tag, text) => { const el = document.createElement(tag); el.textContent = text; words.append(el); };
+      add('strong', g.name); add('span', g.does[level]);
+      add('small', this.themes[g.meetup] + (g.does.length > 1 ? ` · Level ${level + 1} of ${g.does.length}` : ''));
+      button.append(picture, words);
+      button.addEventListener('click', () => this.upgrade(g));
+      return button;
+    }));
+    const box = this.part('offers');
+    // A smack already on its way shouldn't pick one
+    box.inert = true;
+    this.words = []; this.draw();
+    this.dialog.dataset.mode = 'choose';
+    setTimeout(() => { box.inert = false; if (this.dialog.dataset.mode === 'choose') box.firstElementChild.focus({ preventScroll: true }); }, 600);
+  }
+  upgrade(g) {
+    if (this.dialog.dataset.mode !== 'choose') return;
+    this.levels[g.id] = this.level(g.id) + 1;
+    if (g.id === 'rewind') this.saves++;
+    this.reward(); this.sync();
+    this.spoon.mouse = false; this.spoon.swing = 0;
+    this.words = [{ text: g.name, big: true, t: 1.2 }];
+    this.wait = Math.max(this.wait, 0.8);
+    this.dialog.dataset.mode = 'play';
+    this.table.focus({ preventScroll: true });
   }
   putCoaster() {
     if (!this.bag.length) this.bag = POWERS.filter((p) => this.themes[p.meetup]).sort(() => Math.random() - 0.5);
-    this.coaster = { power: this.bag.pop(), angle: pick([0.5, 0.8, 2.35, 2.65, 3.6, 3.9, 5.5, 5.8]), t: 6.5, first: !this.used };
-    this.nextCoaster = this.time + 11 + Math.random() * 4;
+    this.coaster = { power: this.bag.pop(), angle: pick([0.5, 0.8, 2.35, 2.65, 3.6, 3.9, 5.5, 5.8]), t: 8, first: !this.used };
   }
   use(power) {
     const theme = this.themes[power.meetup];
     this.coaster = null; this.used++;
     if (power.id === 'choice') power = pick(POWERS.filter((p) => p.id !== 'choice'));
     this.words = [{ text: theme, small: power.does, big: true, t: 2 }];
-    if (power.lasts) this.powers.set(power.id, { left: power.lasts, lasts: power.lasts, theme });
+    if (power.lasts) { const lasts = power.lasts + 3.14 * this.level('stop'); this.powers.set(power.id, { left: lasts, lasts, theme }); }
     const others = this.arms.filter((a) => a.kind !== 'baker' && this.reaching(a));
     if (power.id === 'whole') for (let place = this.freePlace(); place !== undefined; place = this.freePlace()) this.slices.push({ place });
-    if (power.id === 'fireworks') {
-      others.forEach((a) => this.knock(a)); this.wait = Math.max(this.wait, 1.2);
-      const s = this.size();
-      for (let i = 0; i < (this.still.matches ? 0 : 5); i++) {
-        const x = s.W * (0.14 + 0.18 * i), y = s.H * (i % 2 ? 0.3 : 0.62), color = ['#a8402f', '#fffdf8', '#1c2742'][i % 3];
-        for (let j = 0; j < 22; j++) { const q = j / 22 * TAU, v = s.u * (j % 2 ? 5.5 : 3.6); this.sparks.push({ x, y, vx: Math.cos(q) * v, vy: Math.sin(q) * v, t: 1 + i * 0.1, wait: i * 0.1, color }); }
-      }
-    }
+    if (power.id === 'fireworks') this.fireworks();
     if (power.id === 'rewind') {
       for (const a of others) { if (a.slice) { this.slices.push(a.slice); a.slice = null; } a.state = 'in'; a.rewind = a.p; a.t = 0; }
       this.wait = Math.max(this.wait, 1.4);
+    }
+  }
+  fireworks() {
+    for (const a of this.arms) if (a.kind !== 'baker' && this.reaching(a)) this.knock(a);
+    this.wait = Math.max(this.wait, 1.2);
+    const s = this.size();
+    for (let i = 0; i < (this.still.matches ? 0 : 5); i++) {
+      const x = s.W * (0.14 + 0.18 * i), y = s.H * (i % 2 ? 0.3 : 0.62), color = ['#a8402f', '#fffdf8', '#1c2742'][i % 3];
+      for (let j = 0; j < 22; j++) { const q = j / 22 * TAU, v = s.u * (j % 2 ? 5.5 : 3.6); this.sparks.push({ x, y, vx: Math.cos(q) * v, vy: Math.sin(q) * v, t: 1 + i * 0.1, wait: i * 0.1, color }); }
     }
   }
   freePlace() {
@@ -270,9 +332,9 @@ class LastSlice {
     }
     const g = this.guest;
     g.swing = Math.max(0, g.swing - dt * 5); g.wait -= dt;
-    if (this.powers.has('guest') && g.wait <= 0) {
+    if (this.level('guest') && g.wait <= 0) {
       const a = others.filter((b) => this.reaching(b) && b.p > 0.3).sort((b, c) => c.p - b.p)[0];
-      if (a) { const t = this.tip(a, s); Object.assign(g, { x: t.x + Math.cos(a.angle) * s.u * 0.6, y: t.y + Math.sin(a.angle) * s.u * 0.6, swing: 1, wait: 0.6 }); this.knock(a); }
+      if (a) { const t = this.tip(a, s); Object.assign(g, { x: t.x + Math.cos(a.angle) * s.u * 0.6, y: t.y + Math.sin(a.angle) * s.u * 0.6, swing: 1, wait: [0, 4, 3, 2][this.level('guest')] }); this.knock(a); }
     }
   }
   ballAt({ cx, cy, R }) { const q = this.clock * 4.2; return { x: cx + Math.cos(q) * R * 1.22, y: cy + Math.sin(q) * R * 1.22, q }; }
@@ -287,17 +349,21 @@ class LastSlice {
 
     for (const p of this.sparks) { if ((p.wait -= dt) > 0) continue; p.t -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 1 - dt * 1.6; p.vy *= 1 - dt * 1.6; }
     this.sparks = this.sparks.filter((p) => p.t > 0);
-    const stopped = this.powers.has('stop'), pace = stopped ? 0 : this.powers.has('snow') ? 0.42 : 1;
+    const stopped = this.powers.has('stop'), pace = stopped ? 0 : this.powers.has('snow') ? 0.42 : 1 - 0.08 * this.level('snow');
 
     if (this.playing && !this.ending) {
       this.time += dt; this.sync();
       this.helpers(dt);
       if (this.coaster && (this.coaster.t -= dt) <= 0) this.coaster = null;
-      if (!this.coaster && this.time > this.nextCoaster) this.putCoaster();
-      if ((this.wait -= dt * pace) < 0) { this.spawn(); this.wait = Math.max(0.34, 1.75 * Math.exp(-this.time / 62)) * (0.75 + Math.random() * 0.5); }
+      this.charge += dt * 0.25;
+      if (this.charge >= this.need() && !this.coaster) {
+        if (this.upgradeNext()) { this.choose(); return; }
+        this.reward(); this.putCoaster();
+      }
+      if ((this.wait -= dt * pace) < 0) { if (this.arms.filter((a) => a.kind !== 'baker' && this.reaching(a)).length < 5 + this.time / 25) this.spawn(); this.wait = 1 / (0.5 + this.time / 160 + Math.max(0, this.time - 300) ** 2 / 20000) * (0.75 + Math.random() * 0.5); }
       if (this.time > this.nextBaker) {
         if (this.slices.length < 3) this.arms.push(this.arm('baker', this.freeAngle(), Math.max(1.7, 3 - this.time / 50)));
-        this.nextBaker = this.time + 13 + Math.random() * 5;
+        this.nextBaker = this.time + (13 + Math.random() * 5) * 0.8 ** this.level('whole');
       }
     }
     for (const a of this.arms) {
@@ -307,13 +373,14 @@ class LastSlice {
         if (a.rewind) { a.rewind = Math.max(0, a.rewind - dt * 1.8); a.t = 0; }
         a.p = a.rewind || this.progress(a);
         if (a.p >= 1) this.arrive(a);
-      } else a.p -= dt * (a.state === 'take' ? pace : 1) / (a.state === 'hit' ? 0.3 : a.state === 'take' ? 0.95 : 0.7);
+      } else a.p -= dt * (a.state === 'take' ? pace : 1) / (a.state === 'hit' ? 0.3 : a.state === 'take' ? 1.4 : 0.7);
       if (a.p < 0 && a.slice) this.thief = a.kind;
     }
     this.arms = this.arms.filter((a) => a.p >= 0);
     if (this.playing && !this.ending && !this.slices.length && !this.arms.some((a) => a.slice)) {
-      this.ending = 1.8; this.powers.clear(); this.coaster = null; this.words = [{ text: 'And it’s gone.', big: true, t: 2 }];
       for (const a of this.arms) a.state = 'out';
+      if (this.saves) { this.saves--; this.slices.push({ place: 0 }); this.wait = 1.6; this.words = [{ text: 'Take two.', small: 'The last slice is back.', big: true, t: 1.8 }]; return; }
+      this.ending = 1.8; this.powers.clear(); this.coaster = null; this.words = [{ text: 'And it’s gone.', big: true, t: 2 }];
     }
     if (this.ending && (this.ending -= dt) <= 0) this.finish();
   }
@@ -342,6 +409,8 @@ class LastSlice {
     for (const [kind, n] of Object.entries(this.counts)) lines.set(KINDS[kind].label, (lines.get(KINDS[kind].label) ?? 0) + n);
     if (this.rescued) lines.set('Slices returned to plate', this.rescued);
     if (this.used) lines.set('Coasters used', this.used);
+    const upgrades = Object.values(this.levels).reduce((n, level) => n + level, 0);
+    if (upgrades) lines.set('Spoon upgrades', upgrades);
     if (this.struck) lines.set('Bakers struck', this.struck);
     lines.set('Hands turned away', this.score);
     lines.set('Pie remaining', 'None');
@@ -383,12 +452,12 @@ class LastSlice {
   }
   drawCoaster(c, s) {
     const [x, y] = this.coasterAt(s), r = s.u * 0.82, { t, power, first } = this.coaster;
-    const pop = this.still.matches ? 1 : Math.min(1, (6.5 - t) * 5) * (1 + Math.sin(this.clock * 6) * 0.03);
+    const pop = this.still.matches ? 1 : Math.min(1, (8 - t) * 5) * (1 + Math.sin(this.clock * 6) * 0.03);
     c.save(); c.translate(x, y); c.scale(pop, pop);
     c.fillStyle = 'rgba(28,39,66,0.25)'; c.beginPath(); c.arc(3, 7, r, 0, TAU); c.fill();
     c.fillStyle = '#fffdf8'; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill();
     c.strokeStyle = '#e9dfca'; c.lineWidth = 5; c.beginPath(); c.arc(0, 0, r - 5, 0, TAU); c.stroke();
-    c.strokeStyle = '#a8402f'; c.beginPath(); c.arc(0, 0, r - 5, -TAU / 4, -TAU / 4 + TAU * t / 6.5); c.stroke();
+    c.strokeStyle = '#a8402f'; c.beginPath(); c.arc(0, 0, r - 5, -TAU / 4, -TAU / 4 + TAU * t / 8); c.stroke();
     c.scale(r * 0.6, r * 0.6); this.icon(c, power.id);
     c.restore();
     if (first) this.drawWords(c, s, { text: 'Smack this.', x, y: y - r + 34 });
@@ -544,20 +613,29 @@ class LastSlice {
     c.restore();
   }
   drawSpoon(c, { u }, spoon) {
-    const { x, y, mouse, swing } = spoon, own = spoon === this.spoon, ladle = own && this.powers.has('ladle');
+    const { x, y, mouse, swing } = spoon, own = spoon === this.spoon, bowl = own ? this.level('ladle') : 0, ladle = bowl === 3;
     if ((own && this.banned > 0) || (!mouse && !swing)) return;
     const lift = 1 - Math.min(1, swing * 1.4); // 0 on the table, 1 raised
     c.save(); c.translate(x, y);
     c.fillStyle = 'rgba(28,39,66,0.22)'; c.beginPath(); c.ellipse(4 + lift * 10, 6 + lift * 16, u * 0.42, u * 0.52, -0.7, 0, TAU); c.fill();
     c.rotate(-0.72 + lift * 0.3); c.scale(1 + lift * 0.12, 1 + lift * 0.12);
     if (!own) c.scale(-1, 1);
-    if (ladle) c.scale(1.7, 1.35);
+    c.scale(1 + bowl * 0.24, 1 + bowl * 0.13);
     c.lineCap = 'round';
     for (const [color, grow] of ladle ? [['#5d6a6f', 4], ['#b4bec0', 0]] : own ? [['#7a4a20', 4], ['#c98f4a', 0]] : [['#7d2c20', 4], ['#c65a4b', 0]]) {
       c.strokeStyle = color; c.lineWidth = u * 0.2 + grow; c.beginPath(); c.moveTo(0, u * 0.4); c.lineTo(0, u * 3.1); c.stroke();
       c.fillStyle = color; c.beginPath(); c.ellipse(0, 0, u * 0.42 + grow / 2, u * 0.56 + grow / 2, 0, 0, TAU); c.fill();
     }
     c.fillStyle = ladle ? '#8b979b' : own ? '#b1763a' : '#a8402f'; c.beginPath(); c.ellipse(0, -u * 0.03, u * 0.28, u * 0.4, 0, 0, TAU); c.fill();
+    if (own && this.level('snow')) { c.strokeStyle = '#eaf6fa'; c.lineWidth = 2 + this.level('snow'); c.beginPath(); c.ellipse(0, 0, u * 0.42, u * 0.56, 0, 0, TAU); c.stroke(); }
+    if (own && this.level('versus')) { c.strokeStyle = '#a8402f'; c.lineWidth = u * 0.09; c.beginPath(); c.moveTo(-u * 0.1, u * 0.95); c.lineTo(u * 0.1, u * 0.95); c.moveTo(-u * 0.1, u * 1.15); c.lineTo(u * 0.1, u * 1.15); c.stroke(); }
+    if (own && this.level('fireworks')) {
+      // lit when the next smack sets it off
+      const lit = this.sparkler() === 1, far = u * (lit ? 0.42 + Math.sin(this.clock * 20) * 0.06 : 0.16);
+      c.strokeStyle = lit ? '#ffe7a3' : '#d9a441'; c.lineWidth = u * 0.07; c.beginPath();
+      for (let i = 0; i < 8; i++) { const q = i / 8 * TAU; c.moveTo(0, u * 1.6); c.lineTo(Math.cos(q) * far, u * 1.6 + Math.sin(q) * far); }
+      c.stroke();
+    }
     c.restore();
   }
   drawWords(c, { W, H, cx, cy, R }, w) {
@@ -571,7 +649,7 @@ class LastSlice {
       const lines = [''];
       font(small, body);
       for (const word of (w.small ?? '').split(' ')) { const next = `${lines.at(-1)} ${word}`.trim(); if (c.measureText(next).width > W - 40) lines.push(word); else lines[lines.length - 1] = next; }
-      const deep = w.small ? size * 0.4 + 17 + (lines.length - 1) * small * 1.3 : 0, y = Math.max(136, cy - R - 24 - deep);
+      const deep = w.small ? size * 0.4 + 17 + (lines.length - 1) * small * 1.3 : 0, y = Math.max(150, cy - R - 24 - deep);
       const write = (text, at, edge) => { c.lineWidth = edge; c.strokeText(text, cx, at); c.fillText(text, cx, at); };
       c.lineJoin = 'round'; c.strokeStyle = '#1c2742'; c.fillStyle = '#fffdf8';
       font(size, display); write(w.text, y, 10);
