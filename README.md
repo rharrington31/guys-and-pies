@@ -60,6 +60,10 @@ To see one early, add the year to the address, such as `?pi-day=2028`. A year wi
 
 To add a game, give it a section in `src/components/PiDay.astro` with a `data-game` name, put its code in `src/scripts/pi-day/<name>.js` with a `start` function, and add its year to `src/content/pi-day.json`.
 
+## The steam
+
+Rest the mouse on a pie for two seconds and it starts to steam. It stays off on touch screens and for anyone whose device asks for reduced motion. The code, including the wait, is in `src/scripts/steam.js`.
+
 ## Rules for what goes in
 
 This repo is public, including its history.
