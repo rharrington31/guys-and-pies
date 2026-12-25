@@ -1,7 +1,7 @@
 // Stops the build when something private or untrue would go on the site.
 //   node scripts/check.mjs           checks the data, content and photo files
 //   node scripts/check.mjs --built   checks the finished pages in dist/
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import sharp from 'sharp';
 
@@ -63,6 +63,11 @@ if (!process.argv.includes('--built')) {
     const meta = await sharp(file).metadata();
     if (meta.exif || meta.xmp || meta.iptc) say(file, 'still has hidden camera data, which can include a location. Run: npm run clean-photos');
     if (meta.width !== meta.height) say(file, 'is not square');
+  }
+
+  const piDay = readFileSync('src/components/PiDay.astro', 'utf8');
+  for (const [year, game] of Object.entries(json('src/content/pi-day.json'))) {
+    if (!existsSync(`src/scripts/pi-day/${game}.js`) || !piDay.includes(`data-game="${game}"`)) say('src/content/pi-day.json', `${year} has an unknown game: ${game}`);
   }
 
   // Reminders, not problems

@@ -33,6 +33,7 @@ Then open http://localhost:4321/guys-and-pies/.
 | Baker highlights, baking styles and card stats | `src/content/bakers.json` |
 | Meetup names and themes | `src/content/meetups.json` |
 | Pie Laws | `src/content/pie-laws.json` |
+| Which Pi Day game runs each year | `src/content/pi-day.json` |
 | Recipes, one file each | `src/content/recipes/` |
 | Pie photos, named by pie id | `src/assets/pies/` |
 
@@ -47,6 +48,17 @@ Then open http://localhost:4321/guys-and-pies/.
 ## The hidden game
 
 Pie Stack opens on the home page when someone types `getting crusty`, or taps the seal in the footer five times quickly. It uses every pie that has a photo, so new pies join by themselves. The code is in `src/components/PieStack.astro` and `src/scripts/pie-stack.js`. Best scores are kept in each player's own browser.
+
+## Pi Day
+
+On March 14, by the visitor's own clock, a game takes the winning pie's place at the top of the home page. `src/content/pi-day.json` says which game runs in which year, one a year:
+
+- 2027: Recite pi
+- 2028: Draw a crust
+
+To see one early, add the year to the address, such as `?pi-day=2028`. A year with no game of its own brings back the latest one.
+
+To add a game, give it a section in `src/components/PiDay.astro` with a `data-game` name, put its code in `src/scripts/pi-day/<name>.js` with a `start` function, and add its year to `src/content/pi-day.json`.
 
 ## Rules for what goes in
 
