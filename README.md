@@ -48,6 +48,10 @@ Then open http://localhost:4321/guys-and-pies/.
 
 Pie Stack opens on the home page when someone types `getting crusty`, or taps the seal in the footer five times quickly. It uses every pie that has a photo, so new pies join by themselves. The code is in `src/components/PieStack.astro` and `src/scripts/pie-stack.js`. Best scores are kept in each player's own browser.
 
+## The lost page
+
+Any address that doesn't exist shows an empty plate (`src/pages/404.astro`). "Ask for another slice" starts Last Slice, a game of defending the last slice of a World's Best Pie from other people's hands. New winners join by themselves. The code is in `src/components/LastSlice.astro` and `src/scripts/last-slice.js`.
+
 ## Rules for what goes in
 
 This repo is public, including its history.

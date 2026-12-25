@@ -1,0 +1,93 @@
+---
+// The game on the lost page (404). A button with data-last-slice opens it.
+// The game itself (src/scripts/last-slice.js) and its pictures load only when someone plays.
+import { getImage } from 'astro:assets';
+import { url, winners } from '../lib/site.js';
+
+const pies = await Promise.all(winners.filter((p) => p.photo).map(async (p) => ({
+  name: p.name,
+  baker: p.baker.split(' ')[0],
+  photo: (await getImage({ src: p.photo, width: 640, format: 'webp' })).src,
+})));
+---
+<dialog id="last-slice" aria-label="Last Slice" data-mode="play" data-pies={JSON.stringify(pies)} data-plate={url('/plate-winner.svg')}>
+  <canvas aria-hidden="true"></canvas>
+  <button type="button" class="table" aria-label="The table. Arrow keys smack the nearest hand on that side."></button>
+
+  <div class="hud">
+    <div class="tile score"><strong data-score>0</strong><span>hands turned away<br />Best: <span data-best>0</span></span></div>
+    <div class="tile mood"><span>The table is</span><strong data-mood>civil</strong></div>
+  </div>
+  <p class="how" data-how>Smack every hand except the baker’s. The baker wears an oven mitt and brings more pie.</p>
+
+  <div class="over">
+    <div class="check">
+      <p class="top"><span>Guest check</span><span>No. 404</span></p>
+      <h2 data-rank></h2>
+      <p data-story></p>
+      <dl data-lines></dl>
+      <p class="record" data-record hidden>A personal best. The pie is still gone.</p>
+      <div class="ways">
+        <button type="button" class="pill" data-again>Order another slice</button>
+        <a href={url('/recipes/')}>See all the pies</a>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="close" aria-label="Close the game"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
+</dialog>
+<style>
+  dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #86a3ab; color: var(--navy); user-select: none; -webkit-user-select: none; }
+  dialog[open] { animation: open 0.5s ease-out; }
+  @keyframes open { from { clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); } to { clip-path: circle(150% at var(--x, 50%) var(--y, 50%)); } }
+  @media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } }
+  canvas, .table { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .table { padding: 0; border: 0; background: none; touch-action: none; -webkit-tap-highlight-color: transparent; cursor: none; }
+  .table:focus-visible { outline: none; } /* it fills the screen, so a ring would only frame the game */
+  .close { position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: var(--navy); color: var(--cream); }
+  .close:hover { background: var(--brick); }
+
+  .hud { position: absolute; top: 18px; left: 18px; right: 78px; display: flex; justify-content: space-between; align-items: stretch; gap: 10px; pointer-events: none; }
+  .tile { background: var(--card); border-radius: 6px; padding: 10px 16px 12px; font-size: 16px; font-weight: 600; line-height: 1.25; }
+  .score { display: flex; align-items: center; gap: 12px; }
+  .score strong { font: 700 48px/1 var(--display); font-variant-numeric: tabular-nums; }
+  .mood { min-width: 124px; }
+  .mood strong { display: block; font: 700 25px/1.2 var(--display); color: var(--brick); }
+  .how { position: absolute; left: 50%; bottom: 24px; translate: -50% 0; width: max-content; max-width: min(30em, calc(100% - 32px)); background: var(--navy); color: var(--cream); border-radius: 6px; padding: 14px 20px; font-weight: 600; line-height: 1.4; text-align: center; text-wrap: balance; pointer-events: none; }
+
+  .over { position: absolute; inset: 0; display: flex; padding: 76px 16px 24px; background: #1c2742b8; overflow: auto; }
+  .check { width: min(430px, 100%); margin: auto; background: var(--card); padding: 26px 28px 30px; border-top: 12px solid var(--brick); }
+  .check .top { display: flex; justify-content: space-between; font-weight: 700; padding-bottom: 10px; border-bottom: 2px solid; margin-bottom: 20px; }
+  .check h2 { font-size: clamp(34px, 9vw, 44px); line-height: 1; color: var(--brick); margin-bottom: 12px; text-wrap: balance; }
+  .check dl { margin: 20px 0; font-size: 17px; }
+  .check dl :global(div) { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid #b9c9cd; }
+  .check dl :global(dd) { font-weight: 700; text-align: right; }
+  .check .record { font-weight: 700; margin-bottom: 20px; }
+  .ways { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+  .ways a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+  .pill { border: 0; }
+  @media (max-height: 500px) { .how { bottom: 12px; max-width: calc(100% - 32px); padding: 8px 16px; font-size: 15px; } }
+  @media (max-width: 420px) { .tile { padding-inline: 12px; font-size: 14px; } .score { gap: 8px; } .score strong { font-size: 38px; } .mood { min-width: 104px; } .mood strong { font-size: 21px; } }
+
+  [data-mode='play'] .over, [data-mode='over'] :is(.hud, .how) { display: none; }
+</style>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#last-slice')!;
+  document.querySelectorAll<HTMLElement>('[data-last-slice]').forEach((button) => {
+    button.hidden = false; // without scripts there is no game, so there is no button
+    let opening = false;
+    button.addEventListener('click', async () => {
+      if (dialog.open || opening) return;
+      opening = true;
+      try {
+        const { start } = await import('../scripts/last-slice.js');
+        const box = button.getBoundingClientRect();
+        dialog.style.setProperty('--x', box.x + box.width / 2 + 'px');
+        dialog.style.setProperty('--y', box.y + box.height / 2 + 'px');
+        start(dialog);
+      } finally {
+        opening = false;
+      }
+    });
+  });
+</script>
