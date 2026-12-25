@@ -14,7 +14,7 @@ const themes = Object.fromEntries([...meetups, nextMeetup].filter(Boolean).map((
 ---
 <dialog id="last-slice" aria-label="Last Slice" data-mode="play" data-pies={JSON.stringify(pies)} data-themes={JSON.stringify(themes)} data-plate={url('/plate-winner.svg')}>
   <canvas aria-hidden="true"></canvas>
-  <button type="button" class="table" aria-label="The table. Arrow keys smack the nearest hand on that side, and space smacks a coaster."></button>
+  <button type="button" class="table" aria-label="The table. Arrow keys smack the nearest hand on that side, space collects a coaster, and number keys use the ones you hold."></button>
 
   <div class="hud">
     <div class="tile score"><strong data-score>0</strong><span>hands turned away<br />Best: <span data-best>0</span></span></div>

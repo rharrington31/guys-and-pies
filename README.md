@@ -53,7 +53,7 @@ Pie Stack opens on the home page when someone types `getting crusty`, or taps th
 
 Any address that doesn't exist shows an empty plate (`src/pages/404.astro`). "Ask for another slice" starts Last Slice, a game of defending the last slice of a World's Best Pie from other people's hands. Filling the plate with six slices brings the next pie. New winners join by themselves.
 
-Smacks fill a meter that pays out coasters (used once) and spoon upgrades (kept for the rest of the game) by turns. Each one belongs to a meetup and shows its theme. A new meetup has none until you add one to `POWERS` or `UPGRADES` in `src/scripts/last-slice.js`, with a small picture in `icon`. The rest of the code is in `src/components/LastSlice.astro`.
+Smacks fill a meter that pays out coasters (collected, then used once whenever the player likes) and spoon upgrades (kept for the rest of the game) by turns. Each one belongs to a meetup and shows its theme. A new meetup has none until you add one to `POWERS` or `UPGRADES` in `src/scripts/last-slice.js`, with a small picture in `icon`. The rest of the code is in `src/components/LastSlice.astro`.
 
 ## Pi Day
 

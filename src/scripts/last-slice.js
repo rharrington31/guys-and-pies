@@ -21,17 +21,17 @@ const KINDS = {
 };
 // Smacks fill a meter. It pays out a coaster, then a choice of spoon upgrade, then a coaster, and so on.
 // Each one belongs to a meetup and shows its theme. A new meetup has none until you add one here.
-// Coasters are used once. lasts is in seconds.
+// A coaster is smacked once to collect it, and again at the side of the table to use it. lasts is in seconds.
 const POWERS = [
-  { id: 'whole', meetup: 1, does: 'Two more slices.' },
-  { id: 'fireworks', meetup: 4, does: 'Everybody back up.' },
-  { id: 'versus', meetup: 5, lasts: 8, does: 'Sides were assigned. They are fighting.' },
-  { id: 'turkey', meetup: 6, lasts: 7, does: 'Nobody will touch the turkey.' },
-  { id: 'stop', meetup: 7, lasts: 3.14, does: 'Time stops.' },
-  { id: 'ball', meetup: 8, lasts: 8, does: 'The ball is defending.' },
-  { id: 'choice', meetup: 9, does: '' }, // Baker's choice: any of the others
-  { id: 'snow', meetup: 10, lasts: 8, does: 'Everyone slows down.' },
-  { id: 'rewind', meetup: 11, does: 'Take two. Everyone back to their places.' },
+  { id: 'whole', short: 'Two more slices', meetup: 1, does: 'Two more slices.' },
+  { id: 'fireworks', short: 'Everyone goes home', meetup: 4, does: 'Everybody back up.' },
+  { id: 'versus', short: 'Hands fight each other', meetup: 5, lasts: 8, does: 'Sides were assigned. They are fighting.' },
+  { id: 'turkey', short: 'Guards the pie', meetup: 6, lasts: 7, does: 'Nobody will touch the turkey.' },
+  { id: 'stop', short: 'Stops time', meetup: 7, lasts: 3.14, does: 'Time stops.' },
+  { id: 'ball', short: 'Knocks hands away', meetup: 8, lasts: 8, does: 'The ball is defending.' },
+  { id: 'choice', short: 'A surprise', meetup: 9, does: '' }, // Baker's choice: any of the others
+  { id: 'snow', short: 'Slows everyone', meetup: 10, lasts: 8, does: 'Everyone slows down.' },
+  { id: 'rewind', short: 'Sends hands back', meetup: 11, does: 'Take two. Everyone back to their places.' },
 ];
 // Upgrades stay for the rest of the game. does has one line for each level.
 const UPGRADES = [
@@ -77,6 +77,7 @@ class LastSlice {
     this.table.addEventListener('pointerdown', (e) => { if (e.button === 0) { this.spoon.mouse = e.pointerType !== 'touch'; this.smack(...at(e)); } });
     this.table.addEventListener('keydown', (e) => {
       if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat && this.coaster) this.smack(...this.coasterAt(this.size())); return; }
+      if (/^[1-9]$/.test(e.key)) { const held = this.stash[e.key - 1]; if (held && !e.repeat) this.use(held); return; }
       const side = { ArrowRight: 0, ArrowDown: 1, ArrowLeft: 2, ArrowUp: 3 }[e.key];
       if (side === undefined) return;
       e.preventDefault();
@@ -103,7 +104,7 @@ class LastSlice {
     this.clock = 0; this.time = 0; this.score = 0; this.counts = {}; this.struck = 0; this.rescued = 0;
     this.slices = []; this.arms = []; this.words = []; this.crumbs = []; this.banned = 0;
     this.powers = new Map(); this.used = 0; this.bag = []; this.coaster = null; this.streak = 0;
-    this.levels = {}; this.charge = 0; this.rewards = 0; this.smacks = 0; this.saves = 0;
+    this.levels = {}; this.stash = []; this.found = 0; this.charge = 0; this.rewards = 0; this.smacks = 0; this.saves = 0;
     this.sparks = []; this.guest = { x: 0, y: 0, mouse: true, swing: 0, wait: 0 };
     this.wait = 0.4; this.ending = 0; this.thief = null; this.bestBefore = this.best; this.playing = false;
     this.whole = 0; this.queue = []; this.done = 0; this.slide = 0;
@@ -127,7 +128,7 @@ class LastSlice {
   heat() { return this.whole * 31 + Math.min(100, this.time - this.started) * 0.65; }
   finishPie() {
     this.whole++; this.done = 3; this.playing = false;
-    this.powers.clear(); this.coaster = null;
+    this.powers.clear();
     for (const a of this.arms) a.state = 'out';
     this.words = [{ text: 'That’s a whole pie.', small: `${this.pie.name}, by ${this.pie.baker}, is safe.`, big: true, t: 2.1 }];
     this.burst();
@@ -197,8 +198,13 @@ class LastSlice {
     const s = this.size();
     if (this.coaster) {
       const [px, py] = this.coasterAt(s);
-      if (Math.hypot(x - px, y - py) < Math.max(38, s.u * 0.85)) { this.use(this.coaster.power); return; }
+      if (Math.hypot(x - px, y - py) < Math.max(38, s.u * 0.85)) { this.collect(); return; }
     }
+    // A hand reaching across the stash is smacked first
+    const near = this.stash.map((h, i) => { const [hx, hy] = this.stashAt(s, i); return { h, d: Math.hypot(x - hx, y - hy) }; }).sort((a, b) => a.d - b.d)[0];
+    const held = near && near.d < Math.max(26, this.trayAt(s, this.stash.length).r * 1.1) && near.h;
+    const handHere = held && this.arms.some((a) => { const t = this.tip(a, s); return a.kind !== 'baker' && this.reaching(a) && Math.hypot(t.x - x, t.y - y) < s.u * 0.9; });
+    if (held && !handHere) { this.use(held); return; }
     const reach = [0, 1.5, 2.1, 2.8][this.level('ladle')] * s.u;
     if (reach) {
       const near = this.arms.filter((a) => { const t = this.tip(a, s); return a.kind !== 'baker' && this.reaching(a) && Math.hypot(t.x - x, t.y - y) < reach; });
@@ -265,11 +271,11 @@ class LastSlice {
 
   // power-ups
   places({ W, H, cx, cy, R }) {
-    return H > W ? { napkin: { x: cx - R * 0.95, y: cy + R * 1.75 }, mug: { x: cx + R * 0.95, y: cy - R * 1.75 } } : { napkin: { x: cx - R * 2.05, y: cy }, mug: { x: cx + R * 2, y: cy - R * 0.62 } };
+    return H > W ? { napkin: { x: cx - R * 0.95, y: cy + R * 1.75 }, mug: { x: cx + R * 0.95, y: cy - R * 1.75 } } : { napkin: { x: cx - R * 1.45, y: cy }, mug: { x: cx + R * 1.42, y: cy - R * 0.95 } };
   }
   coasterAt({ W, H, cx, cy, u, R }) {
     const { angle } = this.coaster;
-    return [clamp(cx + Math.cos(angle) * R * 1.55, u, W - u), clamp(cy + Math.sin(angle) * R * 1.55, (W < 700 ? 150 : 100) + u * 0.8, H - 70 - u * 0.8)];
+    return [clamp(cx + Math.cos(angle) * R * 1.55, u * 0.82 + 62, W - u * 0.82 - 62), clamp(cy + Math.sin(angle) * R * 1.55, (W < 700 ? 150 : 100) + u * 0.8, H - 70 - u * 0.8)];
   }
   reward() { this.charge = 0; this.rewards++; }
   // Everything waits while an upgrade is chosen
@@ -307,14 +313,30 @@ class LastSlice {
   }
   putCoaster() {
     if (!this.bag.length) this.bag = POWERS.filter((p) => this.themes[p.meetup]).sort(() => Math.random() - 0.5);
-    this.coaster = { power: this.bag.pop(), angle: pick([0.5, 0.8, 2.35, 2.65, 3.6, 3.9, 5.5, 5.8]), t: 8, first: !this.used };
+    this.coaster = { power: this.bag.pop(), angle: pick([0.5, 0.8, 2.35, 2.65, 3.6, 3.9, 5.5, 5.8]), t: 8, first: !this.found };
   }
-  use(power) {
+  collect() {
+    const { power } = this.coaster;
+    this.coaster = null; this.found++;
+    const held = this.stash.find((h) => h.power === power);
+    if (held) held.count++; else this.stash.push({ power, count: 1 });
+    this.words = [{ text: this.themes[power.meetup], small: `${power.short}. Smack it on the right to use it.`, big: true, t: 1.8 }];
+  }
+  // The stash runs down the right side and the upgrades down the left
+  trayAt({ W, H, u }, count) {
+    const top = (W < 700 ? 146 : 104), space = (H - 24 - top) / Math.max(1, count), r = Math.min(clamp(u * 0.55, 20, 34), space / 2 - 2);
+    return { r, top, gap: Math.min(space, r * 2 + 12), edge: 16 + r };
+  }
+  stashAt(s, i) { const t = this.trayAt(s, this.stash.length); return [s.W - t.edge, t.top + t.r + i * t.gap]; }
+  use(held) {
+    if (!this.playing || this.ending) return;
+    let { power } = held;
     const theme = this.themes[power.meetup];
-    this.coaster = null; this.used++;
+    if (--held.count < 1) this.stash.splice(this.stash.indexOf(held), 1);
+    this.used++;
     if (power.id === 'choice') power = pick(POWERS.filter((p) => p.id !== 'choice'));
     this.words = [{ text: theme, small: power.does, big: true, t: 2 }];
-    if (power.lasts) { const lasts = power.lasts + 3.14 * this.level('stop'); this.powers.set(power.id, { left: lasts, lasts, theme }); }
+    if (power.lasts) { const lasts = power.lasts + 3.14 * this.level('stop') + (this.powers.get(power.id)?.left ?? 0); this.powers.set(power.id, { left: lasts, lasts, theme }); }
     const others = this.arms.filter((a) => a.kind !== 'baker' && this.reaching(a));
     if (power.id === 'whole') for (let i = 0; i < 2; i++) { const place = this.freePlace(); if (place !== undefined) this.slices.push({ place }); }
     if (power.id === 'fireworks') this.fireworks();
@@ -474,6 +496,7 @@ class LastSlice {
     for (const p of [...this.slices].sort((a, b) => Math.sin(PLACES[a.place]) - Math.sin(PLACES[b.place]))) this.slice(c, cx, cy, PLACES[p.place], R * 0.7);
     c.restore();
     if (this.powers.has('turkey')) { c.save(); c.translate(cx, cy); c.scale(R * 0.62, R * 0.62); this.icon(c, 'turkey'); c.restore(); }
+    this.drawTrays(c, s);
     if (this.coaster) this.drawCoaster(c, s);
     for (const a of this.arms) this.drawArm(c, s, a);
     if (this.powers.has('ball')) { const b = this.ballAt(s); c.fillStyle = 'rgba(28,39,66,0.25)'; c.beginPath(); c.arc(b.x + 4, b.y + 9, s.u * 0.6, 0, TAU); c.fill(); c.save(); c.translate(b.x, b.y); c.rotate(b.q * 2); c.scale(s.u * 0.62, s.u * 0.62); this.icon(c, 'ball'); c.restore(); }
@@ -485,6 +508,40 @@ class LastSlice {
     this.drawPowers(c, s);
     for (const w of this.words) this.drawWords(c, s, w);
     this.table.style.cursor = this.banned > 0 ? 'not-allowed' : '';
+  }
+  drawTrays(c, s) {
+    const wide = s.W > 1240, left = UPGRADES.filter((g) => this.level(g.id)), body = "'Libre Franklin Variable', Arial, sans-serif";
+    const disc = (x, y, r, id, color) => {
+      c.fillStyle = 'rgba(28,39,66,0.25)'; c.beginPath(); c.arc(x + 2, y + 5, r, 0, TAU); c.fill();
+      c.fillStyle = color; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
+      c.save(); c.translate(x, y); c.scale(r * 0.6, r * 0.6); this.icon(c, id); c.restore();
+    };
+    const label = (x, y, align, name, detail) => {
+      if (!wide) return;
+      c.textAlign = align; c.fillStyle = '#1c2742';
+      c.font = `700 15px ${body}`; c.fillText(name, x, y - 3);
+      c.font = `600 14px ${body}`; c.fillText(detail, x, y + 15);
+    };
+    const t = this.trayAt(s, left.length);
+    left.forEach((g, i) => {
+      const x = t.edge, y = t.top + t.r + i * t.gap, level = this.level(g.id), full = g.does.length;
+      disc(x, y, t.r, g.id, '#f5eedf');
+      // one dot for each level
+      for (let n = 0; n < full; n++) { const q = Math.PI / 2 - (n - (full - 1) / 2) * 0.42; c.fillStyle = n < level ? '#a8402f' : '#fffdf8'; c.strokeStyle = '#1c2742'; c.lineWidth = 1.5; c.beginPath(); c.arc(x + Math.cos(q) * t.r, y + Math.sin(q) * t.r, t.r * 0.15, 0, TAU); c.fill(); c.stroke(); }
+      label(x + t.r + 10, y, 'left', g.name, full > 1 ? `Level ${level} of ${full}` : 'Full strength');
+    });
+    const { r } = this.trayAt(s, this.stash.length);
+    this.stash.forEach(({ power, count }, i) => {
+      const [x, y] = this.stashAt(s, i);
+      disc(x, y, r, power.id, '#fffdf8');
+      c.strokeStyle = '#a8402f'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, r - 3, 0, TAU); c.stroke();
+      if (count > 1) {
+        c.fillStyle = '#1c2742'; c.beginPath(); c.arc(x - r * 0.72, y + r * 0.72, 11, 0, TAU); c.fill();
+        c.fillStyle = '#fffdf8'; c.textAlign = 'center'; c.font = `700 14px ${body}`; c.fillText(count, x - r * 0.72, y + r * 0.72 + 5);
+      }
+      label(x - r - 10, y, 'right', this.themes[power.meetup], power.short);
+    });
+    if (this.stash.length && !this.used && !this.words.some((w) => w.big)) { const [x, y] = this.stashAt(s, this.stash.length - 1); this.drawWords(c, s, { text: 'Smack to use.', x, y: y + r + 84 }); }
   }
   drawCoaster(c, s) {
     const [x, y] = this.coasterAt(s), r = s.u * 0.82, { t, power, first } = this.coaster;
