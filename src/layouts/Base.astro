@@ -4,7 +4,7 @@ import '@fontsource-variable/libre-franklin/index.css';
 import '../styles/global.css';
 import { url } from '../lib/site.js';
 
-const { title, description } = Astro.props;
+const { title, description, footer = true } = Astro.props;
 const page = title ? `${title}, Guys & Pies` : 'Guys & Pies';
 const links = [
   ['Recipes', '/recipes/'],
@@ -36,7 +36,7 @@ const links = [
     </header>
     <slot name="strip" />
     <main id="main"><slot /></main>
-    <footer class="site-footer"><slot name="footer"><img src={url('/seal.svg')} alt="Guys & Pies. Getting crusty since 2024" width="200" height="200" loading="lazy" /></slot></footer>
+    {footer && <footer class="site-footer"><img src={url('/seal.svg')} alt="Guys & Pies. Getting crusty since 2024" width="200" height="200" loading="lazy" /></footer>}
     <script>import '../scripts/steam.js';</script>
   </body>
 </html>

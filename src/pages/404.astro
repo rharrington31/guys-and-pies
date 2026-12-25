@@ -9,32 +9,43 @@ const crumbs = [
   [150, 236, 5, 70], [236, 250, 4, 15], [192, 250, 4, 35], [271, 210, 4, 65], [140, 208, 4, 20], [208, 190, 4, 45], [292, 252, 5, 30], [122, 262, 4, 55],
 ];
 ---
-<Base title="Page not found" description="This page does not exist.">
+<Base title="Page not found" description="This page does not exist." footer={false}>
   <section class="lost edge">
-    <h1>Somebody got here first.</h1>
-    <p>The page you wanted is gone. All that’s left is the plate.</p>
-    <div class="ways">
-      <button type="button" class="pill" data-last-slice hidden>Ask for another slice</button>
-      <a href={url('/recipes/')}>See all the pies</a>
+    <div class="words">
+      <h1>Somebody got here first.</h1>
+      <p>The page you wanted is gone. All that’s left is the plate.</p>
+      <div class="ways">
+        <button type="button" class="pill" data-last-slice hidden>Ask for another slice</button>
+        <a href={url('/recipes/')}>See all the pies</a>
+      </div>
+    </div>
+    <div class="empty" aria-hidden="true">
+      <img src={url('/plate-winner.svg')} alt="" width="720" height="720" />
+      <svg viewBox="0 0 400 400">
+        {crumbs.map(([x, y, r, turn]) => <path d={`M${-r} ${-r * 0.3}L${-r * 0.2} ${-r * 0.9}L${r} ${-r * 0.4}L${r * 0.7} ${r * 0.7}L${-r * 0.5} ${r * 0.8}z`} transform={`translate(${x} ${y}) rotate(${turn})`} fill={r % 2 ? '#c98f3c' : '#a8702a'} />)}
+      </svg>
     </div>
   </section>
   <LastSlice />
-  <!-- The empty plate sits where the seal is on every other page -->
-  <div class="empty" slot="footer" aria-hidden="true">
-    <img src={url('/plate-winner.svg')} alt="" width="280" height="280" />
-    <svg viewBox="0 0 400 400">
-      {crumbs.map(([x, y, r, turn]) => <path d={`M${-r} ${-r * 0.3}L${-r * 0.2} ${-r * 0.9}L${r} ${-r * 0.4}L${r * 0.7} ${r * 0.7}L${-r * 0.5} ${r * 0.8}z`} transform={`translate(${x} ${y}) rotate(${turn})`} fill={r % 2 ? '#c98f3c' : '#a8702a'} />)}
-    </svg>
-  </div>
 </Base>
 <style>
-  .lost { padding-block: clamp(56px, 9vw, 120px); text-align: center; }
+  /* the page is one screen: the words, and a plate too big for it */
+  :global(body) { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  :global(main) { flex: 1; display: grid; }
+  .lost { position: relative; overflow: hidden; display: flex; align-items: center; padding-block: 56px; }
+  .words { position: relative; max-width: min(620px, 52%); }
   h1 { font-size: clamp(46px, 6.4vw, 88px); }
-  p { font-size: 21px; margin: 20px auto 30px; max-width: 26em; text-wrap: balance; }
-  .ways { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 28px; }
+  p { font-size: 21px; margin: 20px 0 30px; }
+  .ways { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
   .ways a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
   .pill { border: 0; }
-  .empty { position: relative; width: 280px; height: 280px; }
-  .empty img { width: 100%; height: 100%; }
-  .empty svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .empty { --size: max(560px, 56vw); position: absolute; left: 62%; top: 50%; width: var(--size); height: var(--size); translate: 0 -50%; }
+  .empty img, .empty svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .empty svg { left: -14%; } /* keeps the crumbs on the part of the plate that shows */
+  @media (max-width: 760px) {
+    .lost { align-items: flex-start; padding-bottom: 380px; }
+    .words { max-width: none; }
+    .empty { --size: 560px; left: 30%; top: auto; bottom: -190px; translate: none; }
+    .empty svg { left: -16%; top: -12%; }
+  }
 </style>
