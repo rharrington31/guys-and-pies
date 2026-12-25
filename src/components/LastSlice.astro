@@ -2,17 +2,19 @@
 // The game on the lost page (404). A button with data-last-slice opens it.
 // The game itself (src/scripts/last-slice.js) and its pictures load only when someone plays.
 import { getImage } from 'astro:assets';
-import { url, winners } from '../lib/site.js';
+import { url, winners, meetups, nextMeetup } from '../lib/site.js';
 
 const pies = await Promise.all(winners.filter((p) => p.photo).map(async (p) => ({
   name: p.name,
   baker: p.baker.split(' ')[0],
   photo: (await getImage({ src: p.photo, width: 640, format: 'webp' })).src,
 })));
+// Each power-up belongs to a meetup and is announced with its theme
+const themes = Object.fromEntries([...meetups, nextMeetup].filter(Boolean).map((m) => [m.number, m.theme]));
 ---
-<dialog id="last-slice" aria-label="Last Slice" data-mode="play" data-pies={JSON.stringify(pies)} data-plate={url('/plate-winner.svg')}>
+<dialog id="last-slice" aria-label="Last Slice" data-mode="play" data-pies={JSON.stringify(pies)} data-themes={JSON.stringify(themes)} data-plate={url('/plate-winner.svg')}>
   <canvas aria-hidden="true"></canvas>
-  <button type="button" class="table" aria-label="The table. Arrow keys smack the nearest hand on that side."></button>
+  <button type="button" class="table" aria-label="The table. Arrow keys smack the nearest hand on that side, and space smacks a coaster."></button>
 
   <div class="hud">
     <div class="tile score"><strong data-score>0</strong><span>hands turned away<br />Best: <span data-best>0</span></span></div>

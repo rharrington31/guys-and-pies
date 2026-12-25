@@ -13,9 +13,26 @@ const KINDS = {
   fork: { from: 9, often: 2.4, slow: 0.95, hits: 1, label: 'Forks', thief: 'A fork', says: ['Fork noted.', 'Bold.', 'Put it down.'] },
   sneak: { from: 16, often: 2, slow: 1.35, hits: 1, label: 'Hands, assorted', thief: 'A hand that was “just resting”', says: ['Just resting?', 'Nice try.'] },
   paw: { from: 22, often: 2.2, slow: 0.72, hits: 1, label: 'Dog', thief: 'An unapologetic dog', says: ['That was a dog.', 'Same dog.', 'Good dog. No.'] },
+  impostor: { from: 27, often: 1.5, slow: 1.1, hits: 1, label: 'Impostors', thief: 'Someone in the wrong oven mitt', says: ['That was not the baker.', 'Wrong mitt.'] },
   glove: { from: 36, often: 1.2, slow: 1.7, hits: 2, label: 'Astronauts', thief: 'An astronaut', says: ['Long way to come.', 'Go home.'] },
+  raccoon: { from: 42, often: 1.3, slow: 0.95, hits: 1, label: 'Raccoon paws', thief: 'A raccoon', says: ['Raccoon.', 'Both of them.', 'Check the bins.'] },
   tentacle: { from: 50, often: 1.4, slow: 1.5, hits: 2, label: 'Unclear', thief: 'Something with suckers', says: ['That is not a guy.', 'No, thank you.'] },
 };
+// Coasters turn up on the table, one for each meetup's theme. Smack one to use it.
+// The number is the meetup's, and lasts is in seconds. A new meetup has no power-up until one is added here.
+const POWERS = [
+  { id: 'whole', meetup: 1, does: 'A whole pie. Plate refilled.' },
+  { id: 'ladle', meetup: 2, lasts: 8, does: 'Lunch is served with a ladle. It hits everything nearby.' },
+  { id: 'guest', meetup: 3, lasts: 8, does: 'You brought a guest. The guest brought a spoon.' },
+  { id: 'fireworks', meetup: 4, does: 'Everybody back up.' },
+  { id: 'versus', meetup: 5, lasts: 8, does: 'Sides were assigned. They are fighting.' },
+  { id: 'turkey', meetup: 6, lasts: 7, does: 'Nobody will touch the turkey.' },
+  { id: 'stop', meetup: 7, lasts: 3.14, does: 'Time stops for 3.14 seconds.' },
+  { id: 'ball', meetup: 8, lasts: 8, does: 'The ball is defending.' },
+  { id: 'choice', meetup: 9, does: '' }, // Baker's choice: any of the others
+  { id: 'snow', meetup: 10, lasts: 8, does: 'Everyone slows down.' },
+  { id: 'rewind', meetup: 11, does: 'Take two. Everyone back to their places.' },
+];
 const rankFor = (n) => n < 5 ? 'Bystander' : n < 20 ? 'Assistant to the Spoon' : n < 45 ? 'Keeper of the Slice' : n < 80 ? 'Table Marshal' : 'Undefeated, Until Now';
 const moodFor = (t) => t < 14 ? 'civil' : t < 32 ? 'peckish' : t < 55 ? 'grabby' : t < 85 ? 'lawless' : 'a disgrace';
 
@@ -36,6 +53,7 @@ class LastSlice {
     this.canvas = dialog.querySelector('canvas');
     this.table = dialog.querySelector('.table');
     this.pies = JSON.parse(dialog.dataset.pies);
+    this.themes = JSON.parse(dialog.dataset.themes);
     this.plate = new Image(800, 800); this.plate.src = dialog.dataset.plate;
     this.still = matchMedia('(prefers-reduced-motion: reduce)');
     this.best = readBest();
@@ -46,6 +64,7 @@ class LastSlice {
     // Every finger counts, so two thumbs can play
     this.table.addEventListener('pointerdown', (e) => { if (e.button === 0) { this.spoon.mouse = e.pointerType !== 'touch'; this.smack(...at(e)); } });
     this.table.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat && this.coaster) this.smack(...this.coasterAt(this.size())); return; }
       const side = { ArrowRight: 0, ArrowDown: 1, ArrowLeft: 2, ArrowUp: 3 }[e.key];
       if (side === undefined) return;
       e.preventDefault();
@@ -71,6 +90,8 @@ class LastSlice {
   begin() {
     this.clock = 0; this.time = 0; this.score = 0; this.counts = {}; this.struck = 0; this.rescued = 0;
     this.slices = []; this.arms = []; this.words = []; this.crumbs = []; this.banned = 0;
+    this.powers = new Map(); this.used = 0; this.bag = []; this.coaster = null; this.nextCoaster = 8; this.streak = 0;
+    this.sparks = []; this.guest = { x: 0, y: 0, mouse: true, swing: 0, wait: 0 };
     this.wait = 0.4; this.ending = 0; this.thief = null; this.bestBefore = this.best; this.playing = false;
     const old = this.pie;
     do this.pie = pick(this.pies); while (this.pie === old && this.pies.length > 1);
@@ -110,7 +131,9 @@ class LastSlice {
     let roll = Math.random() * open.reduce((n, [, k]) => n + k.often, 0);
     const kind = (open.find(([, k]) => (roll -= k.often) < 0) ?? open[0])[0];
     const pace = Math.max(1.15, 3.9 * Math.exp(-this.time / 62));
-    this.arms.push(this.arm(kind, this.freeAngle(), pace * KINDS[kind].slow));
+    const angle = this.freeAngle();
+    this.arms.push(this.arm(kind, angle, pace * KINDS[kind].slow));
+    if (kind === 'raccoon') this.arms.push(this.arm(kind, angle + 0.42, pace * KINDS[kind].slow * 1.12)); // it has two
   }
   freeAngle() {
     let best = 0, room = -1;
@@ -135,20 +158,35 @@ class LastSlice {
     if (this.dialog.dataset.mode !== 'play' || this.ending || this.banned > 0 || this.spoon.swing > 0.45) return;
     Object.assign(this.spoon, { x, y, swing: 1 });
     const s = this.size();
+    if (this.coaster) {
+      const [px, py] = this.coasterAt(s);
+      if (Math.hypot(x - px, y - py) < Math.max(38, s.u * 0.85)) { this.use(this.coaster.power); return; }
+    }
+    if (this.powers.has('ladle')) {
+      const near = this.arms.filter((a) => { const t = this.tip(a, s); return a.kind !== 'baker' && this.reaching(a) && Math.hypot(t.x - x, t.y - y) < s.u * 3.4; });
+      if (near.length) { for (const a of near) this.knock(a); return; }
+    }
     let found = null, closest = Infinity;
     for (const a of this.arms) {
-      if (a.state === 'hit' || a.state === 'out') continue;
+      if (!this.reaching(a)) continue;
       const t = this.tip(a, s), cos = Math.cos(a.angle), sin = Math.sin(a.angle);
       const along = Math.max(0, (x - t.x) * cos + (y - t.y) * sin);
       const off = Math.hypot(x - t.x - cos * along, y - t.y - sin * along);
       if (off < Math.max(40, s.u * 0.95) && off < closest) { closest = off; found = a; }
     }
     if (found) this.hit(found, x, y);
-    else if (this.slices.length && Math.hypot(x - s.cx, y - s.cy) < s.R * 0.7) this.say('Not the pie.', x, y);
+    else {
+      this.streak = 0;
+      const { mug, napkin } = this.places(s);
+      if (this.slices.length && Math.hypot(x - s.cx, y - s.cy) < s.R * 0.7) this.say(this.powers.has('turkey') ? 'It’s already cooked.' : 'Not the pie.', x, y);
+      else if (Math.hypot(x - mug.x, y - mug.y) < s.u) this.say('That was coffee.', x, y);
+      else if (Math.hypot(x - napkin.x, y - napkin.y) < s.u) this.say('The napkin did nothing.', x, y);
+    }
   }
+  reaching(a) { return a.state === 'in' || a.state === 'take'; }
   smackSide(angle) {
     if (this.dialog.dataset.mode !== 'play') return;
-    const s = this.size(), side = this.arms.filter((a) => a.state !== 'hit' && a.state !== 'out' && Math.cos(a.angle - angle) >= Math.SQRT1_2 - 1e-6);
+    const s = this.size(), side = this.arms.filter((a) => this.reaching(a) && Math.cos(a.angle - angle) >= Math.SQRT1_2 - 1e-6);
     const a = side.sort((b, c) => (c.state === 'take') - (b.state === 'take') || c.p - b.p)[0];
     this.spoon.mouse = false;
     if (a) { const t = this.tip(a, s); this.smack(t.x + Math.cos(a.angle) * s.u * 0.6, t.y + Math.sin(a.angle) * s.u * 0.6); }
@@ -157,23 +195,87 @@ class LastSlice {
   hit(a, x, y) {
     if (a.kind === 'baker') {
       if (!this.playing) { this.say('Let the baker work.', x, y); return; }
-      a.state = 'hit'; this.struck++; this.banned = 1.6; this.nextBaker = this.time + 16;
+      a.state = 'hit'; this.struck++; this.streak = 0; this.banned = 1.6; this.nextBaker = this.time + 16;
       this.say('That was the baker. Spoon confiscated.', x, y, 1.6);
       return;
     }
     a.stars = 1; a.hits--;
     const kind = KINDS[a.kind];
     if (a.hits > 0) { a.t = Math.max(0, a.t - a.takes * 0.3); a.p = this.progress(a); this.say(kind.says[0], x, y); return; }
-    if (a.slice) { this.slices.push(a.slice); a.slice = null; this.rescued++; this.say('Put it back.', x, y); }
+    if (a.slice) this.say('Put it back.', x, y);
     else if (kind.hits > 1) this.say(kind.says[1], x, y);
     else if (!this.counts[a.kind] || Math.random() < 0.3) this.say(this.counts[a.kind] ? pick(kind.says) : kind.says[0], x, y);
-    a.state = 'hit';
+    this.knock(a);
+    if (++this.streak % 10 === 0 && !this.coaster) { this.putCoaster(); this.say(`${this.streak} without a miss. Have a coaster.`, x, y, 1.4); }
+  }
+  // Sends an arm home, whoever did it
+  knock(a) {
+    if (a.slice) { this.slices.push(a.slice); a.slice = null; this.rescued++; }
+    a.state = 'hit'; a.stars = 1;
     this.counts[a.kind] = (this.counts[a.kind] ?? 0) + 1;
     this.score++;
     if (this.score > this.best) { this.best = this.score; saveBest(this.best); }
-    if (this.score === 3) this.part('how').hidden = true;
+    if (this.score >= 3) this.part('how').hidden = true;
     this.sync();
   }
+
+  // power-ups
+  places({ W, H, cx, cy, R }) {
+    return H > W ? { napkin: { x: cx - R * 0.95, y: cy + R * 1.75 }, mug: { x: cx + R * 0.95, y: cy - R * 1.75 } } : { napkin: { x: cx - R * 2.05, y: cy }, mug: { x: cx + R * 2, y: cy - R * 0.62 } };
+  }
+  coasterAt({ W, H, cx, cy, u, R }) {
+    const { angle } = this.coaster;
+    return [clamp(cx + Math.cos(angle) * R * 1.55, u, W - u), clamp(cy + Math.sin(angle) * R * 1.55, 100 + u * 0.8, H - 70 - u * 0.8)];
+  }
+  putCoaster() {
+    if (!this.bag.length) this.bag = POWERS.filter((p) => this.themes[p.meetup]).sort(() => Math.random() - 0.5);
+    this.coaster = { power: this.bag.pop(), angle: pick([0.5, 0.8, 2.35, 2.65, 3.6, 3.9, 5.5, 5.8]), t: 6.5, first: !this.used };
+    this.nextCoaster = this.time + 11 + Math.random() * 4;
+  }
+  use(power) {
+    const theme = this.themes[power.meetup];
+    this.coaster = null; this.used++;
+    if (power.id === 'choice') power = pick(POWERS.filter((p) => p.id !== 'choice'));
+    this.words = [{ text: theme, small: power.does, big: true, t: 2 }];
+    if (power.lasts) this.powers.set(power.id, { left: power.lasts, lasts: power.lasts, theme });
+    const others = this.arms.filter((a) => a.kind !== 'baker' && this.reaching(a));
+    if (power.id === 'whole') for (let place = this.freePlace(); place !== undefined; place = this.freePlace()) this.slices.push({ place });
+    if (power.id === 'fireworks') {
+      others.forEach((a) => this.knock(a)); this.wait = Math.max(this.wait, 1.2);
+      const s = this.size();
+      for (let i = 0; i < (this.still.matches ? 0 : 5); i++) {
+        const x = s.W * (0.14 + 0.18 * i), y = s.H * (i % 2 ? 0.3 : 0.62), color = ['#a8402f', '#fffdf8', '#1c2742'][i % 3];
+        for (let j = 0; j < 22; j++) { const q = j / 22 * TAU, v = s.u * (j % 2 ? 5.5 : 3.6); this.sparks.push({ x, y, vx: Math.cos(q) * v, vy: Math.sin(q) * v, t: 1 + i * 0.1, wait: i * 0.1, color }); }
+      }
+    }
+    if (power.id === 'rewind') {
+      for (const a of others) { if (a.slice) { this.slices.push(a.slice); a.slice = null; } a.state = 'in'; a.rewind = a.p; a.t = 0; }
+      this.wait = Math.max(this.wait, 1.4);
+    }
+  }
+  freePlace() {
+    const used = this.slices.concat(this.arms.map((a) => a.slice).filter(Boolean)).map((p) => p.place);
+    return [0, 1, 2].find((n) => !used.includes(n));
+  }
+  helpers(dt) {
+    for (const [id, p] of this.powers) if ((p.left -= dt) <= 0) this.powers.delete(id);
+    const s = this.size(), others = this.arms.filter((a) => a.kind !== 'baker' && this.reaching(a) && a.p > 0.15);
+    if (this.powers.has('ball')) {
+      const b = this.ballAt(s);
+      for (const a of others) { const t = this.tip(a, s); if (Math.hypot(t.x - b.x, t.y - b.y) < s.u * 1.25) this.knock(a); }
+    }
+    if (this.powers.has('versus')) {
+      const rivals = others.filter((a) => a.p > 0.3 && this.reaching(a));
+      if (rivals.length > 1) { const [a, b] = rivals, t = this.tip(a, s); this.knock(a); this.knock(b); this.say('They are arguing.', t.x, t.y); }
+    }
+    const g = this.guest;
+    g.swing = Math.max(0, g.swing - dt * 5); g.wait -= dt;
+    if (this.powers.has('guest') && g.wait <= 0) {
+      const a = others.filter((b) => this.reaching(b) && b.p > 0.3).sort((b, c) => c.p - b.p)[0];
+      if (a) { const t = this.tip(a, s); Object.assign(g, { x: t.x + Math.cos(a.angle) * s.u * 0.6, y: t.y + Math.sin(a.angle) * s.u * 0.6, swing: 1, wait: 0.6 }); this.knock(a); }
+    }
+  }
+  ballAt({ cx, cy, R }) { const q = this.clock * 4.2; return { x: cx + Math.cos(q) * R * 1.22, y: cy + Math.sin(q) * R * 1.22, q }; }
   say(text, x, y, t = 1) { this.words = this.words.filter((w) => w.big).slice(-1); this.words.push({ text, x, y, t }); }
 
   step(dt) {
@@ -183,9 +285,16 @@ class LastSlice {
     for (const w of this.words) w.t -= dt;
     this.words = this.words.filter((w) => w.t > 0);
 
+    for (const p of this.sparks) { if ((p.wait -= dt) > 0) continue; p.t -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 1 - dt * 1.6; p.vy *= 1 - dt * 1.6; }
+    this.sparks = this.sparks.filter((p) => p.t > 0);
+    const stopped = this.powers.has('stop'), pace = stopped ? 0 : this.powers.has('snow') ? 0.42 : 1;
+
     if (this.playing && !this.ending) {
       this.time += dt; this.sync();
-      if ((this.wait -= dt) < 0) { this.spawn(); this.wait = Math.max(0.34, 1.75 * Math.exp(-this.time / 62)) * (0.75 + Math.random() * 0.5); }
+      this.helpers(dt);
+      if (this.coaster && (this.coaster.t -= dt) <= 0) this.coaster = null;
+      if (!this.coaster && this.time > this.nextCoaster) this.putCoaster();
+      if ((this.wait -= dt * pace) < 0) { this.spawn(); this.wait = Math.max(0.34, 1.75 * Math.exp(-this.time / 62)) * (0.75 + Math.random() * 0.5); }
       if (this.time > this.nextBaker) {
         if (this.slices.length < 3) this.arms.push(this.arm('baker', this.freeAngle(), Math.max(1.7, 3 - this.time / 50)));
         this.nextBaker = this.time + 13 + Math.random() * 5;
@@ -194,22 +303,23 @@ class LastSlice {
     for (const a of this.arms) {
       if (a.stars) a.stars = Math.max(0, a.stars - dt * 4);
       if (a.state === 'in') {
-        a.t += dt; a.p = this.progress(a);
+        a.t += dt * (a.kind === 'baker' && !stopped ? 1 : pace);
+        if (a.rewind) { a.rewind = Math.max(0, a.rewind - dt * 1.8); a.t = 0; }
+        a.p = a.rewind || this.progress(a);
         if (a.p >= 1) this.arrive(a);
-      } else a.p -= dt / (a.state === 'hit' ? 0.3 : a.state === 'take' ? 0.95 : 0.7);
+      } else a.p -= dt * (a.state === 'take' ? pace : 1) / (a.state === 'hit' ? 0.3 : a.state === 'take' ? 0.95 : 0.7);
       if (a.p < 0 && a.slice) this.thief = a.kind;
     }
     this.arms = this.arms.filter((a) => a.p >= 0);
     if (this.playing && !this.ending && !this.slices.length && !this.arms.some((a) => a.slice)) {
-      this.ending = 1.8; this.words = [{ text: 'And it’s gone.', big: true, t: 2 }];
+      this.ending = 1.8; this.powers.clear(); this.coaster = null; this.words = [{ text: 'And it’s gone.', big: true, t: 2 }];
       for (const a of this.arms) a.state = 'out';
     }
     if (this.ending && (this.ending -= dt) <= 0) this.finish();
   }
   arrive(a) {
     if (a.kind === 'baker') {
-      const used = this.slices.concat(this.arms.map((b) => b.slice).filter(Boolean)).map((p) => p.place);
-      const place = [0, 1, 2].find((n) => !used.includes(n));
+      const place = this.freePlace();
       if (place !== undefined) this.slices.push({ place });
       a.state = 'out';
       if (!this.playing) {
@@ -218,6 +328,7 @@ class LastSlice {
       } else this.words = [{ text: 'The baker found another.', big: true, t: 1.2 }];
       return;
     }
+    if (this.powers.has('turkey')) { const t = this.tip(a, this.size()); this.say('Not at this meetup.', t.x, t.y); this.knock(a); return; }
     a.slice = this.slices.pop() ?? null;
     a.state = a.slice ? 'take' : 'out';
     if (a.slice) for (let i = 0; i < 5; i++) this.crumbs.push({ a: Math.random() * TAU, d: Math.random() * 0.5, r: 2 + Math.random() * 3 });
@@ -230,6 +341,7 @@ class LastSlice {
     const lines = new Map();
     for (const [kind, n] of Object.entries(this.counts)) lines.set(KINDS[kind].label, (lines.get(KINDS[kind].label) ?? 0) + n);
     if (this.rescued) lines.set('Slices returned to plate', this.rescued);
+    if (this.used) lines.set('Coasters used', this.used);
     if (this.struck) lines.set('Bakers struck', this.struck);
     lines.set('Hands turned away', this.score);
     lines.set('Pie remaining', 'None');
@@ -256,12 +368,86 @@ class LastSlice {
     c.fillStyle = '#b87a33';
     for (const b of this.crumbs) { c.beginPath(); c.arc(cx + Math.cos(b.a) * b.d * R, cy + Math.sin(b.a) * b.d * R, b.r, 0, TAU); c.fill(); }
     for (const p of this.slices) this.slice(c, cx, cy, PLACES[p.place], R * 0.7);
+    if (this.powers.has('turkey')) { c.save(); c.translate(cx, cy); c.scale(R * 0.62, R * 0.62); this.icon(c, 'turkey'); c.restore(); }
+    if (this.coaster) this.drawCoaster(c, s);
     for (const a of this.arms) this.drawArm(c, s, a);
-    this.drawSpoon(c, s);
+    if (this.powers.has('ball')) { const b = this.ballAt(s); c.fillStyle = 'rgba(28,39,66,0.25)'; c.beginPath(); c.arc(b.x + 4, b.y + 9, s.u * 0.6, 0, TAU); c.fill(); c.save(); c.translate(b.x, b.y); c.rotate(b.q * 2); c.scale(s.u * 0.62, s.u * 0.62); this.icon(c, 'ball'); c.restore(); }
+    if (this.powers.has('snow')) this.drawSnow(c, s);
+    if (this.powers.has('stop')) { c.fillStyle = 'rgba(28,39,66,0.28)'; c.fillRect(0, 0, W, H); }
+    for (const p of this.sparks) if (p.wait <= 0) { c.strokeStyle = p.color; c.globalAlpha = Math.min(1, p.t * 1.6); c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x - p.vx * 0.09, p.y - p.vy * 0.09); c.stroke(); c.globalAlpha = 1; }
+    if (this.guest.swing) this.drawSpoon(c, s, this.guest);
+    this.drawSpoon(c, s, this.spoon);
+    this.drawPowers(c, s);
     for (const w of this.words) this.drawWords(c, s, w);
     this.table.style.cursor = this.banned > 0 ? 'not-allowed' : '';
   }
-  scenery(c, { W, H, cx, cy, u, R }) {
+  drawCoaster(c, s) {
+    const [x, y] = this.coasterAt(s), r = s.u * 0.82, { t, power, first } = this.coaster;
+    const pop = this.still.matches ? 1 : Math.min(1, (6.5 - t) * 5) * (1 + Math.sin(this.clock * 6) * 0.03);
+    c.save(); c.translate(x, y); c.scale(pop, pop);
+    c.fillStyle = 'rgba(28,39,66,0.25)'; c.beginPath(); c.arc(3, 7, r, 0, TAU); c.fill();
+    c.fillStyle = '#fffdf8'; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill();
+    c.strokeStyle = '#e9dfca'; c.lineWidth = 5; c.beginPath(); c.arc(0, 0, r - 5, 0, TAU); c.stroke();
+    c.strokeStyle = '#a8402f'; c.beginPath(); c.arc(0, 0, r - 5, -TAU / 4, -TAU / 4 + TAU * t / 6.5); c.stroke();
+    c.scale(r * 0.6, r * 0.6); this.icon(c, power.id);
+    c.restore();
+    if (first) this.drawWords(c, s, { text: 'Smack this.', x, y: y - r + 34 });
+  }
+  // Small pictures for the coasters, about 1 in every direction
+  icon(c, id) {
+    const navy = '#1c2742', brick = '#a8402f', gold = '#d9a441', white = '#fffdf8';
+    const fill = (color, draw) => { c.fillStyle = color; c.beginPath(); draw(); c.fill(); };
+    const line = (color, width, draw) => { c.strokeStyle = color; c.lineWidth = width; c.beginPath(); draw(); c.stroke(); };
+    const letter = (text) => { c.save(); c.scale(0.02, 0.02); c.fillStyle = navy; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = "700 100px 'Fraunces Variable', Georgia, serif"; c.fillText(text, 0, text === 'π' ? -4 : 6); c.restore(); };
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    if (id === 'whole') {
+      fill('#b87a33', () => c.arc(0, 0, 1, 0, TAU)); fill(brick, () => c.arc(0, 0, 0.78, 0, TAU));
+      c.save(); c.beginPath(); c.arc(0, 0, 0.8, 0, TAU); c.clip(); line('#e2ab5c', 0.17, () => { for (const n of [-0.55, -0.18, 0.18, 0.55]) { c.moveTo(n, -1); c.lineTo(n, 1); c.moveTo(-1, n); c.lineTo(1, n); } }); c.restore();
+      fill('#e2ab5c', () => { for (let i = 0; i < 18; i++) { const q = i / 18 * TAU; c.moveTo(Math.cos(q) * 0.9, Math.sin(q) * 0.9); c.arc(Math.cos(q) * 0.9, Math.sin(q) * 0.9, 0.13, 0, TAU); } });
+    } else if (id === 'ladle') {
+      line('#8b979b', 0.2, () => { c.moveTo(-0.15, 0.2); c.lineTo(0.7, -0.85); }); fill('#8b979b', () => c.arc(-0.3, 0.35, 0.6, 0, TAU)); fill('#c65a4b', () => c.arc(-0.3, 0.35, 0.45, 0, TAU));
+    } else if (id === 'guest') {
+      fill(brick, () => c.roundRect(-0.95, -0.7, 1.9, 1.4, 0.2)); fill(white, () => c.rect(-0.8, -0.15, 1.6, 0.65));
+      line(navy, 0.13, () => { c.moveTo(-0.5, 0.22); c.quadraticCurveTo(-0.3, -0.15, -0.15, 0.2); c.quadraticCurveTo(0, 0.45, 0.15, 0.12); c.quadraticCurveTo(0.3, 0, 0.5, 0.2); }); line(white, 0.13, () => { c.moveTo(-0.35, -0.42); c.lineTo(0.35, -0.42); });
+    } else if (id === 'fireworks') {
+      for (let i = 0; i < 12; i++) { const q = i / 12 * TAU, far = i % 2 ? 0.75 : 1; line(i % 2 ? navy : brick, 0.15, () => { c.moveTo(Math.cos(q) * 0.32, Math.sin(q) * 0.32); c.lineTo(Math.cos(q) * far, Math.sin(q) * far); }); }
+    } else if (id === 'versus') {
+      for (const [x, cap, holes] of [[-0.48, brick, 1], [0.48, navy, 3]]) { fill('#d8ccb4', () => c.roundRect(x - 0.36, -0.45, 0.72, 1.3, 0.12)); fill(cap, () => { c.moveTo(x - 0.36, -0.4); c.arc(x, -0.4, 0.36, Math.PI, 0); c.closePath(); }); fill(white, () => { for (let i = 0; i < holes; i++) { const hx = x + (i - (holes - 1) / 2) * 0.17; c.moveTo(hx, -0.55); c.arc(hx, -0.55, 0.055, 0, TAU); } }); }
+    } else if (id === 'turkey') {
+      for (const side of [-1, 1]) { line(white, 0.17, () => { c.moveTo(side * 0.5, 0.5); c.lineTo(side * 0.86, 0.9); }); fill(white, () => { c.arc(side * 0.8, 0.98, 0.12, 0, TAU); c.moveTo(side * 0.96, 0.84); c.arc(side * 0.95, 0.84, 0.12, 0, TAU); }); }
+      fill('#7a4218', () => c.ellipse(0, 0.02, 0.86, 0.94, 0, 0, TAU)); fill('#b5682a', () => c.ellipse(0, -0.05, 0.78, 0.84, 0, 0, TAU));
+      for (const side of [-1, 1]) { fill('#7a4218', () => c.ellipse(side * 0.48, 0.38, 0.29, 0.44, side * -0.6, 0, TAU)); fill('#c67c37', () => c.ellipse(side * 0.48, 0.34, 0.23, 0.37, side * -0.6, 0, TAU)); fill('#96531f', () => c.ellipse(side * 0.7, -0.22, 0.16, 0.36, side * 0.25, 0, TAU)); }
+      line('#e0a565', 0.08, () => { c.moveTo(-0.22, -0.6); c.quadraticCurveTo(-0.38, -0.4, -0.34, -0.15); });
+    } else if (id === 'ball') {
+      fill(navy, () => c.arc(0, 0, 1, 0, TAU)); fill(white, () => c.arc(0, 0, 0.92, 0, TAU));
+      const five = (x, y, r, turn) => { for (let i = 0; i < 5; i++) c.lineTo(x + Math.cos(turn + i / 5 * TAU) * r, y + Math.sin(turn + i / 5 * TAU) * r); c.closePath(); };
+      fill(navy, () => five(0, 0, 0.34, -TAU / 4)); line(navy, 0.07, () => { for (let i = 0; i < 5; i++) { const q = -TAU / 4 + i / 5 * TAU; c.moveTo(Math.cos(q) * 0.3, Math.sin(q) * 0.3); c.lineTo(Math.cos(q) * 0.72, Math.sin(q) * 0.72); } });
+      c.save(); c.beginPath(); c.arc(0, 0, 0.92, 0, TAU); c.clip(); for (let i = 0; i < 5; i++) { const q = -TAU / 4 + i / 5 * TAU; fill(navy, () => { c.moveTo(Math.cos(q) * 0.9, Math.sin(q) * 0.9); c.arc(Math.cos(q) * 0.92, Math.sin(q) * 0.92, 0.27, 0, TAU); }); } c.restore();
+    } else if (id === 'snow') {
+      line('#4f7f92', 0.14, () => { for (let i = 0; i < 6; i++) { const q = i / 6 * TAU, x = Math.cos(q), y = Math.sin(q); c.moveTo(0, 0); c.lineTo(x * 0.95, y * 0.95); for (const w of [-0.5, 0.5]) { c.moveTo(x * 0.58, y * 0.58); c.lineTo(x * 0.58 + Math.cos(q + w) * 0.32, y * 0.58 + Math.sin(q + w) * 0.32); } } });
+    } else if (id === 'rewind') {
+      fill(navy, () => c.roundRect(-0.95, -0.2, 1.9, 1.05, 0.1)); c.save(); c.translate(-0.95, -0.25); c.rotate(-0.24); fill(navy, () => c.rect(0, -0.35, 1.9, 0.35)); fill(white, () => { for (let i = 0; i < 4; i++) { const x = 0.12 + i * 0.47; c.moveTo(x, 0); c.lineTo(x + 0.2, -0.35); c.lineTo(x + 0.42, -0.35); c.lineTo(x + 0.22, 0); c.closePath(); } }); c.restore();
+      line(gold, 0.1, () => { c.moveTo(-0.6, 0.2); c.lineTo(0.6, 0.2); c.moveTo(-0.6, 0.5); c.lineTo(0.15, 0.5); });
+    } else letter(id === 'stop' ? 'π' : '?');
+  }
+  drawSnow(c, { W, H }) {
+    c.fillStyle = 'rgba(255,253,248,0.9)'; c.beginPath();
+    const t = this.still.matches ? 0 : this.clock;
+    for (let i = 0; i < 80; i++) { const x = (i * 137.5 + Math.sin(t + i) * 22 + W) % W, y = (i * 91.7 + t * (50 + i % 5 * 18)) % (H + 20) - 10, r = 2 + i % 4; c.moveTo(x + r, y); c.arc(x, y, r, 0, TAU); }
+    c.fill();
+  }
+  // What is running, along the bottom, with the time left
+  drawPowers(c, { W, H }) {
+    c.font = "700 16px 'Libre Franklin Variable', Arial, sans-serif"; c.textAlign = 'center';
+    [...this.powers.values()].forEach((p, i) => {
+      const w = Math.max(170, c.measureText(p.theme).width + 32), x = W / 2 - w / 2, y = H - 64 - i * 54;
+      c.fillStyle = '#1c2742'; c.beginPath(); c.roundRect(x, y, w, 46, 6); c.fill();
+      c.fillStyle = '#f5eedf'; c.fillText(p.theme, W / 2, y + 22);
+      c.fillStyle = '#4a5674'; c.fillRect(x + 14, y + 32, w - 28, 5); c.fillStyle = '#d9a441'; c.fillRect(x + 14, y + 32, (w - 28) * p.left / p.lasts, 5);
+    });
+  }
+  scenery(c, s) {
+    const { W, H, u } = s, { mug, napkin } = this.places(s);
     // a diner table: laminate, a metal edge, somebody's coffee, a napkin and a knife
     c.fillStyle = '#86a3ab'; c.fillRect(0, 0, W, H);
     c.strokeStyle = '#94afb6'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath();
@@ -269,15 +455,15 @@ class LastSlice {
     c.stroke();
     c.strokeStyle = '#dfe6e6'; c.lineWidth = 12; c.strokeRect(0, 0, W, H);
     c.strokeStyle = '#5f7d86'; c.lineWidth = 2; c.strokeRect(7, 7, W - 14, H - 14);
-    const tall = H > W, nx = tall ? cx - R * 0.95 : cx - R * 2.05, ny = tall ? cy + R * 1.75 : cy;
-    c.save(); c.translate(nx, ny); c.rotate(tall ? 1.4 : -0.07);
+    const tall = H > W;
+    c.save(); c.translate(napkin.x, napkin.y); c.rotate(tall ? 1.4 : -0.07);
     c.fillStyle = 'rgba(28,39,66,0.18)'; c.fillRect(-u * 0.75 + 4, -u * 1.5 + 7, u * 1.5, u * 3);
     c.fillStyle = '#fffdf8'; c.fillRect(-u * 0.75, -u * 1.5, u * 1.5, u * 3);
     c.fillStyle = '#c65a4b'; c.fillRect(-u * 0.6, -u * 1.5, 4, u * 3); c.fillRect(u * 0.6 - 4, -u * 1.5, 4, u * 3);
     c.strokeStyle = '#8b979b'; c.lineWidth = u * 0.17; c.beginPath(); c.moveTo(0, u * 1.15); c.lineTo(0, u * 0.1); c.stroke();
     c.fillStyle = '#b4bec0'; c.beginPath(); c.moveTo(-u * 0.12, u * 0.15); c.lineTo(-u * 0.12, -u * 1.1); c.quadraticCurveTo(u * 0.26, -u * 0.8, u * 0.16, u * 0.15); c.fill();
     c.restore();
-    const mx = tall ? cx + R * 0.95 : cx + R * 2, my = tall ? cy - R * 1.75 : cy - R * 0.62, mr = u * 0.82;
+    const { x: mx, y: my } = mug, mr = u * 0.82;
     c.fillStyle = 'rgba(28,39,66,0.2)'; c.beginPath(); c.arc(mx + 4, my + 8, mr * 1.04, 0, TAU); c.fill();
     c.strokeStyle = '#f5eedf'; c.lineWidth = u * 0.24; c.beginPath(); c.arc(mx + mr * 1.05, my + mr * 0.3, mr * 0.42, -1.6, 2.2); c.stroke();
     c.fillStyle = '#fffdf8'; c.beginPath(); c.arc(mx, my, mr, 0, TAU); c.fill();
@@ -312,13 +498,18 @@ class LastSlice {
     c.scale(1, a.flip);
     const sleeve = (fill, trim, width, end) => { c.lineCap = 'butt'; line(fill, width, [-long, 0], [end, 0]); line(trim, width * 1.08, [end - u * 0.3, 0], [end, 0]); c.lineCap = 'round'; };
 
-    if (a.kind === 'baker') {
-      sleeve('#fffdf8', '#dccfb3', u * 1.05, -u * 1.75);
-      limb('#a8402f', '#7d2c20', u * 0.44, [-u * 1.05, u * 0.4], [-u * 0.5, u * 0.78]);
-      limb('#a8402f', '#7d2c20', u * 1.06, [-u * 1.3, 0], [-u * 0.42, 0]);
-      line('#a8402f', u * 0.4, [-u * 1.05, u * 0.36], [-u * 0.62, u * 0.66]);
-      line('#d9a441', 3, [-u * 1.35, -u * 0.3], [-u * 0.2, -u * 0.3]); line('#d9a441', 3, [-u * 1.35, 0], [-u * 0.05, 0]); line('#d9a441', 3, [-u * 1.35, u * 0.3], [-u * 0.2, u * 0.3]);
+    if (a.kind === 'baker' || a.kind === 'impostor') {
+      const real = a.kind === 'baker', [mitt, dark] = real ? ['#a8402f', '#7d2c20'] : ['#3f6b5c', '#274539'];
+      sleeve(real ? '#fffdf8' : '#1c2742', '#dccfb3', u * 1.05, -u * 1.75);
+      limb(mitt, dark, u * 0.44, [-u * 1.05, u * 0.4], [-u * 0.5, u * 0.78]);
+      limb(mitt, dark, u * 1.06, [-u * 1.3, 0], [-u * 0.42, 0]);
+      line(mitt, u * 0.4, [-u * 1.05, u * 0.36], [-u * 0.62, u * 0.66]);
+      if (real) { line('#d9a441', 3, [-u * 1.35, -u * 0.3], [-u * 0.2, -u * 0.3]); line('#d9a441', 3, [-u * 1.35, 0], [-u * 0.05, 0]); line('#d9a441', 3, [-u * 1.35, u * 0.3], [-u * 0.2, u * 0.3]); }
+      else for (const [x, y] of [[-1.15, -0.25], [-0.75, 0.05], [-0.35, -0.22], [-1.15, 0.28], [-0.35, 0.26]]) { c.fillStyle = '#d9a441'; c.beginPath(); c.arc(x * u, y * u, u * 0.09, 0, TAU); c.fill(); }
       c.lineCap = 'butt'; line('#fffdf8', u * 1.24, [-u * 1.8, 0], [-u * 1.42, 0]);
+    } else if (a.kind === 'raccoon') {
+      limb('#7f8890', '#454c53', u * 0.46, [-long, 0], [-u * 0.6, 0]); limb('#454c53', '#23282d', u * 0.44, [-u * 0.62, 0], [-u * 0.5, 0]);
+      for (const y of [-0.24, -0.12, 0, 0.12, 0.24]) limb('#454c53', '#23282d', u * 0.09, [-u * 0.45, u * y * 0.7], [-u * Math.abs(y) * 0.6 + wiggle * 2, u * y * 1.5]);
     } else if (a.kind === 'paw') {
       limb('#b9793f', '#7a4a20', u * 0.66, [-long, 0], [-u * 0.45, 0]);
       limb('#f5eedf', '#7a4a20', u * 0.74, [-u * 0.55, 0], [-u * 0.42, 0]);
@@ -352,29 +543,39 @@ class LastSlice {
     }
     c.restore();
   }
-  drawSpoon(c, { u }) {
-    const { x, y, mouse, swing } = this.spoon;
-    if (this.banned > 0 || (!mouse && !swing)) return;
+  drawSpoon(c, { u }, spoon) {
+    const { x, y, mouse, swing } = spoon, own = spoon === this.spoon, ladle = own && this.powers.has('ladle');
+    if ((own && this.banned > 0) || (!mouse && !swing)) return;
     const lift = 1 - Math.min(1, swing * 1.4); // 0 on the table, 1 raised
     c.save(); c.translate(x, y);
     c.fillStyle = 'rgba(28,39,66,0.22)'; c.beginPath(); c.ellipse(4 + lift * 10, 6 + lift * 16, u * 0.42, u * 0.52, -0.7, 0, TAU); c.fill();
     c.rotate(-0.72 + lift * 0.3); c.scale(1 + lift * 0.12, 1 + lift * 0.12);
+    if (!own) c.scale(-1, 1);
+    if (ladle) c.scale(1.7, 1.35);
     c.lineCap = 'round';
-    for (const [color, grow] of [['#7a4a20', 4], ['#c98f4a', 0]]) {
+    for (const [color, grow] of ladle ? [['#5d6a6f', 4], ['#b4bec0', 0]] : own ? [['#7a4a20', 4], ['#c98f4a', 0]] : [['#7d2c20', 4], ['#c65a4b', 0]]) {
       c.strokeStyle = color; c.lineWidth = u * 0.2 + grow; c.beginPath(); c.moveTo(0, u * 0.4); c.lineTo(0, u * 3.1); c.stroke();
       c.fillStyle = color; c.beginPath(); c.ellipse(0, 0, u * 0.42 + grow / 2, u * 0.56 + grow / 2, 0, 0, TAU); c.fill();
     }
-    c.fillStyle = '#b1763a'; c.beginPath(); c.ellipse(0, -u * 0.03, u * 0.28, u * 0.4, 0, 0, TAU); c.fill();
+    c.fillStyle = ladle ? '#8b979b' : own ? '#b1763a' : '#a8402f'; c.beginPath(); c.ellipse(0, -u * 0.03, u * 0.28, u * 0.4, 0, 0, TAU); c.fill();
     c.restore();
   }
   drawWords(c, { W, H, cx, cy, R }, w) {
     c.textAlign = 'center';
     if (w.big) {
-      const size = W > 700 ? 54 : 32, y = Math.max(136, cy - R - 34) - (w.small ? 20 : 0);
+      const wide = W > 700, small = wide ? 22 : 17;
+      const display = "'Fraunces Variable', Georgia, serif", body = "'Libre Franklin Variable', Arial, sans-serif";
+      const font = (size, family) => { c.font = `700 ${size}px ${family}`; };
+      font(100, display);
+      const size = Math.min(wide ? 54 : 34, (W - 40) / c.measureText(w.text).width * 100);
+      const lines = [''];
+      font(small, body);
+      for (const word of (w.small ?? '').split(' ')) { const next = `${lines.at(-1)} ${word}`.trim(); if (c.measureText(next).width > W - 40) lines.push(word); else lines[lines.length - 1] = next; }
+      const deep = w.small ? size * 0.4 + 17 + (lines.length - 1) * small * 1.3 : 0, y = Math.max(136, cy - R - 24 - deep);
+      const write = (text, at, edge) => { c.lineWidth = edge; c.strokeText(text, cx, at); c.fillText(text, cx, at); };
       c.lineJoin = 'round'; c.strokeStyle = '#1c2742'; c.fillStyle = '#fffdf8';
-      c.font = `700 ${size}px 'Fraunces Variable', Georgia, serif`; c.lineWidth = 10;
-      c.strokeText(w.text, cx, y); c.fillText(w.text, cx, y);
-      if (w.small) { c.font = `700 ${W > 700 ? 22 : 18}px 'Libre Franklin Variable', Arial, sans-serif`; c.lineWidth = 7; c.strokeText(w.small, cx, y + size * 0.4 + 17); c.fillText(w.small, cx, y + size * 0.4 + 17); }
+      font(size, display); write(w.text, y, 10);
+      if (w.small) { font(small, body); lines.forEach((text, i) => write(text, y + size * 0.4 + 17 + i * small * 1.3, 7)); }
       return;
     }
     c.font = `700 ${W > 700 ? 20 : 17}px 'Libre Franklin Variable', Arial, sans-serif`;

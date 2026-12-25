@@ -36,6 +36,7 @@ const links = [
     </header>
     <slot name="strip" />
     <main id="main"><slot /></main>
-    <footer class="site-footer"><img src={url('/seal.svg')} alt="Guys & Pies. Getting crusty since 2024" width="200" height="200" loading="lazy" /></footer>
+    <footer class="site-footer"><slot name="footer"><img src={url('/seal.svg')} alt="Guys & Pies. Getting crusty since 2024" width="200" height="200" loading="lazy" /></slot></footer>
+    <script>import '../scripts/steam.js';</script>
   </body>
 </html>

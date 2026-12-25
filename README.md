@@ -33,6 +33,7 @@ Then open http://localhost:4321/guys-and-pies/.
 | Baker highlights, baking styles and card stats | `src/content/bakers.json` |
 | Meetup names and themes | `src/content/meetups.json` |
 | Pie Laws | `src/content/pie-laws.json` |
+| Which Pi Day game runs each year | `src/content/pi-day.json` |
 | Recipes, one file each | `src/content/recipes/` |
 | Pie photos, named by pie id | `src/assets/pies/` |
 
@@ -50,7 +51,24 @@ Pie Stack opens on the home page when someone types `getting crusty`, or taps th
 
 ## The lost page
 
-Any address that doesn't exist shows an empty plate (`src/pages/404.astro`). "Ask for another slice" starts Last Slice, a game of defending the last slice of a World's Best Pie from other people's hands. New winners join by themselves. The code is in `src/components/LastSlice.astro` and `src/scripts/last-slice.js`.
+Any address that doesn't exist shows an empty plate (`src/pages/404.astro`). "Ask for another slice" starts Last Slice, a game of defending the last slice of a World's Best Pie from other people's hands. New winners join by themselves.
+
+Each power-up belongs to a meetup and shows its theme. A new meetup has none until you add one to `POWERS` in `src/scripts/last-slice.js`, with a small picture in `icon`. The rest of the code is in `src/components/LastSlice.astro`.
+
+## Pi Day
+
+On March 14, by the visitor's own clock, a game takes the winning pie's place at the top of the home page. `src/content/pi-day.json` says which game runs in which year, one a year:
+
+- 2027: Recite pi
+- 2028: Draw a crust
+
+To see one early, add the year to the address, such as `?pi-day=2028`. A year with no game of its own brings back the latest one.
+
+To add a game, give it a section in `src/components/PiDay.astro` with a `data-game` name, put its code in `src/scripts/pi-day/<name>.js` with a `start` function, and add its year to `src/content/pi-day.json`.
+
+## The steam
+
+Rest the mouse on a pie for two seconds and it starts to steam. It stays off on touch screens and for anyone whose device asks for reduced motion. The code, including the wait, is in `src/scripts/steam.js`.
 
 ## Rules for what goes in
 
