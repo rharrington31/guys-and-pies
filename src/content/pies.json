@@ -7,7 +7,8 @@
       "Citrus",
       "Custard and cream"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "01-boris-blueberry": {
     "name": "Blueberry",
@@ -16,7 +17,8 @@
     "madeWith": [
       "Fruit"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "01-doug-key-lime": {
     "name": "Key Lime",
@@ -26,7 +28,8 @@
       "Citrus",
       "Custard and cream"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "01-nikos-apricot-blueberry-cherry": {
     "name": "Apricot Blueberry Cherry",
@@ -35,7 +38,8 @@
     "madeWith": [
       "Fruit"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "01-rob-chocolate-bourbon-pecan": {
     "name": "Chocolate Bourbon Pecan",
@@ -45,7 +49,8 @@
       "Chocolate",
       "Nuts"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "01-scott-blueberry": {
     "name": "Blueberry",
@@ -55,7 +60,8 @@
       "Fruit",
       "Citrus"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "02-ben-spinach-goat-cheese-sundried-tomato-quiche": {
     "name": "Spinach Goat Cheese Sundried Tomato Quiche",
@@ -65,7 +71,8 @@
       "Vegetables",
       "Cheese"
     ],
-    "shape": "Quiches"
+    "shape": "Quiches",
+    "served": "hot"
   },
   "02-boris-mixed-berry-ginger": {
     "name": "Mixed Berry Ginger",
@@ -75,7 +82,8 @@
       "Fruit",
       "Ginger and spice"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "02-dallas-tomato-pie": {
     "name": "Tomato Pie",
@@ -84,7 +92,8 @@
     "madeWith": [
       "Vegetables"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "02-dan-minced-fruit": {
     "name": "Minced Fruit",
@@ -94,7 +103,8 @@
       "Fruit",
       "Nuts"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "02-doug-sour-cream-pear": {
     "name": "Sour Cream Pear",
@@ -104,7 +114,8 @@
       "Fruit",
       "Custard and cream"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "02-nikos-spanakopita": {
     "name": "Spanakopita",
@@ -113,7 +124,8 @@
     "madeWith": [
       "Vegetables"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "02-pat-pecan": {
     "name": "Pecan",
@@ -122,7 +134,8 @@
     "madeWith": [
       "Nuts"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "02-rob-eggplant-tomato": {
     "name": "Eggplant Tomato",
@@ -132,7 +145,8 @@
       "Vegetables",
       "Cheese"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "02-ryan-beef-hand-pies": {
     "name": "Beef Hand Pies",
@@ -142,7 +156,8 @@
       "Meat",
       "Vegetables"
     ],
-    "shape": "Hand pies"
+    "shape": "Hand pies",
+    "served": "hot"
   },
   "02-scott-spinach-ricotta-torte": {
     "name": "Spinach Ricotta Torte",
@@ -152,7 +167,8 @@
       "Vegetables",
       "Cheese"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "03-ben-bees-knees": {
     "name": "Bees Knees",
@@ -163,7 +179,8 @@
       "Fruit",
       "Custard and cream"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "03-boris-piroshki-hand-pies": {
     "name": "Piroshki Hand Pies",
@@ -172,7 +189,8 @@
     "madeWith": [
       "Vegetables"
     ],
-    "shape": "Hand pies"
+    "shape": "Hand pies",
+    "served": "hot"
   },
   "03-dallas-blueberry-lemon-chia": {
     "name": "Blueberry Lemon Chia",
@@ -182,7 +200,8 @@
       "Fruit",
       "Citrus"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "03-dan-blueberry": {
     "name": "Blueberry",
@@ -191,7 +210,8 @@
     "madeWith": [
       "Fruit"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "03-doug-bbq-pork": {
     "name": "BBQ Pork",
@@ -201,7 +221,8 @@
       "Meat",
       "Vegetables"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "03-nikos-orange": {
     "name": "Orange",
@@ -210,7 +231,8 @@
     "madeWith": [
       "Citrus"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "03-pat-peanut-butter-oreo": {
     "name": "Peanut Butter Oreo",
@@ -220,7 +242,8 @@
       "Nuts",
       "Chocolate"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "03-rob-dark-chocolate-shoofly": {
     "name": "Dark Chocolate Shoofly",
@@ -229,7 +252,8 @@
     "madeWith": [
       "Chocolate"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "03-ryan-chocolate-peanut-butter": {
     "name": "Chocolate Peanut Butter",
@@ -239,7 +263,8 @@
       "Nuts",
       "Chocolate"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "03-scott-apple-nut-date": {
     "name": "Apple Nut Date",
@@ -249,7 +274,8 @@
       "Fruit",
       "Nuts"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "04-ben-tex-mex": {
     "name": "Tex Mex",
@@ -259,7 +285,8 @@
       "Vegetables",
       "Cheese"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "04-boris-desperation": {
     "name": "Desperation",
@@ -268,7 +295,8 @@
     "madeWith": [
       "Custard and cream"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "04-dan-onion": {
     "name": "Onion",
@@ -278,7 +306,8 @@
       "Vegetables",
       "Fruit"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "04-doug-smores": {
     "name": "S'mores",
@@ -287,7 +316,8 @@
     "madeWith": [
       "Chocolate"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "04-rob-lemon-pistachio": {
     "name": "Lemon Pistachio",
@@ -298,7 +328,8 @@
       "Nuts",
       "Custard and cream"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "04-ryan-peach-salad": {
     "name": "Peach Salad",
@@ -308,7 +339,8 @@
       "Fruit",
       "Cheese"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "04-scott-american-flag": {
     "name": "American Flag",
@@ -317,7 +349,8 @@
     "madeWith": [
       "Fruit"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "05-ben-balsamic-mushroom-caramelized-onion-fig": {
     "name": "Balsamic Mushroom Caramelized Onion Fig",
@@ -328,7 +361,8 @@
       "Cheese",
       "Fruit"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "05-boris-tomato-pie": {
     "name": "Tomato Pie",
@@ -338,7 +372,8 @@
       "Vegetables",
       "Cheese"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "05-dan-banoffee": {
     "name": "Banoffee",
@@ -348,7 +383,8 @@
       "Fruit",
       "Custard and cream"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "05-pat-savory-pumpkin": {
     "name": "Savory Pumpkin",
@@ -358,7 +394,8 @@
       "Vegetables",
       "Custard and cream"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "05-rob-blueberry-poptart": {
     "name": "Blueberry Poptart",
@@ -367,7 +404,8 @@
     "madeWith": [
       "Fruit"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "05-ryan-french-onion-soup": {
     "name": "French Onion Soup",
@@ -377,7 +415,8 @@
       "Vegetables",
       "Cheese"
     ],
-    "shape": "Hand pies"
+    "shape": "Hand pies",
+    "served": "hot"
   },
   "05-scott-chicken-pot-pie": {
     "name": "Chicken Pot Pie",
@@ -387,7 +426,8 @@
       "Meat",
       "Vegetables"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "06-ben-pear-ginger": {
     "name": "Pear Ginger",
@@ -398,7 +438,8 @@
       "Nuts",
       "Ginger and spice"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "06-boris-lemon-meringue": {
     "name": "Lemon Meringue",
@@ -407,7 +448,8 @@
     "madeWith": [
       "Citrus"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "06-dan-sweet-mexican-corn": {
     "name": "Sweet Mexican Corn",
@@ -417,7 +459,8 @@
       "Vegetables",
       "Custard and cream"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "06-doug-potato-pesto-pistachio": {
     "name": "Potato Pesto Pistachio",
@@ -428,7 +471,8 @@
       "Nuts",
       "Cheese"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "06-jordan-key-lime-2": {
     "name": "Key Lime",
@@ -437,7 +481,8 @@
     "madeWith": [
       "Citrus"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "06-nikos-christmas-cookie": {
     "name": "Christmas Cookie",
@@ -447,7 +492,8 @@
       "Chocolate",
       "Ginger and spice"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "06-nikos-chocolate-bonanza": {
     "name": "Chocolate Bonanza",
@@ -457,7 +503,8 @@
       "Chocolate",
       "Nuts"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "06-pat-double-cheeseburger-gf": {
     "name": "Double Cheeseburger",
@@ -467,7 +514,8 @@
       "Meat",
       "Cheese"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "06-rob-cheesy-orange-marmalade-tart": {
     "name": "Cheesy Orange Marmalade Tart",
@@ -477,7 +525,8 @@
       "Citrus",
       "Cheese"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "06-ryan-raspberry-brownie-hand-pies": {
     "name": "Raspberry Brownie Hand Pies",
@@ -487,7 +536,8 @@
       "Chocolate",
       "Fruit"
     ],
-    "shape": "Hand pies"
+    "shape": "Hand pies",
+    "served": "hot"
   },
   "06-scott-spinach-leek-quiche": {
     "name": "Spinach Leek Quiche",
@@ -497,7 +547,8 @@
       "Vegetables",
       "Cheese"
     ],
-    "shape": "Quiches"
+    "shape": "Quiches",
+    "served": "hot"
   },
   "07-ben-pemdas-quiche": {
     "name": "PEMDAS Quiche",
@@ -507,7 +558,8 @@
       "Vegetables",
       "Cheese"
     ],
-    "shape": "Quiches"
+    "shape": "Quiches",
+    "served": "hot"
   },
   "07-boris-tangelo-lime": {
     "name": "Tangelo Lime",
@@ -517,7 +569,8 @@
       "Citrus",
       "Custard and cream"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "07-doug-bourbon-waffle": {
     "name": "Bourbon Waffle",
@@ -526,7 +579,8 @@
     "madeWith": [
       "Custard and cream"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "07-jordan-beef-and-ale-hand-pies": {
     "name": "Beef & Ale Hand Pies",
@@ -535,7 +589,8 @@
     "madeWith": [
       "Meat"
     ],
-    "shape": "Hand pies"
+    "shape": "Hand pies",
+    "served": "hot"
   },
   "07-nikos-tahini-chocolate": {
     "name": "Tahini Chocolate",
@@ -545,7 +600,8 @@
       "Chocolate",
       "Ginger and spice"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "07-rob-newton-two-ways": {
     "name": "Newton Two Ways",
@@ -555,7 +611,8 @@
       "Fruit",
       "Citrus"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "07-ryan-pepperoni-hot-honey": {
     "name": "Pepperoni Hot Honey",
@@ -565,7 +622,8 @@
       "Meat",
       "Cheese"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "08-ben-kedjenou-stew": {
     "name": "Kedjenou Stew",
@@ -575,7 +633,8 @@
       "Meat",
       "Vegetables"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "08-boris-kok-samsa": {
     "name": "K'ok Samsa",
@@ -584,7 +643,8 @@
     "madeWith": [
       "Vegetables"
     ],
-    "shape": "Hand pies"
+    "shape": "Hand pies",
+    "served": "hot"
   },
   "08-chris-chicken-pot-pie": {
     "name": "Chicken Pot Pie",
@@ -594,7 +654,8 @@
       "Meat",
       "Vegetables"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "08-doug-group-j": {
     "name": "Group J",
@@ -605,7 +666,8 @@
       "Fruit",
       "Nuts"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "08-jordan-panama-papaya": {
     "name": "Panama Papaya",
@@ -615,7 +677,8 @@
       "Fruit",
       "Nuts"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "08-rob-quindim": {
     "name": "Quindim",
@@ -624,7 +687,8 @@
     "madeWith": [
       "Custard and cream"
     ],
-    "shape": "Hand pies"
+    "shape": "Hand pies",
+    "served": "cold"
   },
   "08-ryan-mango-tart": {
     "name": "Mango Tart",
@@ -635,7 +699,8 @@
       "Citrus",
       "Custard and cream"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "08-scott-cherry-almond-custard": {
     "name": "Cherry Almond Custard",
@@ -646,7 +711,8 @@
       "Nuts",
       "Custard and cream"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "09-ben-plumble": {
     "name": "Plumble",
@@ -656,7 +722,8 @@
       "Fruit",
       "Citrus"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "09-boris-pikachu-empanadas": {
     "name": "Pikachu Empanadas",
@@ -666,7 +733,8 @@
       "Cheese",
       "Vegetables"
     ],
-    "shape": "Hand pies"
+    "shape": "Hand pies",
+    "served": "hot"
   },
   "09-chris-chocolate-hazelnut": {
     "name": "Chocolate Hazelnut",
@@ -677,7 +745,8 @@
       "Nuts",
       "Citrus"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "09-dan-eskimo": {
     "name": "Eskimo",
@@ -686,7 +755,8 @@
     "madeWith": [
       "Chocolate"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "09-jordan-apple": {
     "name": "Apple",
@@ -696,7 +766,8 @@
       "Fruit",
       "Ginger and spice"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "09-rob-corn-dog": {
     "name": "Corn Dog",
@@ -706,7 +777,8 @@
       "Meat",
       "Vegetables"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "09-ryan-ube-yuzu": {
     "name": "Ube Yuzu",
@@ -716,7 +788,8 @@
       "Citrus",
       "Custard and cream"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "09-scott-sweet-potato-shepherds": {
     "name": "Sweet Potato Shepherd's",
@@ -726,7 +799,8 @@
       "Meat",
       "Vegetables"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "10-ben-raspberry-lemon-rosemary": {
     "name": "Raspberry Lemon Rosemary",
@@ -737,7 +811,8 @@
       "Citrus",
       "Custard and cream"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "10-boris-vatrushki": {
     "name": "Vatrushki",
@@ -747,7 +822,8 @@
       "Cheese",
       "Fruit"
     ],
-    "shape": "Hand pies"
+    "shape": "Hand pies",
+    "served": "hot"
   },
   "10-chris-beef-wellington": {
     "name": "Beef Wellington",
@@ -757,7 +833,8 @@
       "Meat",
       "Vegetables"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "10-dan-pecan": {
     "name": "Pecan",
@@ -766,7 +843,8 @@
     "madeWith": [
       "Nuts"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "10-doug-key-lime": {
     "name": "Key Lime",
@@ -776,7 +854,8 @@
       "Citrus",
       "Custard and cream"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "10-gabriel-sun-and-moon": {
     "name": "Sun & Moon",
@@ -785,7 +864,8 @@
     "madeWith": [
       "Vegetables"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "10-gabriel-onion-shallot-ricotta": {
     "name": "Onion Shallot Ricotta",
@@ -795,7 +875,8 @@
       "Vegetables",
       "Cheese"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "10-nikos-chocolate-pecan-cognac": {
     "name": "Chocolate Pecan Cognac",
@@ -805,7 +886,8 @@
       "Chocolate",
       "Nuts"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "hot"
   },
   "10-rob-gingerbread-candy-cane": {
     "name": "Gingerbread Candy Cane",
@@ -814,7 +896,8 @@
     "madeWith": [
       "Ginger and spice"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   },
   "10-ryan-charcuterie-hand-pies": {
     "name": "Charcuterie Hand Pies",
@@ -824,7 +907,8 @@
       "Meat",
       "Cheese"
     ],
-    "shape": "Hand pies"
+    "shape": "Hand pies",
+    "served": "cold"
   },
   "10-scott-bullseye-cheese-pie": {
     "name": "Bullseye Cheese Pie",
@@ -834,6 +918,7 @@
       "Cheese",
       "Chocolate"
     ],
-    "shape": "Whole pies"
+    "shape": "Whole pies",
+    "served": "cold"
   }
 }

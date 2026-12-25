@@ -22,11 +22,11 @@ const the = (theme) => theme.replace(/^The /, 'the ').replace(/^(?!the )/, 'the 
       <span class="count">1 of {winners.length} winners</span>
     </div>
   </div>
-  <div class="turntable">
+  <div class="turntable" data-served={winners[0].served}>
     <div class="disc">
       <img class="rim" src={url('/plate-winner.svg')} alt="" width="700" height="700" />
       {winners.map((p, i) => (
-        <Image class={i === 0 ? 'shot on' : 'shot'} src={p.photo} alt={`${p.name} by ${p.baker}`} aria-hidden={i === 0 ? 'false' : 'true'} widths={[320, 640, 800]} sizes="(max-width: 900px) 70vw, 500px" loading={i === 0 ? 'eager' : 'lazy'} />
+        <Image data-pie-served={p.served} class={i === 0 ? 'shot on' : 'shot'} src={p.photo} alt={`${p.name} by ${p.baker}`} aria-hidden={i === 0 ? 'false' : 'true'} widths={[320, 640, 800]} sizes="(max-width: 900px) 70vw, 500px" loading={i === 0 ? 'eager' : 'lazy'} />
       ))}
     </div>
   </div>
@@ -56,6 +56,7 @@ const the = (theme) => theme.replace(/^The /, 'the ').replace(/^(?!the )/, 'the 
   if (hero) {
     const slides = [...hero.querySelectorAll<HTMLElement>('.slide')];
     const shots = [...hero.querySelectorAll<HTMLElement>('.shot')];
+    const table = hero.querySelector<HTMLElement>('.turntable')!;
     const disc = hero.querySelector<HTMLElement>('.disc')!;
     const count = hero.querySelector('.count')!;
     const play = hero.querySelector<HTMLElement>('[data-play]')!;
@@ -73,6 +74,8 @@ const the = (theme) => theme.replace(/^The /, 'the ').replace(/^(?!the )/, 'the 
       shots[at].style.transform = `rotate(${-180 * turn}deg)`;
       slides.forEach((s, i) => s.classList.toggle('on', i === at));
       shots.forEach((s, i) => { s.classList.toggle('on', i === at); s.setAttribute('aria-hidden', String(i !== at)); });
+      table.dataset.served = shots[at].dataset.pieServed;
+      document.dispatchEvent(new Event('pie-turned')); // steam.js checks whether the new pie is a hot one
       count.textContent = `${at + 1} of ${slides.length} winners`;
     };
     const setPlaying = (on: boolean) => {

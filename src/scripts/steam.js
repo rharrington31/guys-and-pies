@@ -1,8 +1,8 @@
-// Rest the pointer on a pie for a couple of seconds and it starts to steam.
+// Rest the pointer on a pie that is served hot for a couple of seconds and it starts to steam.
 // One canvas is added over the plate and removed once the last of the steam has cleared.
 const WAIT = 2000; // milliseconds before the first wisp
 const LIFE = 3.2; // seconds a puff takes to rise and clear
-const PIES = '.plate, .turntable';
+const HOT = '[data-served="hot"]';
 const NOT = '.strip *'; // the little plates across the top of baker pages
 
 // Three wisps, placed across the plate (0 is its left edge, 1 its right)
@@ -81,9 +81,16 @@ function rest(plate) {
   if (plate && !still.matches) timer = setTimeout(() => { stop = steam(plate); }, WAIT);
 }
 
-document.addEventListener('pointerover', (e) => {
-  const plate = e.pointerType === 'touch' ? null : e.target.closest(PIES);
+let under = null; // what the mouse is on
+function look() {
+  const plate = under?.closest(HOT) ?? null;
   rest(plate?.matches(NOT) ? null : plate);
+}
+
+document.addEventListener('pointerover', (e) => {
+  under = e.pointerType === 'touch' ? null : e.target;
+  look();
 });
-document.documentElement.addEventListener('pointerleave', () => rest(null));
+document.addEventListener('pie-turned', look);
+document.documentElement.addEventListener('pointerleave', () => { under = null; look(); });
 still.addEventListener('change', () => rest(null));

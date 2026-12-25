@@ -7,7 +7,7 @@ const winner = pie.place === 1;
 const alt = decorative ? '' : pie.photo ? `${pie.name} by ${pie.baker}` : `${pie.name}, drawing until a photo is added`;
 const loading = eager ? 'eager' : 'lazy';
 ---
-<div class:list={['plate', { winner }]}>
+<div class:list={['plate', { winner }]} data-served={pie.served}>
   <img class="rim" src={url(winner ? '/plate-winner.svg' : '/plate.svg')} alt="" width="232" height="232" loading={loading} />
   {pie.photo
     ? <Image class="photo" src={pie.photo} alt={alt} widths={[160, 320, 640]} sizes={sizes} loading={loading} />

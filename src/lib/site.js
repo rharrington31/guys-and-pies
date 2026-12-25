@@ -47,6 +47,7 @@ export const pies = pieRows.map((row) => {
     type: text.type ?? 'sweet',
     madeWith: text.madeWith ?? [],
     shape: text.shape ?? 'Whole pies',
+    served: text.served,
     place: result?.place ?? 0,
     medal: result && result.place <= 3 ? result.place : 0,
     result: resultText(result),

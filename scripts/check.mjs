@@ -73,6 +73,8 @@ if (!process.argv.includes('--built')) {
   // Reminders, not problems
   const todo = pies.filter((p) => !text[p.id]?.description).map((p) => p.id);
   const photos = new Set(files('src/assets/pies').map((f) => f.split(/[\\/]/).pop().replace('.jpg', '')));
+  const unlabeled = pies.filter((p) => !['hot', 'cold'].includes(text[p.id]?.served)).map((p) => p.id);
+  if (unlabeled.length) console.log(`Needs "served": "hot" or "cold" in src/content/pies.json:\n  ${unlabeled.join('\n  ')}`);
   if (todo.length) console.log(`Needs a description in src/content/pies.json:\n  ${todo.join('\n  ')}`);
   console.log(`${pies.length} pies, ${photos.size} with photos.`);
 } else {

@@ -29,7 +29,7 @@ Then open http://localhost:4321/guys-and-pies/.
 | --- | --- |
 | Pies and meetup dates, copied from the sheet | `src/data/pies.json`, `src/data/meetups.json` |
 | Placings and first-choice votes | `src/data/results.json` |
-| Pie descriptions, ingredients and shape | `src/content/pies.json` |
+| Pie descriptions, ingredients, shape and whether it is served hot or cold | `src/content/pies.json` |
 | Baker highlights, baking styles and card stats | `src/content/bakers.json` |
 | Meetup names and themes | `src/content/meetups.json` |
 | Pie Laws | `src/content/pie-laws.json` |
@@ -68,7 +68,7 @@ To add a game, give it a section in `src/components/PiDay.astro` with a `data-ga
 
 ## The steam
 
-Rest the mouse on a pie for two seconds and it starts to steam. It stays off on touch screens and for anyone whose device asks for reduced motion. The code, including the wait, is in `src/scripts/steam.js`.
+Rest the mouse on a pie that is served hot for two seconds and it starts to steam. Each pie has `"served": "hot"` or `"cold"` in `src/content/pies.json`, and a pie without a label stays still. It stays off on touch screens and for anyone whose device asks for reduced motion. The code, including the wait, is in `src/scripts/steam.js`.
 
 ## Rules for what goes in
 
