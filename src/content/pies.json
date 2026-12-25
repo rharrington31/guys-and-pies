@@ -93,7 +93,7 @@
       "Vegetables"
     ],
     "shape": "Whole pies",
-    "served": "cold"
+    "served": "hot"
   },
   "02-dan-minced-fruit": {
     "name": "Minced Fruit",
@@ -373,7 +373,7 @@
       "Cheese"
     ],
     "shape": "Whole pies",
-    "served": "cold"
+    "served": "hot"
   },
   "05-dan-banoffee": {
     "name": "Banoffee",

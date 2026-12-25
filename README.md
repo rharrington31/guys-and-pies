@@ -66,9 +66,9 @@ To see one early, add the year to the address, such as `?pi-day=2028`. A year wi
 
 To add a game, give it a section in `src/components/PiDay.astro` with a `data-game` name, put its code in `src/scripts/pi-day/<name>.js` with a `start` function, and add its year to `src/content/pi-day.json`.
 
-## The steam
+## Hot and cold pies
 
-Rest the mouse on a pie that is served hot for two seconds and it starts to steam. Each pie has `"served": "hot"` or `"cold"` in `src/content/pies.json`, and a pie without a label stays still. It stays off on touch screens and for anyone whose device asks for reduced motion. The code, including the wait, is in `src/scripts/steam.js`.
+Rest the mouse on a pie for two seconds. A pie served hot starts to steam, and a pie served cold shivers and lets out a puff of cold air. Each pie has `"served": "hot"` or `"cold"` in `src/content/pies.json`, and a pie without a label stays still. Both effects stay off on touch screens and for anyone whose device asks for reduced motion. The code, including the wait, is in `src/scripts/served.js`.
 
 ## Rules for what goes in
 
