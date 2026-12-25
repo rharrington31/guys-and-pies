@@ -48,6 +48,10 @@ Then open http://localhost:4321/guys-and-pies/.
 
 Pie Stack opens on the home page when someone types `getting crusty`, or taps the seal in the footer five times quickly. It uses every pie that has a photo, so new pies join by themselves. The code is in `src/components/PieStack.astro` and `src/scripts/pie-stack.js`. Best scores are kept in each player's own browser.
 
+## The steam
+
+Rest the mouse on a pie for two seconds and it starts to steam. It stays off on touch screens and for anyone whose device asks for reduced motion. The code, including the wait, is in `src/scripts/steam.js`.
+
 ## Rules for what goes in
 
 This repo is public, including its history.
