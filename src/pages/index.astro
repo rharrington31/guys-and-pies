@@ -6,6 +6,7 @@ import Pie from '../components/Pie.astro';
 import BakerCard from '../components/BakerCard.astro';
 import MeetupCard from '../components/MeetupCard.astro';
 import { pies, bakers, meetups, nextMeetup, url } from '../lib/site.js';
+import PieStack from '../components/PieStack.astro';
 import laws from '../content/pie-laws.json';
 
 // The home page rows show pies with photos: recipes first, then medals, then newest
@@ -59,6 +60,8 @@ const firstSentence = (text) => text.split('. ')[0].replace(/\.$/, '') + '.';
     </Shelf>
     <div class="edge"><a class="pill light" href={url('/pie-laws/')}>Read all the Pie Laws</a></div>
   </section>
+
+  <PieStack />
 </Base>
 <style>
   section { padding: 84px 0; }

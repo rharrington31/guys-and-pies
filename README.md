@@ -44,6 +44,10 @@ Then open http://localhost:4321/guys-and-pies/.
 
 **Baker quotes:** add `"quote": "..."` to a baker in `src/content/bakers.json` and it appears on their page.
 
+## The hidden game
+
+Pie Stack opens on the home page when someone types `getting crusty`, or taps the seal in the footer five times quickly. It uses every pie that has a photo, so new pies join by themselves. The code is in `src/components/PieStack.astro` and `src/scripts/pie-stack.js`. Best scores are kept in each player's own browser.
+
 ## Rules for what goes in
 
 This repo is public, including its history.

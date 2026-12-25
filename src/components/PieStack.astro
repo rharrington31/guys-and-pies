@@ -1,0 +1,105 @@
+---
+// A hidden game. Type "getting crusty" on the home page, or tap the seal in the footer five times quickly.
+// The game itself (src/scripts/pie-stack.js) and its pictures load only when someone finds it.
+import { url } from '../lib/site.js';
+---
+<dialog id="pie-stack" aria-label="Pie Stack" data-mode="ready" data-pies={url('/pie-stack/pies.json')} data-sheet={url('/pie-stack/pies.webp')} data-seal={url('/seal.svg')}>
+  <canvas aria-hidden="true"></canvas>
+  <button type="button" class="drop" aria-label="Drop the pie"></button>
+
+  <div class="hud">
+    <div class="tile score"><strong data-score>1</strong><span>pies high<br />Best: <span data-best>0</span></span></div>
+    <div class="tile balance"><p data-mood>Stable</p><div class="meter"><div data-risk></div></div></div>
+  </div>
+
+  <div class="title">
+    <h2>Pie Stack</h2>
+    <p>A test of character. Drop each of the club’s pies onto the one before it. Nobody has asked you to do this.</p>
+    <button type="button" class="pill light" data-begin>Begin stacking</button>
+    <p class="how">Tap, click or press space to drop.</p>
+  </div>
+
+  <div class="over">
+    <div class="certificate"><div>
+      <img src={url('/seal.svg')} alt="Guys & Pies seal" width="124" height="124" loading="lazy" />
+      <p>Guys &amp; Pies hereby certifies the bearer as</p>
+      <h2 data-rank></h2>
+      <p>having stacked <strong data-total></strong> before gravity raised an objection. Last pie seen upright: <span data-last></span>.</p>
+      <p class="record" data-record hidden>This is a personal best. Tell no one.</p>
+      <dl><div><dd>The Floor</dd><dt>Witness</dt></div><div><dd data-date></dd><dt>Date of collapse</dt></div></dl>
+      <button type="button" class="pill" data-begin>Stack again</button>
+    </div></div>
+  </div>
+
+  <button type="button" class="close" aria-label="Close the game"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
+</dialog>
+<style>
+  dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #e3b04f; color: var(--navy); user-select: none; -webkit-user-select: none; }
+  canvas, .drop { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .drop { padding: 0; border: 0; background: none; touch-action: none; -webkit-tap-highlight-color: transparent; }
+  .drop:focus-visible { outline: none; } /* it fills the screen, so a ring would only frame the game */
+  .close { position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: var(--navy); color: var(--cream); }
+  .close:hover { background: var(--brick); }
+
+  .hud { position: absolute; top: 18px; left: 18px; right: 78px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; pointer-events: none; }
+  .tile { background: var(--card); border-radius: 6px; padding: 10px 16px 12px; font-size: 16px; font-weight: 600; line-height: 1.25; }
+  .score { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+  .score strong { font: 700 48px/1 var(--display); }
+  .balance { width: 146px; }
+  .balance p { font-weight: 700; margin-bottom: 8px; white-space: nowrap; }
+  .meter { height: 8px; border-radius: 4px; background: #e9dfca; overflow: hidden; }
+  .meter div { height: 100%; width: 0; background: var(--brick); }
+
+  .title { position: absolute; left: clamp(16px, 5vw, 72px); top: clamp(76px, 11vh, 100px); width: min(390px, calc(100% - 32px)); max-height: calc(100% - 92px); overflow: auto; background: var(--brick); color: var(--cream); border-radius: 6px; padding: 30px 32px 32px; }
+  .title h2 { font-size: clamp(60px, 18vw, 76px); line-height: 0.92; letter-spacing: -0.02em; margin-bottom: 14px; }
+  .title p { font-size: 19px; line-height: 1.45; margin-bottom: 22px; }
+  .title .how { font-size: 16px; margin: 18px 0 0; }
+  .pill { border: 0; }
+
+  .over { position: absolute; inset: 0; display: flex; padding: 76px 16px 16px; background: #1c2742b8; overflow: auto; }
+  .certificate { width: min(620px, 100%); margin: auto; background: var(--card); padding: 12px; border-radius: 4px; text-align: center; }
+  .certificate > div { border: 3px solid var(--navy); outline: 1px solid var(--navy); outline-offset: -8px; padding: clamp(24px, 4vw, 34px) clamp(22px, 5vw, 48px) 30px; }
+  .certificate img { width: 116px; height: 116px; margin: 0 auto 12px; }
+  .certificate h2 { font-size: clamp(36px, 6.5vw, 54px); line-height: 1; color: var(--brick); margin: 10px 0 14px; text-wrap: balance; }
+  .certificate p { font-size: 17px; line-height: 1.5; max-width: 27em; margin-inline: auto; }
+  .certificate .record { font-weight: 700; margin-top: 12px; }
+  dl { display: flex; justify-content: center; gap: 28px; margin: 24px 0 22px; font-size: 15px; }
+  dl div { flex: 1 1 0; max-width: 190px; }
+  dd { font: 700 21px/1.2 var(--display); border-bottom: 2px solid; padding-bottom: 6px; margin-bottom: 6px; white-space: nowrap; }
+  @media (max-width: 420px) { .tile { padding-inline: 12px; font-size: 15px; } .score { gap: 8px; } .score strong { font-size: 40px; } .balance { width: 122px; } dl { gap: 16px; } dd { font-size: 18px; } }
+
+  /* one screen at a time */
+  [data-mode='ready'] :is(.hud, .over), [data-mode='play'] :is(.title, .over), [data-mode='fall'] :is(.title, .over), [data-mode='over'] :is(.title, .hud) { display: none; }
+</style>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#pie-stack')!;
+  let opening = false;
+  async function open() {
+    if (dialog.open || opening) return;
+    opening = true;
+    try {
+      const { start } = await import('../scripts/pie-stack.js');
+      start(dialog);
+    } finally {
+      opening = false;
+    }
+  }
+
+  // Only letters count, so a missed space doesn't matter
+  const PHRASE = 'gettingcrusty';
+  let typed = '';
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || !/^[a-z]$/i.test(e.key)) return;
+    if ((e.target as HTMLElement).closest?.('input, textarea, select, [contenteditable]')) return;
+    typed = (typed + e.key.toLowerCase()).slice(-PHRASE.length);
+    if (typed === PHRASE) { typed = ''; open(); }
+  });
+
+  let taps: number[] = [];
+  const seal = document.querySelector<HTMLElement>('.site-footer img');
+  if (seal) seal.style.touchAction = 'manipulation'; // quick taps shouldn't zoom the page
+  seal?.addEventListener('click', (e) => {
+    taps = [...taps.filter((t) => e.timeStamp - t < 2500), e.timeStamp];
+    if (taps.length >= 5) { taps = []; open(); }
+  });
+</script>

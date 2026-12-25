@@ -109,3 +109,7 @@ export const bakers = bakerText
 export const bakerOf = (pie) => bakers.find((b) => b.name === pie.baker);
 export const meetupOf = (pie) => meetups.find((m) => m.number === pie.meetup);
 export const winners = [...meetups].reverse().map((m) => m.winner).filter(Boolean);
+
+// The hidden Pie Stack game uses every pie with a photo. The picture sheet and the names share this order.
+export const stackPies = pies.filter((p) => p.photo);
+export const stackSheet = { columns: 10, size: 200 };
