@@ -2,8 +2,9 @@
 // The table is seen from above. Hands come in from the edges, and distances are in hand sizes (u).
 const TAU = Math.PI * 2;
 const BEST = 'guys-and-pies:last-slice-best';
-const SLICE = 0.98; // how wide a slice is, in radians
-const PLACES = [-Math.PI / 2, Math.PI / 6, Math.PI * 5 / 6]; // where up to three slices point
+const SLICES = 6; // a whole pie, which earns a new one
+const SLICE = TAU / SLICES * 0.97; // how wide a slice is, in radians
+const PLACES = Array.from({ length: SLICES }, (_, i) => -TAU / 4 + i / SLICES * TAU); // where the slices point
 const SKIN = [['#f0c8a0', '#c08a5c'], ['#d9a06b', '#a66c3c'], ['#a9693f', '#77431f'], ['#6f4427', '#472814']];
 const SLEEVES = [['#1c2742', '#f5eedf'], ['#f5eedf', '#1c2742'], ['#3f6b5c', '#f5eedf'], ['#d9a441', '#1c2742'], ['#5b4a78', '#f5eedf']];
 
@@ -22,7 +23,7 @@ const KINDS = {
 // Each one belongs to a meetup and shows its theme. A new meetup has none until you add one here.
 // Coasters are used once. lasts is in seconds.
 const POWERS = [
-  { id: 'whole', meetup: 1, does: 'A whole pie. Plate refilled.' },
+  { id: 'whole', meetup: 1, does: 'Two more slices.' },
   { id: 'fireworks', meetup: 4, does: 'Everybody back up.' },
   { id: 'versus', meetup: 5, lasts: 8, does: 'Sides were assigned. They are fighting.' },
   { id: 'turkey', meetup: 6, lasts: 7, does: 'Nobody will touch the turkey.' },
@@ -105,21 +106,38 @@ class LastSlice {
     this.levels = {}; this.charge = 0; this.rewards = 0; this.smacks = 0; this.saves = 0;
     this.sparks = []; this.guest = { x: 0, y: 0, mouse: true, swing: 0, wait: 0 };
     this.wait = 0.4; this.ending = 0; this.thief = null; this.bestBefore = this.best; this.playing = false;
-    const old = this.pie;
-    do this.pie = pick(this.pies); while (this.pie === old && this.pies.length > 1);
-    this.photo = new Image(); this.photo.src = this.pie.photo;
+    this.whole = 0; this.queue = []; this.done = 0; this.slide = 0;
+    this.newPie();
     this.dialog.dataset.mode = 'play';
     this.part('how').hidden = false;
     this.table.focus({ preventScroll: true });
     this.sync();
-    // The baker brings the slice, which also shows what the baker's hand looks like
+  }
+  // The baker brings the first slice, which also shows what the baker's hand looks like
+  newPie() {
+    const next = () => { if (!this.queue.length) this.queue = this.pies.filter((p) => p !== this.pie).sort(() => Math.random() - 0.5); return this.queue.pop(); };
+    this.pie = this.coming ?? next();
+    this.photo = this.comingPhoto ?? Object.assign(new Image(), { src: this.pie.photo });
+    this.coming = next();
+    this.comingPhoto = Object.assign(new Image(), { src: this.coming.photo });
+    this.slices = []; this.crumbs = []; this.started = this.time; this.playing = false;
     this.arms.push(this.arm('baker', -0.62, 1.5));
+  }
+  // How hard it is: each pie starts a little easier than the last one ended
+  heat() { return this.whole * 31 + Math.min(100, this.time - this.started) * 0.65; }
+  finishPie() {
+    this.whole++; this.done = 3; this.playing = false;
+    this.powers.clear(); this.coaster = null;
+    for (const a of this.arms) a.state = 'out';
+    this.words = [{ text: 'That’s a whole pie.', small: `${this.pie.name}, by ${this.pie.baker}, is safe.`, big: true, t: 2.1 }];
+    this.burst();
   }
   sync() {
     this.part('score').textContent = this.score;
     this.part('best').textContent = this.best;
-    const mood = this.part('mood'), now = moodFor(this.time);
+    const mood = this.part('mood'), now = moodFor(this.heat());
     if (mood.textContent !== now) mood.textContent = now;
+    this.part('pie').textContent = this.whole + 1;
     const next = this.part('next'), coming = this.upgradeNext() ? 'Spoon upgrade' : 'Coaster';
     if (next.textContent !== coming) next.textContent = coming;
     this.part('charge').style.width = Math.min(1, this.charge / this.need()) * 100 + '%';
@@ -146,11 +164,10 @@ class LastSlice {
     return { x: s.cx + cos * d, y: s.cy + sin * d };
   }
   spawn() {
-    const open = Object.entries(KINDS).filter(([name, k]) => this.time >= k.from && !(name === 'tentacle' && this.arms.some((a) => a.kind === name)));
+    const open = Object.entries(KINDS).filter(([name, k]) => this.heat() >= k.from && !(name === 'tentacle' && this.arms.some((a) => a.kind === name)));
     let roll = Math.random() * open.reduce((n, [, k]) => n + k.often, 0);
     const kind = (open.find(([, k]) => (roll -= k.often) < 0) ?? open[0])[0];
-    // Gentle for six minutes, then quicker for whoever is still going
-    const pace = (1.1 + 2.8 * Math.exp(-this.time / 170)) / (1 + Math.max(0, this.time - 360) / 200);
+    const pace = (1.1 + 2.8 * Math.exp(-this.heat() / 170)) / (1 + Math.max(0, this.whole - 6) / 5); // a few pies in, it gets serious
     const angle = this.freeAngle();
     this.arms.push(this.arm(kind, angle, pace * KINDS[kind].slow));
     if (kind === 'raccoon') this.arms.push(this.arm(kind, angle + 0.42, pace * KINDS[kind].slow * 1.12)); // it has two
@@ -216,7 +233,7 @@ class LastSlice {
   hit(a, x, y) {
     if (a.kind === 'baker') {
       if (!this.playing) { this.say('Let the baker work.', x, y); return; }
-      a.state = 'hit'; this.struck++; this.streak = 0; this.banned = 1.6; this.nextBaker = this.time + 16;
+      a.state = 'hit'; this.struck++; this.streak = 0; this.banned = 1.6; this.nextBaker = this.time + 10;
       this.say('That was the baker. Spoon confiscated.', x, y, 1.6);
       return;
     }
@@ -299,7 +316,7 @@ class LastSlice {
     this.words = [{ text: theme, small: power.does, big: true, t: 2 }];
     if (power.lasts) { const lasts = power.lasts + 3.14 * this.level('stop'); this.powers.set(power.id, { left: lasts, lasts, theme }); }
     const others = this.arms.filter((a) => a.kind !== 'baker' && this.reaching(a));
-    if (power.id === 'whole') for (let place = this.freePlace(); place !== undefined; place = this.freePlace()) this.slices.push({ place });
+    if (power.id === 'whole') for (let i = 0; i < 2; i++) { const place = this.freePlace(); if (place !== undefined) this.slices.push({ place }); }
     if (power.id === 'fireworks') this.fireworks();
     if (power.id === 'rewind') {
       for (const a of others) { if (a.slice) { this.slices.push(a.slice); a.slice = null; } a.state = 'in'; a.rewind = a.p; a.t = 0; }
@@ -309,6 +326,9 @@ class LastSlice {
   fireworks() {
     for (const a of this.arms) if (a.kind !== 'baker' && this.reaching(a)) this.knock(a);
     this.wait = Math.max(this.wait, 1.2);
+    this.burst();
+  }
+  burst() {
     const s = this.size();
     for (let i = 0; i < (this.still.matches ? 0 : 5); i++) {
       const x = s.W * (0.14 + 0.18 * i), y = s.H * (i % 2 ? 0.3 : 0.62), color = ['#a8402f', '#fffdf8', '#1c2742'][i % 3];
@@ -317,7 +337,8 @@ class LastSlice {
   }
   freePlace() {
     const used = this.slices.concat(this.arms.map((a) => a.slice).filter(Boolean)).map((p) => p.place);
-    return [0, 1, 2].find((n) => !used.includes(n));
+    const place = PLACES.findIndex((_, n) => !used.includes(n));
+    return place < 0 ? undefined : place;
   }
   helpers(dt) {
     for (const [id, p] of this.powers) if ((p.left -= dt) <= 0) this.powers.delete(id);
@@ -360,10 +381,10 @@ class LastSlice {
         if (this.upgradeNext()) { this.choose(); return; }
         this.reward(); this.putCoaster();
       }
-      if ((this.wait -= dt * pace) < 0) { if (this.arms.filter((a) => a.kind !== 'baker' && this.reaching(a)).length < 5 + this.time / 25) this.spawn(); this.wait = 1 / (0.5 + this.time / 160 + Math.max(0, this.time - 300) ** 2 / 20000) * (0.75 + Math.random() * 0.5); }
+      if ((this.wait -= dt * pace) < 0) { if (this.arms.filter((a) => a.kind !== 'baker' && this.reaching(a)).length < 5 + this.heat() / 25) this.spawn(); this.wait = 1 / (0.5 + this.heat() / 160) * (0.75 + Math.random() * 0.5); }
       if (this.time > this.nextBaker) {
-        if (this.slices.length < 3) this.arms.push(this.arm('baker', this.freeAngle(), Math.max(1.7, 3 - this.time / 50)));
-        this.nextBaker = this.time + (13 + Math.random() * 5) * 0.8 ** this.level('whole');
+        if (this.freePlace() !== undefined && !this.arms.some((a) => a.kind === 'baker')) this.arms.push(this.arm('baker', this.freeAngle(), Math.max(1.7, 3 - this.heat() / 50)));
+        this.nextBaker = this.time + (8 + Math.random() * 3) * 0.8 ** this.level('whole');
       }
     }
     for (const a of this.arms) {
@@ -377,6 +398,14 @@ class LastSlice {
       if (a.p < 0 && a.slice) this.thief = a.kind;
     }
     this.arms = this.arms.filter((a) => a.p >= 0);
+    if (this.playing && !this.ending && this.slices.length === SLICES) this.finishPie();
+    if (this.done) {
+      // the full plate slides off one side and an empty one arrives from the other
+      const before = this.done;
+      this.done = Math.max(0, this.done - dt);
+      if (before > 0.5 && this.done <= 0.5) { this.newPie(); this.arms = this.arms.filter((a) => a.kind === 'baker' && a.state === 'in'); this.sync(); }
+      this.slide = this.done > 1.1 ? 0 : this.done > 0.5 ? ((1.1 - this.done) / 0.6) ** 2 : -((this.done / 0.5) ** 2);
+    }
     if (this.playing && !this.ending && !this.slices.length && !this.arms.some((a) => a.slice)) {
       for (const a of this.arms) a.state = 'out';
       if (this.saves) { this.saves--; this.slices.push({ place: 0 }); this.wait = 1.6; this.words = [{ text: 'Take two.', small: 'The last slice is back.', big: true, t: 1.8 }]; return; }
@@ -390,9 +419,9 @@ class LastSlice {
       if (place !== undefined) this.slices.push({ place });
       a.state = 'out';
       if (!this.playing) {
-        this.playing = true; this.nextBaker = 11 + Math.random() * 3; this.wait = 1.1;
-        this.words = [{ text: 'This is the last slice.', small: `${this.pie.name}, by ${this.pie.baker}`, big: true, t: 2.4 }];
-      } else this.words = [{ text: 'The baker found another.', big: true, t: 1.2 }];
+        this.playing = true; this.nextBaker = this.time + (this.whole ? 3.5 : 6); this.wait = 1.1;
+        this.words = [{ text: this.whole ? `Pie ${this.whole + 1}` : 'This is the last slice.', small: `${this.pie.name}, by ${this.pie.baker}`, big: true, t: 2.4 }];
+      } else this.words = [{ text: 'The baker found another.', small: `${this.slices.length} of ${SLICES}`, big: true, t: 1.2 }];
       return;
     }
     if (this.powers.has('turkey')) { const t = this.tip(a, this.size()); this.say('Not at this meetup.', t.x, t.y); this.knock(a); return; }
@@ -407,6 +436,7 @@ class LastSlice {
     this.part('story').textContent = `${KINDS[this.thief]?.thief ?? 'Someone'} left with the last slice of ${this.pie.name}.`;
     const lines = new Map();
     for (const [kind, n] of Object.entries(this.counts)) lines.set(KINDS[kind].label, (lines.get(KINDS[kind].label) ?? 0) + n);
+    if (this.whole) lines.set('Whole pies saved', this.whole);
     if (this.rescued) lines.set('Slices returned to plate', this.rescued);
     if (this.used) lines.set('Coasters used', this.used);
     const upgrades = Object.values(this.levels).reduce((n, level) => n + level, 0);
@@ -432,11 +462,17 @@ class LastSlice {
     if (cv.width !== Math.round(W * r) || cv.height !== Math.round(H * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
     const c = cv.getContext('2d'); c.setTransform(r, 0, 0, r, 0, 0);
     this.scenery(c, s);
+    c.save(); c.translate(this.slide * (W / 2 + R * 1.2), 0);
     c.fillStyle = 'rgba(28,39,66,0.25)'; c.beginPath(); c.arc(cx + 5, cy + 10, R * 0.98, 0, TAU); c.fill();
     if (this.plate.naturalWidth) c.drawImage(this.plate, cx - R, cy - R, R * 2, R * 2);
+    // the places still to fill
+    c.strokeStyle = '#d8ccb4'; c.lineWidth = 2; c.setLineDash([7, 6]);
+    for (const angle of PLACES) { c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, R * 0.7, angle - TAU / SLICES / 2, angle + TAU / SLICES / 2); c.stroke(); }
+    c.setLineDash([]);
     c.fillStyle = '#b87a33';
     for (const b of this.crumbs) { c.beginPath(); c.arc(cx + Math.cos(b.a) * b.d * R, cy + Math.sin(b.a) * b.d * R, b.r, 0, TAU); c.fill(); }
-    for (const p of this.slices) this.slice(c, cx, cy, PLACES[p.place], R * 0.7);
+    for (const p of [...this.slices].sort((a, b) => Math.sin(PLACES[a.place]) - Math.sin(PLACES[b.place]))) this.slice(c, cx, cy, PLACES[p.place], R * 0.7);
+    c.restore();
     if (this.powers.has('turkey')) { c.save(); c.translate(cx, cy); c.scale(R * 0.62, R * 0.62); this.icon(c, 'turkey'); c.restore(); }
     if (this.coaster) this.drawCoaster(c, s);
     for (const a of this.arms) this.drawArm(c, s, a);
