@@ -45,7 +45,8 @@ export function votesFor(meetup) {
       const to = r.moves.find((m) => m.from === id).to;
       return `The ${votes(n)} for ${pie(id).name} ${to ? `${n > 1 ? 'go' : 'goes'} to ${pie(to).name}` : `had no picks left`}.`;
     });
-    return `Nobody is past half. ${names(r.out)} ${r.out.length > 1 ? 'go' : 'goes'} out. ${where.join(' ')}`;
+    const fewer = live[i + 1] < live[i] ? ` That leaves ${live[i + 1]} votes, so each slice grows from 1/${live[i]} to 1/${live[i + 1]} of the pie.` : '';
+    return `Nobody is past half. ${names(r.out)} ${r.out.length > 1 ? 'go' : 'goes'} out. ${where.join(' ')}${fewer}`;
   });
 
   const order = [...meetup.pies].sort((a, b) => first(b) - first(a) || a.place - b.place);

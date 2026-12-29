@@ -1,4 +1,5 @@
-// Draws the ranked-choice vote on a meetup page. Every vote is one slice of its first-choice pie.
+// Draws the ranked-choice vote on a meetup page. Every vote is one slice of its first-choice pie,
+// exactly 1/n of the plate, where n is the number of votes still counting in that round.
 // When a pie goes out, its slices hop to those voters' next choice and leave a faint print behind.
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2);
@@ -20,22 +21,27 @@ function scene(svg, vote, W) {
   const cols = W > 720 ? Math.max(n, 4) : W > 480 ? 3 : 2;
   const cw = W / cols;
   const r = Math.min(cw * 0.4, 118);
-  const pr = r * 0.8; // the pie inside the plate
+  const pr = r * 0.88; // the pie fills the plate up to its rim
   const handle = r * 0.52;
   const under = r * 2 + 20 + handle; // where the name starts
   const tall = under + 142;
   const size = W < 480 ? 15 : 17;
   svg.setAttribute('viewBox', `0 0 ${W} ${Math.ceil(n / cols) * tall}`);
 
-  const a = 360 / vote.cast;
-  const rad = ((a - 90) * Math.PI) / 180;
-  const wedge = `M0 0L0 ${-pr}A${pr} ${pr} 0 0 1 ${pr * Math.cos(rad)} ${pr * Math.sin(rad)}Z`;
-  const clip = `slice-${ids++}`;
-  el(el(el(svg, 'defs'), 'clipPath', { id: clip }), 'path', { d: wedge });
-  const slice = (parent, id, k) => {
+  const angle = (i) => 360 / vote.live[i];
+  const wedge = (a) => {
+    const rad = ((a - 90) * Math.PI) / 180;
+    return `M0 0L0 ${-pr}A${pr} ${pr} 0 0 1 ${pr * Math.cos(rad)} ${pr * Math.sin(rad)}Z`;
+  };
+  const defs = el(svg, 'defs');
+  const cutter = (a) => {
+    const id = `slice-${ids++}`;
+    return { id, path: el(el(defs, 'clipPath', { id }), 'path', { d: wedge(a) }) };
+  };
+  const slice = (parent, id, k, a, clip) => {
     const g = el(parent, 'g');
-    el(el(g, 'g', { 'clip-path': `url(#${clip})` }), 'image', { href: vote.plates.find((p) => p.id === id).photo, x: -pr, y: -pr, width: 2 * pr, height: 2 * pr, preserveAspectRatio: 'xMidYMid slice', transform: `rotate(${-k * a})` });
-    el(g, 'path', { d: wedge, fill: 'none', stroke: '#fffdf8', 'stroke-width': 2, 'stroke-linejoin': 'round' });
+    el(el(g, 'g', { 'clip-path': `url(#${clip.id})` }), 'image', { href: vote.plates.find((p) => p.id === id).photo, x: -pr, y: -pr, width: 2 * pr, height: 2 * pr, preserveAspectRatio: 'xMidYMid slice', transform: `rotate(${-k * a})` });
+    el(g, 'path', { d: wedge(a), fill: 'none', stroke: '#fffdf8', 'stroke-width': 2, 'stroke-linejoin': 'round' });
     return g;
   };
   const put = (g, x, y, turn, scale = 1) => g.setAttribute('transform', `translate(${x} ${y}) rotate(${turn}) scale(${scale})`);
@@ -70,7 +76,7 @@ function scene(svg, vote, W) {
     const best = el(g, 'image', { href: vote.best, x: x - r * 1.14, y: y - r * 1.14, width: r * 2.28, height: r * 2.28 });
 
     // the pie server marks half of the votes still in play
-    const server = el(g, 'g');
+    const server = el(g, 'g', { transform: `translate(${x} ${y}) rotate(180)` });
     const s = r / 100;
     el(server, 'path', { d: `M0 ${-34 * s}Q${15 * s} ${-60 * s} ${17 * s} ${-86 * s}Q0 ${-94 * s} ${-17 * s} ${-86 * s}Q${-15 * s} ${-60 * s} 0 ${-34 * s}Z`, fill: '#d5dae2', stroke: '#1c2742', 'stroke-width': 2, 'stroke-linejoin': 'round' });
     el(server, 'path', { d: `M0 ${-46 * s}V${-80 * s}`, stroke: '#1c2742', 'stroke-opacity': 0.35, 'stroke-width': 1.5 });
@@ -84,7 +90,8 @@ function scene(svg, vote, W) {
     if (out >= 0) {
       const mine = slices.filter((q) => at(q, out) === p.id);
       const faint = el(print, 'g', { opacity: 0.3 });
-      mine.forEach((q) => put(slice(faint, q.from, q.k), x, y, seats[out].get(q) * a));
+      const cut = cutter(angle(out));
+      mine.forEach((q) => put(slice(faint, q.from, q.k, angle(out), cut), x, y, seats[out].get(q) * angle(out)));
       const small = cw < 200 ? 12 : 14;
       const label = `Out in round ${out + 1}`;
       const w = label.length * small * 0.54 + 18;
@@ -120,7 +127,16 @@ function scene(svg, vote, W) {
     });
     P[p.id] = { x, y, rim, best, server, print, disc, count, marks, out };
   });
-  for (const s of slices) s.g = slice(moving, s.from, s.k);
+  const cut = cutter(angle(0));
+  for (const s of slices) s.g = slice(moving, s.from, s.k, angle(0), cut);
+  // Every slice is the same size. When a vote has no picks left, n drops and they all grow together.
+  const resize = (a) => {
+    cut.path.setAttribute('d', wedge(a));
+    for (const s of slices) {
+      s.g.querySelector('image').setAttribute('transform', `rotate(${-s.k * a})`);
+      s.g.lastChild.setAttribute('d', wedge(a));
+    }
+  };
 
   const dress = (i, arrived) => {
     for (const { id } of vote.plates) {
@@ -143,17 +159,16 @@ function scene(svg, vote, W) {
       p.best.setAttribute('opacity', won ? 1 : 0);
     }
   };
-  const serve = (half) => { for (const { id } of vote.plates) put(P[id].server, P[id].x, P[id].y, half); };
-  const half = (i) => (180 * vote.live[i]) / vote.cast;
 
   return {
     show(i) {
+      const a = angle(i);
+      resize(a);
       for (const s of slices) {
         const p = P[at(s, i)];
         s.g.setAttribute('opacity', p && !(p.out >= 0 && p.out < i) ? 1 : 0);
         if (p) put(s.g, p.x, p.y, seats[i].get(s) * a);
       }
-      serve(half(i));
       dress(i);
     },
     // Returns how long the step takes and a function that draws it at any moment from 0 to 1
@@ -163,6 +178,8 @@ function scene(svg, vote, W) {
       const ms = movers.length ? 1500 + movers.length * 260 : 900;
       const draw = (t) => {
         const landed = [];
+        const a = mix(angle(i), angle(i + 1), ease(t));
+        resize(a);
         movers.forEach((s, k) => {
           const u = between((t * ms - 200 - k * 260) / 1150);
           const from = P[at(s, i)];
@@ -179,7 +196,6 @@ function scene(svg, vote, W) {
           if (u === 1) landed.push(s);
         });
         for (const s of slices) if (!movers.includes(s) && at(s, i)) put(s.g, P[at(s, i)].x, P[at(s, i)].y, mix(seats[i].get(s), seats[i + 1].get(s), ease(t)) * a);
-        serve(mix(half(i), half(i + 1), ease(t)));
         dress(i, landed);
       };
       return { ms, draw };
