@@ -19,10 +19,10 @@ const medalWord = ['', 'gold', 'silver', 'bronze'];
 const more = (p) => [p.glutenFree && 'gluten-free', p.homemadeCrust && 'homemade-crust', p.recipe && 'recipe-ready'].filter(Boolean).join(' ');
 const words = (p) => [p.name, p.baker, p.description, meetupOf(p).theme, p.type, p.shape, p.glutenFree && 'gluten-free', ...p.madeWith].filter(Boolean).join(' ').toLowerCase();
 ---
-<Base title={`All ${pies.length} pies`} description={`Search and filter all ${pies.length} pies from Guys & Pies by ingredient, baker, meetup and medal.`}>
+<Base title="All of the pies" description={`Search and filter all ${pies.length} pies from Guys & Pies by ingredient, baker, meetup and medal.`}>
   <div class="content">
     <div class="intro">
-      <h1>All {pies.length} pies</h1>
+      <h1>All of the pies</h1>
       <div class="search"><label for="q">Search by pie, ingredient or baker</label><input id="q" class="field" type="search" placeholder="Try lemon, quiche or Nikos" autocomplete="off" /></div>
     </div>
     <div class="cols">

@@ -24,7 +24,7 @@ const firstSentence = (text) => text.split('. ')[0].replace(/\.$/, '') + '.';
   <section id="pies" class="pies">
     <div class="edge intro">
       <div><h2>Pies</h2><p class="lede">Scroll through the favorites, or search the full list by ingredient, baker, meetup and more.</p></div>
-      <a class="pill" href={url('/pies/')}>Browse all {pies.length} pies</a>
+      <a class="pill" href={url('/pies/')}>Browse all pies</a>
     </div>
     <div class="row"><Shelf label="Sweet pies"><h3 slot="head">Sweet</h3>{row('sweet').map((p) => <Pie pie={p} as="h4" baker />)}</Shelf></div>
     <Shelf label="Savory pies"><h3 slot="head">Savory</h3>{row('savory').map((p) => <Pie pie={p} as="h4" baker />)}</Shelf>
