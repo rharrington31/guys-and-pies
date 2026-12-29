@@ -6,7 +6,7 @@
   --edge: max(var(--pad), calc((100vw - 1400px) / 2));
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { --header: 92px; scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 16px); } /* anchors land below the header that stays in view */
 body { margin: 0; background: var(--cream); color: var(--navy); font: 400 18px/1.5 var(--body); }
 h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
 h1, h2, h3, h4, legend, .display { font-family: var(--display); font-weight: 700; font-optical-sizing: auto; }
@@ -27,9 +27,9 @@ a:hover { color: var(--navy); }
 .skip:focus { top: 12px; }
 
 /* header, footer */
-.site-header { background: var(--brick); color: var(--cream); padding: 14px var(--pad); }
+.site-header { position: sticky; top: 0; z-index: 4; background: var(--brick); color: var(--cream); padding: 14px var(--pad); }
 .site-header .wrap, .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; }
-.site-header .logo img { width: 176px; height: auto; }
+.site-header .logo img { width: 141px; height: 64px; }
 .menu { display: flex; flex-wrap: wrap; gap: 4px clamp(16px, 2.5vw, 36px); font-weight: 600; font-size: 17px; }
 .menu a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; }
 .menu a:hover, .menu a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
@@ -141,6 +141,11 @@ a:hover { color: var(--navy); }
 .baker-card:focus-within, .meetup-card:focus-visible { translate: 0 -6px; }
 
 @media (max-width: 760px) {
+  /* the logo scrolls away and the row of links stays */
+  html { --header: 60px; }
+  .site-header { top: -80px; padding-block: 14px 8px; }
+  .site-header .wrap { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .menu { flex-wrap: nowrap; justify-content: space-between; width: 100%; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 18px; }
   .pie h2, .pie h3 { font-size: 23px; }
   .podium { grid-template-columns: 1fr 1fr; align-items: start; gap: 32px 18px; }

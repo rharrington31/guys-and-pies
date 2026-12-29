@@ -25,12 +25,12 @@ const plate = `background-image: url(${url('/plate.svg')})`;
   h1 { font-size: clamp(52px, 8.6vw, 124px); }
   h2 { font-size: clamp(30px, 3vw, 40px); margin-bottom: 12px; }
   .cols { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 72px; align-items: start; }
-  nav { position: sticky; top: 28px; }
+  nav { position: sticky; top: calc(var(--header) + 28px); }
   nav ol { list-style: none; padding: 0; }
   nav a { display: flex; gap: 12px; align-items: center; min-height: 36px; text-decoration: none; color: var(--navy); font-weight: 600; font-size: 16px; line-height: 1.2; }
   nav a:hover { color: var(--brick); text-decoration: underline; }
   nav span { font-family: var(--display); font-weight: 700; color: var(--brick); min-width: 24px; }
-  article { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 32px; padding-bottom: 52px; scroll-margin-top: 28px; }
+  article { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 32px; padding-bottom: 52px; }
   article p, li { font-size: 19px; line-height: 1.6; max-width: 36em; }
   article p + p { margin-top: 12px; }
   ul { padding-left: 22px; margin-top: 12px; }
