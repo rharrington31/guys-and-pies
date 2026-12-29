@@ -1,0 +1,375 @@
+{
+  "4": {
+    "votes": 7,
+    "support": {
+      "04-scott-american-flag": [2, 1, 1],
+      "04-boris-desperation": [1, 0, 0],
+      "04-rob-lemon-pistachio": [2, 4, 0],
+      "04-dan-onion": [0, 0, 0],
+      "04-ryan-peach-salad": [2, 1, 2],
+      "04-doug-smores": [0, 1, 2],
+      "04-ben-tex-mex": [0, 0, 1]
+    },
+    "rounds": [
+      {
+        "counts": {
+          "04-scott-american-flag": 2,
+          "04-boris-desperation": 1,
+          "04-rob-lemon-pistachio": 2,
+          "04-ryan-peach-salad": 2
+        },
+        "out": ["04-dan-onion", "04-doug-smores", "04-ben-tex-mex"],
+        "moves": []
+      },
+      {
+        "counts": {
+          "04-scott-american-flag": 2,
+          "04-boris-desperation": 1,
+          "04-rob-lemon-pistachio": 2,
+          "04-ryan-peach-salad": 2
+        },
+        "out": ["04-boris-desperation"],
+        "moves": [
+          {
+            "from": "04-boris-desperation",
+            "votes": 1,
+            "to": "04-rob-lemon-pistachio",
+            "choice": 2
+          }
+        ]
+      },
+      {
+        "counts": {
+          "04-scott-american-flag": 2,
+          "04-rob-lemon-pistachio": 3,
+          "04-ryan-peach-salad": 2
+        },
+        "out": ["04-scott-american-flag"],
+        "moves": [
+          {
+            "from": "04-scott-american-flag",
+            "votes": 2,
+            "to": "04-rob-lemon-pistachio",
+            "choice": 2
+          }
+        ]
+      },
+      {
+        "counts": {
+          "04-rob-lemon-pistachio": 5,
+          "04-ryan-peach-salad": 2
+        }
+      }
+    ]
+  },
+  "5": {
+    "votes": 7,
+    "support": {
+      "05-dan-banoffee": [0, 1, 1],
+      "05-ben-balsamic-mushroom-caramelized-onion-fig": [0, 0, 1],
+      "05-rob-blueberry-poptart": [1, 3, 0],
+      "05-scott-chicken-pot-pie": [4, 1, 1],
+      "05-ryan-french-onion-soup": [0, 1, 1],
+      "05-pat-savory-pumpkin": [1, 0, 3],
+      "05-boris-tomato-pie": [1, 1, 0]
+    },
+    "rounds": [
+      {
+        "counts": {
+          "05-rob-blueberry-poptart": 1,
+          "05-scott-chicken-pot-pie": 4,
+          "05-pat-savory-pumpkin": 1,
+          "05-boris-tomato-pie": 1
+        }
+      }
+    ]
+  },
+  "6": {
+    "votes": 10,
+    "support": {
+      "06-rob-cheesy-orange-marmalade-tart": [1, 1, 0],
+      "06-nikos-chocolate-bonanza": [0, 0, 2],
+      "06-nikos-christmas-cookie": [0, 0, 0],
+      "06-pat-double-cheeseburger-gf": [3, 2, 0],
+      "06-jordan-key-lime-2": [0, 1, 3],
+      "06-boris-lemon-meringue": [0, 1, 0],
+      "06-ben-pear-ginger": [0, 1, 0],
+      "06-doug-potato-pesto-pistachio": [0, 0, 0],
+      "06-ryan-raspberry-brownie-hand-pies": [1, 3, 1],
+      "06-scott-spinach-leek-quiche": [1, 0, 2],
+      "06-dan-sweet-mexican-corn": [4, 1, 2]
+    },
+    "rounds": [
+      {
+        "counts": {
+          "06-rob-cheesy-orange-marmalade-tart": 1,
+          "06-pat-double-cheeseburger-gf": 3,
+          "06-ryan-raspberry-brownie-hand-pies": 1,
+          "06-scott-spinach-leek-quiche": 1,
+          "06-dan-sweet-mexican-corn": 4
+        },
+        "out": ["06-nikos-chocolate-bonanza", "06-nikos-christmas-cookie", "06-jordan-key-lime-2", "06-boris-lemon-meringue", "06-ben-pear-ginger", "06-doug-potato-pesto-pistachio"],
+        "moves": []
+      },
+      {
+        "counts": {
+          "06-rob-cheesy-orange-marmalade-tart": 1,
+          "06-pat-double-cheeseburger-gf": 3,
+          "06-ryan-raspberry-brownie-hand-pies": 1,
+          "06-scott-spinach-leek-quiche": 1,
+          "06-dan-sweet-mexican-corn": 4
+        },
+        "out": ["06-rob-cheesy-orange-marmalade-tart", "06-ryan-raspberry-brownie-hand-pies", "06-scott-spinach-leek-quiche"],
+        "moves": [
+          {
+            "from": "06-rob-cheesy-orange-marmalade-tart",
+            "votes": 1
+          },
+          {
+            "from": "06-ryan-raspberry-brownie-hand-pies",
+            "votes": 1,
+            "to": "06-dan-sweet-mexican-corn",
+            "choice": 3
+          },
+          {
+            "from": "06-scott-spinach-leek-quiche",
+            "votes": 1,
+            "to": "06-pat-double-cheeseburger-gf",
+            "choice": 2
+          }
+        ]
+      },
+      {
+        "counts": {
+          "06-pat-double-cheeseburger-gf": 4,
+          "06-dan-sweet-mexican-corn": 5
+        }
+      }
+    ]
+  },
+  "7": {
+    "votes": 7,
+    "support": {
+      "07-jordan-beef-and-ale-hand-pies": [4, 1, 0],
+      "07-doug-bourbon-waffle": [1, 4, 1],
+      "07-rob-newton-two-ways": [0, 0, 1],
+      "07-ben-pemdas-quiche": [2, 1, 2],
+      "07-ryan-pepperoni-hot-honey": [0, 0, 0],
+      "07-nikos-tahini-chocolate": [0, 0, 0],
+      "07-boris-tangelo-lime": [0, 1, 3]
+    },
+    "rounds": [
+      {
+        "counts": {
+          "07-jordan-beef-and-ale-hand-pies": 4,
+          "07-doug-bourbon-waffle": 1,
+          "07-ben-pemdas-quiche": 2
+        }
+      }
+    ]
+  },
+  "8": {
+    "votes": 16,
+    "support": {
+      "08-scott-cherry-almond-custard": [0, 0, 1],
+      "08-chris-chicken-pot-pie": [2, 0, 0],
+      "08-doug-group-j": [2, 2, 1],
+      "08-boris-kok-samsa": [0, 1, 3],
+      "08-ben-kedjenou-stew": [5, 5, 2],
+      "08-ryan-mango-tart": [6, 3, 5],
+      "08-jordan-panama-papaya": [0, 3, 4],
+      "08-rob-quindim": [1, 2, 0]
+    },
+    "rounds": [
+      {
+        "counts": {
+          "08-chris-chicken-pot-pie": 2,
+          "08-doug-group-j": 2,
+          "08-ben-kedjenou-stew": 5,
+          "08-ryan-mango-tart": 6,
+          "08-rob-quindim": 1
+        },
+        "out": ["08-scott-cherry-almond-custard", "08-boris-kok-samsa", "08-jordan-panama-papaya"],
+        "moves": []
+      },
+      {
+        "counts": {
+          "08-chris-chicken-pot-pie": 2,
+          "08-doug-group-j": 2,
+          "08-ben-kedjenou-stew": 5,
+          "08-ryan-mango-tart": 6,
+          "08-rob-quindim": 1
+        },
+        "out": ["08-rob-quindim"],
+        "moves": [
+          {
+            "from": "08-rob-quindim",
+            "votes": 1,
+            "to": "08-ryan-mango-tart",
+            "choice": 2
+          }
+        ]
+      },
+      {
+        "counts": {
+          "08-chris-chicken-pot-pie": 2,
+          "08-doug-group-j": 2,
+          "08-ben-kedjenou-stew": 5,
+          "08-ryan-mango-tart": 7
+        },
+        "out": ["08-chris-chicken-pot-pie", "08-doug-group-j"],
+        "moves": [
+          {
+            "from": "08-chris-chicken-pot-pie",
+            "votes": 2,
+            "to": "08-ryan-mango-tart",
+            "choice": 3
+          },
+          {
+            "from": "08-doug-group-j",
+            "votes": 2,
+            "to": "08-ben-kedjenou-stew",
+            "choice": 2
+          }
+        ]
+      },
+      {
+        "counts": {
+          "08-ben-kedjenou-stew": 7,
+          "08-ryan-mango-tart": 9
+        }
+      }
+    ]
+  },
+  "9": {
+    "votes": 8,
+    "support": {
+      "09-jordan-apple": [0, 0, 1],
+      "09-chris-chocolate-hazelnut": [3, 2, 1],
+      "09-rob-corn-dog": [0, 1, 2],
+      "09-dan-eskimo": [0, 0, 0],
+      "09-boris-pikachu-empanadas": [3, 1, 1],
+      "09-ben-plumble": [0, 0, 1],
+      "09-scott-sweet-potato-shepherds": [0, 2, 1],
+      "09-ryan-ube-yuzu": [2, 2, 1]
+    },
+    "rounds": [
+      {
+        "counts": {
+          "09-chris-chocolate-hazelnut": 3,
+          "09-boris-pikachu-empanadas": 3,
+          "09-ryan-ube-yuzu": 2
+        },
+        "out": ["09-jordan-apple", "09-rob-corn-dog", "09-dan-eskimo", "09-ben-plumble", "09-scott-sweet-potato-shepherds"],
+        "moves": []
+      },
+      {
+        "counts": {
+          "09-chris-chocolate-hazelnut": 3,
+          "09-boris-pikachu-empanadas": 3,
+          "09-ryan-ube-yuzu": 2
+        },
+        "out": ["09-ryan-ube-yuzu"],
+        "moves": [
+          {
+            "from": "09-ryan-ube-yuzu",
+            "votes": 1,
+            "to": "09-chris-chocolate-hazelnut",
+            "choice": 2
+          },
+          {
+            "from": "09-ryan-ube-yuzu",
+            "votes": 1
+          }
+        ]
+      },
+      {
+        "counts": {
+          "09-chris-chocolate-hazelnut": 4,
+          "09-boris-pikachu-empanadas": 3
+        }
+      }
+    ]
+  },
+  "10": {
+    "votes": 10,
+    "support": {
+      "10-chris-beef-wellington": [2, 0, 4],
+      "10-scott-bullseye-cheese-pie": [4, 1, 2],
+      "10-ryan-charcuterie-hand-pies": [1, 4, 1],
+      "10-nikos-chocolate-pecan-cognac": [1, 2, 0],
+      "10-rob-gingerbread-candy-cane": [0, 0, 2],
+      "10-doug-key-lime": [0, 0, 0],
+      "10-gabriel-onion-shallot-ricotta": [0, 0, 1],
+      "10-dan-pecan": [0, 0, 0],
+      "10-ben-raspberry-lemon-rosemary": [2, 1, 0],
+      "10-gabriel-sun-and-moon": [0, 0, 0],
+      "10-boris-vatrushki": [0, 2, 0]
+    },
+    "rounds": [
+      {
+        "counts": {
+          "10-chris-beef-wellington": 2,
+          "10-scott-bullseye-cheese-pie": 4,
+          "10-ryan-charcuterie-hand-pies": 1,
+          "10-nikos-chocolate-pecan-cognac": 1,
+          "10-ben-raspberry-lemon-rosemary": 2
+        },
+        "out": ["10-rob-gingerbread-candy-cane", "10-doug-key-lime", "10-gabriel-onion-shallot-ricotta", "10-dan-pecan", "10-gabriel-sun-and-moon", "10-boris-vatrushki"],
+        "moves": []
+      },
+      {
+        "counts": {
+          "10-chris-beef-wellington": 2,
+          "10-scott-bullseye-cheese-pie": 4,
+          "10-ryan-charcuterie-hand-pies": 1,
+          "10-nikos-chocolate-pecan-cognac": 1,
+          "10-ben-raspberry-lemon-rosemary": 2
+        },
+        "out": ["10-ryan-charcuterie-hand-pies", "10-nikos-chocolate-pecan-cognac"],
+        "moves": [
+          {
+            "from": "10-nikos-chocolate-pecan-cognac",
+            "votes": 1,
+            "to": "10-chris-beef-wellington",
+            "choice": 3
+          },
+          {
+            "from": "10-ryan-charcuterie-hand-pies",
+            "votes": 1,
+            "to": "10-scott-bullseye-cheese-pie",
+            "choice": 3
+          }
+        ]
+      },
+      {
+        "counts": {
+          "10-chris-beef-wellington": 3,
+          "10-scott-bullseye-cheese-pie": 5,
+          "10-ben-raspberry-lemon-rosemary": 2
+        },
+        "out": ["10-ben-raspberry-lemon-rosemary"],
+        "moves": [
+          {
+            "from": "10-ben-raspberry-lemon-rosemary",
+            "votes": 1,
+            "to": "10-chris-beef-wellington",
+            "choice": 3
+          },
+          {
+            "from": "10-ben-raspberry-lemon-rosemary",
+            "votes": 1,
+            "to": "10-scott-bullseye-cheese-pie",
+            "choice": 2
+          }
+        ]
+      },
+      {
+        "counts": {
+          "10-chris-beef-wellington": 4,
+          "10-scott-bullseye-cheese-pie": 6
+        }
+      }
+    ]
+  }
+}

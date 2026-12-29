@@ -1,0 +1,77 @@
+---
+// The ranked-choice vote, round by round. Every vote is a slice of its first-choice pie.
+import { getImage } from 'astro:assets';
+import { url } from '../lib/site.js';
+import { votesFor } from '../lib/votes.js';
+const { meetup } = Astro.props;
+const vote = votesFor(meetup);
+const photo = async (p, width) => (p.photo ? (await getImage({ src: p.photo, width })).src : url(`/pie-${p.type}.svg`));
+const data = vote && {
+  cast: vote.cast, live: vote.live, tracks: vote.tracks, support: vote.support, outs: vote.outs, winner: vote.winner,
+  plate: url('/plate.svg'), best: url('/plate-winner.svg'),
+  plates: await Promise.all(vote.plates.map(async (p) => ({ id: p.id, name: p.name, photo: await photo(p, 320) }))),
+};
+const others = vote ? await Promise.all(vote.others.map(async (p) => ({ ...p, small: await photo(p, 160) }))) : [];
+const choices = ['1st', '2nd', '3rd'];
+const rounds = vote?.say.length;
+---
+{vote && (
+  <section class="vote section-gap" data-vote={JSON.stringify(data)}>
+    <h2 class="section-title">How the vote went</h2>
+    <p class="how">Everyone ranks up to three pies. Each vote is a slice of a first-choice pie, and when a pie goes out, its slices move to those voters’ next choice. The first to fill past the pie server wins.</p>
+    <svg class="table" aria-hidden="true"></svg>
+    <ol class="say">{vote.say.map((t) => <li>{t}</li>)}</ol>
+    <p class="now" aria-live="polite" hidden></p>
+    {rounds > 1 && <div class="buttons" hidden>
+      <button type="button" class="pill" data-do="play">Play it again</button>
+      <button type="button" class="step" data-do="back">Previous round</button>
+      <button type="button" class="step" data-do="next">Next round</button>
+    </div>}
+    <p class="key"><svg width="16" height="18" viewBox="-8 -2 16 18" aria-hidden="true"><path class="on" d="M0 14L-6 1Q0 -2 6 1z" /></svg> counted <svg width="16" height="18" viewBox="-8 -2 16 18" aria-hidden="true"><path class="off" d="M0 14L-6 1Q0 -2 6 1z" /></svg> ranked, but not counted</p>
+    <div class="sr-only"><table>
+      <caption>Support for each pie</caption>
+      <thead><tr><th>Pie</th><th>First choice</th><th>Second choice</th><th>Third choice</th></tr></thead>
+      <tbody>{[...vote.plates, ...vote.others].map((p) => <tr><th>{p.name}</th>{vote.support[p.id].map((n) => <td>{n}</td>)}</tr>)}</tbody>
+    </table></div>
+    {others.length > 0 && <div class="others" aria-hidden="true">
+      <h3>No first-choice votes</h3>
+      <ul>{others.map((p) => (
+        <li><img src={p.small} alt="" width="64" height="64" loading="lazy" /><div><strong>{p.name}</strong>
+          {choices.map((c, i) => <span class="row"><b>{c}</b>{Array.from({ length: vote.support[p.id][i] }, () => <svg width="14" height="17" viewBox="-7 -2 14 17"><path class="off" d="M0 14L-6 1Q0 -2 6 1z" /></svg>)}{vote.support[p.id][i] === 0 && <i>0</i>}</span>)}
+        </div></li>
+      ))}</ul>
+    </div>}
+  </section>
+)}
+<style>
+  .vote { overflow-x: clip; margin-inline: -14px; padding-inline: 14px; }
+  .how { max-width: 40em; margin: -14px 0 8px; }
+  .table { display: block; width: 100%; overflow: visible; }
+  .table :global(text) { fill: var(--navy); font-family: var(--body); }
+  .table :global(.big) { font-family: var(--display); font-weight: 700; }
+  .vote :global(.on) { fill: var(--brick); stroke: var(--brick); stroke-width: 1.5; stroke-linejoin: round; }
+  .vote :global(.off) { fill: none; stroke: #1c274299; stroke-width: 1.5; stroke-linejoin: round; }
+  .say { padding-left: 24px; margin-top: 20px; max-width: 44em; }
+  .now { min-height: 4.6em; max-width: 40em; margin-top: 18px; font-size: 19px; }
+  .now :global(strong) { font: 700 24px/1 var(--display); margin-right: 6px; }
+  .buttons { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .buttons button { border: 2px solid var(--navy); min-height: 48px; font-size: 16px; padding: 0 22px; border-radius: 26px; }
+  .step { background: transparent; font-weight: 700; }
+  .step:hover:not(:disabled) { background: var(--navy); color: var(--cream); }
+  .step:disabled { opacity: 0.4; cursor: default; }
+  .key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 22px; font-size: 15px; }
+  .key svg + svg, .key svg:nth-of-type(2) { margin-left: 14px; }
+  .others { margin-top: 30px; padding-top: 24px; border-top: 2px solid var(--navy); }
+  .others h3 { font-size: 26px; margin-bottom: 18px; }
+  .others ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px 28px; }
+  .others li { display: flex; gap: 14px; align-items: flex-start; }
+  .others img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; }
+  .others strong { display: block; line-height: 1.2; margin-bottom: 4px; }
+  .row { display: flex; align-items: center; gap: 3px; min-height: 20px; font-size: 14px; }
+  .row b { width: 32px; font-weight: 600; }
+  .row i { font-style: normal; opacity: 0.6; }
+</style>
+<script>
+  import { drawVote } from '../scripts/vote-rounds.js';
+  for (const box of document.querySelectorAll<HTMLElement>('[data-vote]')) drawVote(box);
+</script>

@@ -44,6 +44,25 @@ if (!process.argv.includes('--built')) {
   const meetupText = json('src/content/meetups.json');
   const ids = new Set(pies.map((p) => p.id));
   if (ids.size !== pies.length) say('src/data/pies.json', 'has two pies with the same id');
+  // Totals only, and they have to add up
+  for (const [n, vote] of Object.entries(json('src/data/rounds.json'))) {
+    const where = `src/data/rounds.json, meetup ${n}`;
+    const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+    for (const key of Object.keys(vote)) if (!['votes', 'support', 'rounds'].includes(key)) say(where, `has a field that is not allowed: ${key}`);
+    for (const id of Object.keys(vote.support)) if (!ids.has(id)) say(where, `has an unknown pie: ${id}`);
+    if (sum(vote.rounds[0].counts) !== vote.votes) say(where, 'round 1 does not add up to the number of votes');
+    vote.rounds.slice(0, -1).forEach((round, i) => {
+      const next = { ...round.counts };
+      for (const id of round.out) delete next[id];
+      for (const m of round.moves) if (m.to) next[m.to] = (next[m.to] ?? 0) + m.votes;
+      const after = vote.rounds[i + 1].counts;
+      if (sum(next) !== sum(after) || Object.keys(next).some((id) => next[id] !== after[id])) say(where, `round ${i + 2} does not follow from round ${i + 1}`);
+    });
+    const [first, second = 0] = Object.values(vote.rounds.at(-1).counts).sort((a, b) => b - a);
+    if (first * 2 <= sum(vote.rounds.at(-1).counts) || first === second) say(where, 'the last round has no winner');
+    const top = Object.entries(vote.rounds.at(-1).counts).find(([, v]) => v === first)[0];
+    if (results[top]?.place !== 1) say(where, 'the winner is not the one in results.json');
+  }
   for (const id of Object.keys(results)) if (!ids.has(id)) say('src/data/results.json', `has a result for an unknown pie: ${id}`);
   for (const id of Object.keys(text)) if (!ids.has(id)) say('src/content/pies.json', `describes an unknown pie: ${id}`);
   for (const p of pies) if (!bakers.some((b) => b.name === p.baker)) say('src/content/bakers.json', `is missing ${p.baker}`);
