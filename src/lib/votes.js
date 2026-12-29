@@ -40,10 +40,18 @@ export function votesFor(meetup) {
       const to = r.moves.find((m) => m.from === id).to;
       return `The ${votes(n)} for ${pie(id).name} ${to ? `${n > 1 ? 'go' : 'goes'} to ${pie(to).name}` : `had no picks left`}.`;
     });
-    const fewer = live[i + 1] < live[i] ? ` That leaves ${live[i + 1]} votes counting, so the pie server moves to half of ${live[i + 1]}.` : '';
+    const fewer = live[i + 1] < live[i] ? ` That leaves ${live[i + 1]} votes counting.` : '';
     return `Nobody is past half. ${names(r.out)} ${r.out.length > 1 ? 'go' : 'goes'} out. ${where.join(' ')}${fewer}`;
   });
 
+  // The pie server only moves when ballots run out of picks, so say why from the round where that happens
+  const why = vote.rounds.map((_, i) => {
+    const n = live[Math.min(i + 1, last)];
+    const done = vote.votes - n;
+    if (!done) return '';
+    return `The pie server marks half of the votes still counting. ${done === 1 ? 'One ballot has' : `${done} ballots have`} no picks left, so ${n} of the ${vote.votes} votes still count. Half of ${n} is ${n / 2}, so the pie server moves from ${vote.votes / 2} slices to ${n / 2}, and a pie needs ${Math.floor(n / 2) + 1} to win.`;
+  });
+
   const order = [...meetup.pies].sort((a, b) => first(b) - first(a) || a.place - b.place);
-  return { cast: vote.votes, live, say, tracks, ballots, support: vote.support, plates: order.filter(first), others: order.filter((p) => !first(p)).sort((a, b) => total(b) - total(a)), outs: vote.rounds.map((r) => r.out ?? []), winner: meetup.winner.id };
+  return { cast: vote.votes, live, say, why, tracks, ballots, support: vote.support, plates: order.filter(first), others: order.filter((p) => !first(p)).sort((a, b) => total(b) - total(a)), outs: vote.rounds.map((r) => r.out ?? []), winner: meetup.winner.id };
 }

@@ -211,7 +211,10 @@ export function drawVote(box) {
   let width = 0;
   let round = 0;
   let run = 0; // goes up whenever something new takes over, so an older play stops
-  let moving = false;
+  let moving = false; // slices are between plates
+  let busy = false; // playing, or on the way to another round
+  let paused = false;
+  let target = 0;
 
   // Point at a slice, or tap it, to see that ballot and which choice is counting now
   const { names } = vote;
@@ -271,59 +274,93 @@ export function drawVote(box) {
   now.hidden = false;
   const buttons = box.querySelector('.buttons');
   if (buttons) buttons.hidden = false;
+  const why = box.querySelector('.why');
 
-  const tell = () => {
-    const title = document.createElement('strong');
-    title.textContent = `Round ${round + 1}.`;
-    now.replaceChildren(title, ` ${say[round]}`);
+  const label = () => {
     if (!buttons) return;
-    button.back.disabled = round === 0;
-    button.next.disabled = round === last;
+    button.play.textContent = busy && !paused ? 'Pause' : !busy && round === last ? 'Play it again' : 'Play';
+    button.back.disabled = round === 0 && !moving;
+    button.next.disabled = round === last && !moving;
+  };
+  const tell = () => {
+    const count = `Round ${round + 1} of ${last + 1}`;
+    const title = document.createElement('strong');
+    title.textContent = `${count}.`;
+    if (buttons) {
+      title.className = 'sr-only'; // the same words are between the buttons
+      box.querySelector('.count').textContent = count;
+    }
+    now.replaceChildren(title, ` ${say[round]}`);
+    why.hidden = !vote.why[round];
+    why.lastChild.textContent = vote.why[round];
+    label();
   };
   const show = () => { hide(); moving = false; view.show(round); tell(); };
-  const step = (mine) => new Promise((done) => {
-    if (still.matches) { round++; show(); done(); return; }
-    const { ms, draw } = view.step(round);
-    let began;
-    hide();
-    moving = true;
+
+  // Time that stands still while paused, so a slice can stop in mid-air
+  const clock = (mine, ms, draw) => new Promise((done) => {
+    let spent = 0;
+    let before;
     requestAnimationFrame(function frame(time) {
-      if (mine !== run) { done(); return; }
-      began ??= time;
-      const t = Math.min(1, (time - began) / ms);
-      draw(t);
-      if (t < 1) { requestAnimationFrame(frame); return; }
-      round++;
-      show();
-      done();
+      if (mine !== run) { done(false); return; }
+      if (!paused) spent += Math.min(100, time - (before ?? time));
+      before = time;
+      const t = Math.min(1, spent / ms);
+      if (!paused) draw?.(t);
+      if (t < 1) requestAnimationFrame(frame);
+      else done(true);
     });
   });
-  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-  const play = async () => {
-    const mine = ++run;
-    round = 0;
-    show();
-    await wait(2200);
-    while (picked && mine === run) await wait(300);
-    while (mine === run && round < last) {
-      await step(mine);
-      await wait(2600);
-      while (picked && mine === run) await wait(300); // someone is reading a slice
+  // One round forward (1) or back (-1), which is the same hop played in reverse
+  const step = async (mine, way) => {
+    target = round + way;
+    if (!still.matches) {
+      const { ms, draw } = view.step(Math.min(round, target));
+      hide();
+      moving = true;
+      label();
+      if (way < 0) { draw(1); why.hidden = !vote.why[target]; }
+      if (!await clock(mine, ms, (t) => draw(way > 0 ? t : 1 - t))) return;
     }
+    round = target;
+    show();
+  };
+  const rest = async (mine, ms) => {
+    await clock(mine, ms);
+    while (picked && mine === run) await clock(mine, 300); // someone is reading a slice
+  };
+  const start = () => { busy = true; paused = false; return ++run; };
+  const stop = (mine) => { if (mine === run) { busy = false; label(); } };
+  const play = async () => {
+    const mine = start();
+    label();
+    await rest(mine, 1600);
+    while (mine === run && round < last) {
+      await step(mine, 1);
+      if (round < last) await rest(mine, 2600);
+    }
+    stop(mine);
+  };
+  const go = async (way) => {
+    const mine = start();
+    if (moving) { round = target; show(); } // a second press skips to the end of the hop
+    else await step(mine, way);
+    stop(mine);
   };
 
-  button.play?.addEventListener('click', play);
-  button.back?.addEventListener('click', () => { run++; if (!moving) round--; show(); });
-  button.next?.addEventListener('click', () => {
-    run++;
-    if (moving) { round++; show(); }
-    else step(run);
+  button.play?.addEventListener('click', () => {
+    if (busy) { paused = !paused; label(); return; }
+    if (round === last) { round = 0; show(); }
+    play();
   });
+  button.back?.addEventListener('click', () => go(-1));
+  button.next?.addEventListener('click', () => go(1));
 
   new ResizeObserver(() => {
     if (Math.abs(svg.clientWidth - width) < 2) return;
     width = svg.clientWidth;
     run++;
+    busy = false;
     view = scene(svg, vote, width);
     show();
   }).observe(svg);
