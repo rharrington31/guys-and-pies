@@ -5,12 +5,13 @@ import { bakerOf, meetupOf } from '../lib/site.js';
 const { pie, as: Heading = 'h3', result = '', award = '', meetup = false, baker = false, description = false, sizes, ...rest } = Astro.props;
 ---
 <article class="pie" {...rest}>
-  <Plate pie={pie} sizes={sizes} />
+  {/* The name below is the same link, so this one is only for the mouse */}
+  <a class="to-pie" href={pie.href} tabindex="-1" aria-hidden="true"><Plate pie={pie} sizes={sizes} decorative /></a>
   {result && <p class="result">{result}</p>}
-  <Heading>{pie.name}</Heading>
+  <Heading><a href={pie.href}>{pie.name}</a></Heading>
   {meetup && <p class="links"><a class="meetup" href={meetupOf(pie).href}>{meetupOf(pie).theme}</a></p>}
   {baker && <p class="links"><a href={bakerOf(pie).href}>{pie.baker}</a></p>}
   {award && <p class="result">{award}</p>}
   {description && <p>{pie.description}</p>}
-  {pie.recipe && <a class="read" href={pie.recipe}>Read the recipe<span class="sr-only"> for {pie.name}</span></a>}
+  {pie.recipe && <a class="read" href={`${pie.href}#recipe`}>Read the recipe<span class="sr-only"> for {pie.name}</span></a>}
 </article>

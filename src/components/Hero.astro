@@ -11,7 +11,7 @@ const the = (theme) => theme.replace(/^The /, 'the ').replace(/^(?!the )/, 'the 
         <div class:list={['slide', { on: i === 0 }]} data-name={p.name}>
           <h1>{p.name}</h1>
           <p>{p.description} {p.baker} won World’s Best Pie with it at {the(meetupOf(p).theme)} meetup.</p>
-          <a class="pill light" href={p.recipe ?? url('/pies/')}>{p.recipe ? 'Read the recipe' : 'See all the pies'}</a>
+          <a class="pill light" href={p.href}>More about this pie</a>
         </div>
       ))}
     </div>

@@ -63,6 +63,9 @@ a:hover { color: var(--navy); }
 /* a pie with its details */
 .pie .plate { margin-bottom: 14px; }
 .pie h2, .pie h3, .pie h4 { font-size: 27px; line-height: 1.1; letter-spacing: 0; margin-bottom: 6px; }
+.pie :is(h2, h3, h4) a { color: inherit; text-decoration: none; }
+.pie :is(h2, h3, h4) a:hover, .to-pie:hover ~ :is(h2, h3, h4) a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.to-pie { display: block; border-radius: 50%; }
 .pie p { font-size: 16px; line-height: 1.45; }
 .pie .links { font-weight: 600; line-height: 1.35; margin-bottom: 6px; }
 .pie .links a { display: inline-block; padding: 11px 0; margin: -11px 0; text-decoration-thickness: 1px; text-underline-offset: 3px; }

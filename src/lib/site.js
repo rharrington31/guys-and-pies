@@ -23,7 +23,8 @@ export const ordinal = (n) => {
 };
 
 const published = await getCollection('recipes', ({ data }) => import.meta.env.DEV || !data.draft);
-const recipeFor = new Map(published.map((r) => [r.data.pie, r.id]));
+const recipeFor = new Map(published.map((r) => [r.data.pie, r.data]));
+for (const id of recipeFor.keys()) if (!pieRows.some((p) => p.id === id)) throw new Error(`Recipe points to an unknown pie: ${id}`);
 
 const held = new Set(pieRows.map((p) => p.meetup));
 const allMeetups = meetupRows.map((m) => ({ ...m, ...meetupText.find((t) => t.number === m.number) }));
@@ -39,11 +40,12 @@ function resultText(r) {
 export const pies = pieRows.map((row) => {
   const text = pieText[row.id] ?? {};
   const result = results[row.id];
-  const recipe = recipeFor.get(row.id);
   return {
     ...row,
+    href: url(`/pies/${row.id}/`),
     name: text.name ?? row.pie,
     description: text.description ?? '',
+    story: text.story ?? '',
     type: text.type ?? 'sweet',
     madeWith: text.madeWith ?? [],
     shape: text.shape ?? 'Whole pies',
@@ -53,7 +55,7 @@ export const pies = pieRows.map((row) => {
     result: resultText(result),
     firstChoiceVotes: result?.firstChoiceVotes ?? 0,
     photo: photos[`../assets/pies/${row.id}.jpg`],
-    recipe: recipe && url(`/recipes/${recipe}/`),
+    recipe: recipeFor.get(row.id),
   };
 });
 

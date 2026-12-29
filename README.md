@@ -28,7 +28,7 @@ Then open http://localhost:4321/guys-and-pies/.
 | --- | --- |
 | Pies and meetup dates, copied from the sheet | `src/data/pies.json`, `src/data/meetups.json` |
 | Placings and first-choice votes, worked out from the ballots | `src/data/results.json` |
-| Pie descriptions, ingredients, shape and whether it is served hot or cold | `src/content/pies.json` |
+| Pie descriptions, stories, ingredients, shape and whether it is served hot or cold | `src/content/pies.json` |
 | Baker highlights, baking styles and card stats | `src/content/bakers.json` |
 | Meetup names and themes | `src/content/meetups.json` |
 | Pie Laws | `src/content/pie-laws.json` |
@@ -38,9 +38,11 @@ Then open http://localhost:4321/guys-and-pies/.
 
 **Placings:** ranked-choice placings go by the round a pie lasted to, then its first choices in that round, then its total support, and pies equal on all three tie. Every pie tied for the fewest first choices goes out together, as the voting record's README says. Meetups 2 and 3 used single votes, and those placings are kept by hand. `"tied": true` shows "Tied for 5th". `"pair": true` shows "7th as a pair", for two pies judged together.
 
+**Stories:** every pie has its own page. Add `"story": "..."` to a pie in `src/content/pies.json` for a line or two about where it came from. A pie without one still gets a page.
+
 **Photos:** save the photo as `src/assets/pies/<pie id>.jpg`, cropped around the pie, then run `npm run clean-photos`. That makes it square and removes hidden camera data. A pie without a photo shows a drawn one.
 
-**Recipes:** copy `src/content/recipes/sweet-mexican-corn.md`, set `pie` to the pie's id and fill it in. With `draft: true` it appears only in `npm run dev`. Remove that line when the recipe is finished.
+**Recipes:** copy `src/content/recipes/sweet-mexican-corn.md`, set `pie` to the pie's id and fill it in. With `draft: true` it appears only in `npm run dev`. Remove that line when the recipe is finished, and it appears on the pie's page.
 
 **Baker quotes:** add `"quote": "..."` to a baker in `src/content/bakers.json` and it appears on their page.
 
@@ -75,6 +77,6 @@ This repo is public, including its history.
 
 - Never add a meetup's location, host or start time.
 - Never add emails, home addresses or family details.
-- Baker cards and pages are a celebration: medals, wins and strengths, never averages, zeros or placings below third. Full placings belong on meetup pages.
+- Baker cards and pages are a celebration: medals, wins and strengths, never averages, zeros or placings below third. Full placings belong on meetup pages and each pie's own page.
 
 `npm run check` looks for the common mistakes and stops the build when it finds one. It cannot catch everything, so read what you add.

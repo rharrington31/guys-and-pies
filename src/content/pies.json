@@ -2,6 +2,7 @@
   "01-ben-key-lime": {
     "name": "Key Lime",
     "description": "Lime custard in a gluten-free graham cracker crust.",
+    "story": "The limes were regular ones, not key limes.",
     "type": "sweet",
     "madeWith": [
       "Citrus",
@@ -44,6 +45,7 @@
   "01-rob-chocolate-bourbon-pecan": {
     "name": "Chocolate Bourbon Pecan",
     "description": "Pecan pie with whiskey, chocolate and maple syrup.",
+    "story": "The bourbon in the name was whiskey on the day.",
     "type": "sweet",
     "madeWith": [
       "Chocolate",
@@ -66,6 +68,7 @@
   "02-ben-spinach-goat-cheese-sundried-tomato-quiche": {
     "name": "Spinach Goat Cheese Sundried Tomato Quiche",
     "description": "Spinach, goat cheese and sundried tomato over a rosemary cracker crust.",
+    "story": "The crust is made of gluten-free rosemary crackers.",
     "type": "savory",
     "madeWith": [
       "Vegetables",
@@ -98,6 +101,7 @@
   "02-dan-minced-fruit": {
     "name": "Minced Fruit",
     "description": "Mincemeat-style filling with nuts, figs and citrus under a lattice.",
+    "story": "Dan started with a store-bought filling and built it up with nuts, figs and citrus, then set a big pastry D on top of the lattice.",
     "type": "sweet",
     "madeWith": [
       "Fruit",
@@ -120,6 +124,7 @@
   "02-nikos-spanakopita": {
     "name": "Spanakopita",
     "description": "Homemade phyllo around spinach and zucchini, from a family recipe.",
+    "story": "The recipe is Nikos’s father’s, and the phyllo is homemade. The zucchini in the filling was Nikos’s own addition.",
     "type": "savory",
     "madeWith": [
       "Vegetables"
@@ -162,6 +167,7 @@
   "02-scott-spinach-ricotta-torte": {
     "name": "Spinach Ricotta Torte",
     "description": "Spinach, ricotta and parmesan folded up in crisp phyllo.",
+    "story": "The phyllo is folded up and over the filling, so the edges crisp as it bakes.",
     "type": "savory",
     "madeWith": [
       "Vegetables",
@@ -173,6 +179,7 @@
   "03-ben-bees-knees": {
     "name": "Bees Knees",
     "description": "Lemon custard over raspberry jam, finished with honey and fresh raspberries.",
+    "story": "This is the Bee’s Knees cocktail as a pie, minus the gin: lemon custard over homemade raspberry jam, with a drizzle of honey.",
     "type": "sweet",
     "madeWith": [
       "Citrus",
@@ -185,6 +192,7 @@
   "03-boris-piroshki-hand-pies": {
     "name": "Piroshki Hand Pies",
     "description": "Two fillings: mushroom with potato, and cabbage with pepper.",
+    "story": "These come from the food Boris grew up with near Brighton Beach.",
     "type": "savory",
     "madeWith": [
       "Vegetables"
@@ -195,6 +203,7 @@
   "03-dallas-blueberry-lemon-chia": {
     "name": "Blueberry Lemon Chia",
     "description": "A no-bake blueberry and lemon pie thickened with chia.",
+    "story": "Dallas combined two favorite flavors from home and made two of them, with no baking needed.",
     "type": "sweet",
     "madeWith": [
       "Fruit",
@@ -216,6 +225,7 @@
   "03-doug-bbq-pork": {
     "name": "BBQ Pork",
     "description": "BBQ pork, mashed potatoes and brussels sprouts in layers.",
+    "story": "Doug went off-recipe and followed one piece of advice: combine yummy ingredients. The rest came from barbecue stops on work trips with Rob.",
     "type": "savory",
     "madeWith": [
       "Meat",
@@ -227,6 +237,7 @@
   "03-nikos-orange": {
     "name": "Orange",
     "description": "Greek orange pie soaked in syrup, with the crust baked into the filling.",
+    "story": "Was it a pie? The table debated it, since the crust is somewhere inside the filling. It won anyway.",
     "type": "sweet",
     "madeWith": [
       "Citrus"
@@ -237,6 +248,7 @@
   "03-pat-peanut-butter-oreo": {
     "name": "Peanut Butter Oreo",
     "description": "Whipped peanut butter in an Oreo crust with chopped peanuts.",
+    "story": "Inspired by a pie from Pat’s childhood.",
     "type": "sweet",
     "madeWith": [
       "Nuts",
@@ -248,6 +260,7 @@
   "03-rob-dark-chocolate-shoofly": {
     "name": "Dark Chocolate Shoofly",
     "description": "Pennsylvania shoofly pie made with dark chocolate.",
+    "story": "Shoofly pie is an Amish country specialty, and Rob got to know it on drives to Harrisburg.",
     "type": "sweet",
     "madeWith": [
       "Chocolate"
@@ -269,6 +282,7 @@
   "03-scott-apple-nut-date": {
     "name": "Apple Nut Date",
     "description": "Shredded apple with a nut and date crust and topping.",
+    "story": "A slightly healthier twist on a good apple crisp, an old favorite of Scott’s.",
     "type": "sweet",
     "madeWith": [
       "Fruit",
@@ -280,6 +294,7 @@
   "04-ben-tex-mex": {
     "name": "Tex Mex",
     "description": "Veggie chili in a cornbread crust with melted cheese, Fritos and green onion.",
+    "story": "As American as Tex Mex food. Ben baked a full cornbread in the pie pan, then scooped out the middle to make the crust.",
     "type": "savory",
     "madeWith": [
       "Vegetables",
@@ -291,6 +306,7 @@
   "04-boris-desperation": {
     "name": "Desperation",
     "description": "Buttermilk pie, made from what was already in the pantry.",
+    "story": "As American as desperation. Desperation pies come from the days of baking with whatever the pantry held. It was also the first time Boris used all the sugar a recipe called for.",
     "type": "sweet",
     "madeWith": [
       "Custard and cream"
@@ -301,6 +317,7 @@
   "04-dan-onion": {
     "name": "Onion",
     "description": "Apple, onion, potato and hard-boiled duck egg.",
+    "story": "As American as colonial times. The duck eggs came from Dan’s neighbor.",
     "type": "savory",
     "madeWith": [
       "Vegetables",
@@ -312,6 +329,7 @@
   "04-doug-smores": {
     "name": "S'mores",
     "description": "Chocolate graham crust, chocolate ganache and marshmallow ganache.",
+    "story": "As American as s’mores by the fire. There’s a crunchy layer of graham cracker in the middle and hazelnut chocolate syrup on top.",
     "type": "sweet",
     "madeWith": [
       "Chocolate"
@@ -322,6 +340,7 @@
   "04-rob-lemon-pistachio": {
     "name": "Lemon Pistachio",
     "description": "Lemon custard in a pistachio graham crust with pistachio whipped cream.",
+    "story": "Rob’s blank read: as American as apple, cherry or blueberry. Then came lemon pistachio, with homemade pistachio cream whipped into the topping.",
     "type": "sweet",
     "madeWith": [
       "Citrus",
@@ -334,6 +353,7 @@
   "04-ryan-peach-salad": {
     "name": "Peach Salad",
     "description": "Cream cheese filling in a graham crust, topped with grilled peaches.",
+    "story": "As American as Midwest salad, the kind of salad that is really dessert. It started from a family cookbook.",
     "type": "sweet",
     "madeWith": [
       "Fruit",
@@ -345,6 +365,7 @@
   "04-scott-american-flag": {
     "name": "American Flag",
     "description": "White peach, strawberry and blueberry laid out as a flag, with rosemary and lime.",
+    "story": "As American as an American flag. The 13 blueberries in a circle stand for the colonies.",
     "type": "sweet",
     "madeWith": [
       "Fruit"
@@ -355,6 +376,7 @@
   "05-ben-balsamic-mushroom-caramelized-onion-fig": {
     "name": "Balsamic Mushroom Caramelized Onion Fig",
     "description": "Fig jam, balsamic mushrooms, caramelized onion and gruyere.",
+    "story": "It began as a Christmas Eve flatbread pizza tradition. The balsamic glaze on top is homemade too.",
     "type": "savory",
     "madeWith": [
       "Vegetables",
@@ -367,6 +389,7 @@
   "05-boris-tomato-pie": {
     "name": "Tomato Pie",
     "description": "Homemade dough, no-cook tomato sauce and parmesan.",
+    "story": "Boris had been making tomato pie at home for a while and was waiting for the right meetup to bring it.",
     "type": "savory",
     "madeWith": [
       "Vegetables",
@@ -378,6 +401,7 @@
   "05-dan-banoffee": {
     "name": "Banoffee",
     "description": "Ripe banana and slow-cooked toffee in a gluten-free graham crust.",
+    "story": "The toffee is sweetened condensed milk, reduced slowly until it caramelizes. Heath bar sprinkles go on top.",
     "type": "sweet",
     "madeWith": [
       "Fruit",
@@ -400,6 +424,7 @@
   "05-rob-blueberry-poptart": {
     "name": "Blueberry Poptart",
     "description": "One giant pop-tart: fresh blueberries, homemade blueberry frosting, sprinkles.",
+    "story": "The frosting gets its color from the filling’s own blueberries. Rob’s tip: flour the fork so the crimping doesn’t stick.",
     "type": "sweet",
     "madeWith": [
       "Fruit"
@@ -410,6 +435,7 @@
   "05-ryan-french-onion-soup": {
     "name": "French Onion Soup",
     "description": "Caramelized onion and provolone in puff pastry with melted gruyere and thyme.",
+    "story": "French onion soup you can hold. Each one comes with a handle.",
     "type": "savory",
     "madeWith": [
       "Vegetables",
@@ -421,6 +447,7 @@
   "05-scott-chicken-pot-pie": {
     "name": "Chicken Pot Pie",
     "description": "Roast chicken, both light and dark meat, with gravy made from the drippings.",
+    "story": "This was a last-minute change from a quiche. It won.",
     "type": "savory",
     "madeWith": [
       "Meat",
@@ -432,6 +459,7 @@
   "06-ben-pear-ginger": {
     "name": "Pear Ginger",
     "description": "Pear with candied and powdered ginger in a gluten-free ginger snap crust.",
+    "story": "Gingerbread season as a pie, with roasted almonds for crunch and powdered sugar for snow.",
     "type": "sweet",
     "madeWith": [
       "Fruit",
@@ -444,6 +472,7 @@
   "06-boris-lemon-meringue": {
     "name": "Lemon Meringue",
     "description": "Zesty lemon under a meringue top.",
+    "story": "The meringue cracked into a smile on the way over. Boris ordered this pie on a bike trip in upstate New York and realized then that he was truly a Pie Guy.",
     "type": "sweet",
     "madeWith": [
       "Citrus"
@@ -454,6 +483,7 @@
   "06-dan-sweet-mexican-corn": {
     "name": "Sweet Mexican Corn",
     "description": "Fresh white corn pressed into a sweet, creamy custard, in a gluten-free crust.",
+    "story": "Dan pressed corn, sugar and vanilla through a strainer, composted the pulp and turned the liquid into custard.",
     "type": "sweet",
     "madeWith": [
       "Vegetables",
@@ -465,6 +495,7 @@
   "06-doug-potato-pesto-pistachio": {
     "name": "Potato Pesto Pistachio",
     "description": "Fried potato, pesto, red onion and pistachio on a pizza crust.",
+    "story": "It started as a pizza combination from home. Parmesan on top adds one more P.",
     "type": "savory",
     "madeWith": [
       "Vegetables",
@@ -477,6 +508,7 @@
   "06-jordan-key-lime-2": {
     "name": "Key Lime",
     "description": "Hand-squeezed key limes in a graham cracker crust.",
+    "story": "Jordan made two, inspired by time spent working in the Everglades. One has a palm tree design with walnuts.",
     "type": "sweet",
     "madeWith": [
       "Citrus"
@@ -487,6 +519,7 @@
   "06-nikos-christmas-cookie": {
     "name": "Christmas Cookie",
     "description": "A spiced Greek Christmas cookie base with chocolate ganache.",
+    "story": "Nikos had missed two meetups, so two pies came to this one. The base is a traditional Greek Christmas cookie with cinnamon and clove.",
     "type": "sweet",
     "madeWith": [
       "Chocolate",
@@ -498,6 +531,7 @@
   "06-nikos-chocolate-bonanza": {
     "name": "Chocolate Bonanza",
     "description": "Chocolate ganache pudding with whipped cream, nuts and chocolate curls.",
+    "story": "The second of two pies Nikos brought to make up for two missed meetups. There was enough filling left for a third at home.",
     "type": "sweet",
     "madeWith": [
       "Chocolate",
@@ -509,6 +543,7 @@
   "06-pat-double-cheeseburger-gf": {
     "name": "Double Cheeseburger",
     "description": "Burger, ketchup, mustard, pickle and onion under melted cheese.",
+    "story": "All the layers of a double cheeseburger, pickles included. Pat also made a small gluten-free one for Doug.",
     "type": "savory",
     "madeWith": [
       "Meat",
@@ -531,6 +566,7 @@
   "06-ryan-raspberry-brownie-hand-pies": {
     "name": "Raspberry Brownie Hand Pies",
     "description": "Flourless brownie and raspberry jam in homemade shortbread.",
+    "story": "Based on a dessert Ryan ordered on a trip. Turbinado sugar on top gives the shortbread some crunch.",
     "type": "sweet",
     "madeWith": [
       "Chocolate",
@@ -542,6 +578,7 @@
   "06-scott-spinach-leek-quiche": {
     "name": "Spinach Leek Quiche",
     "description": "Spinach and leek with gruyere, parmesan, nutmeg and lemon zest.",
+    "story": "Nutmeg, garlic and lemon zest season the filling.",
     "type": "savory",
     "madeWith": [
       "Vegetables",
@@ -553,6 +590,7 @@
   "07-ben-pemdas-quiche": {
     "name": "PEMDAS Quiche",
     "description": "Pesto, egg, mushroom, dijon, asiago and sundried tomato, in that order.",
+    "story": "The order of operations, in ingredients: pesto, egg, mushroom, dijon, asiago, sundried tomato. Several came back from Ben’s earlier pies, because they were derivative.",
     "type": "savory",
     "madeWith": [
       "Vegetables",
@@ -564,6 +602,7 @@
   "07-boris-tangelo-lime": {
     "name": "Tangelo Lime",
     "description": "Tangelo and lime custard with tangelo slices and lime icing.",
+    "story": "A pie about tangent lines. The graham cracker crust was meant for the bottom and ended up on top.",
     "type": "sweet",
     "madeWith": [
       "Citrus",
@@ -575,6 +614,7 @@
   "07-doug-bourbon-waffle": {
     "name": "Bourbon Waffle",
     "description": "Waffle bread pudding with bourbon and churro sauce.",
+    "story": "Doug measured the liquids to come out at 3.14% alcohol. The churro sauce comes from a family waffle cart’s best sellers.",
     "type": "sweet",
     "madeWith": [
       "Custard and cream"
@@ -585,6 +625,7 @@
   "07-jordan-beef-and-ale-hand-pies": {
     "name": "Beef & Ale Hand Pies",
     "description": "Beef stew with Guinness, sealed into individual pies.",
+    "story": "The first 12 digits of pi, one on each pie. Jordan did a lot of first-hand eating research on savory pies before settling on this.",
     "type": "savory",
     "madeWith": [
       "Meat"
@@ -595,6 +636,7 @@
   "07-nikos-tahini-chocolate": {
     "name": "Tahini Chocolate",
     "description": "Open-faced pastry with tahini, honey, cinnamon and chocolate.",
+    "story": "Peinirli is a boat-shaped Greek pastry. Nikos filled it with honey, cinnamon and tahini at three parts, one part and four: 3, 1, 4.",
     "type": "sweet",
     "madeWith": [
       "Chocolate",
@@ -606,6 +648,7 @@
   "07-rob-newton-two-ways": {
     "name": "Newton Two Ways",
     "description": "A giant fig newton with orange and honey.",
+    "story": "A fig newton for Isaac Newton, with an equation on top.",
     "type": "sweet",
     "madeWith": [
       "Fruit",
@@ -628,6 +671,7 @@
   "08-ben-kedjenou-stew": {
     "name": "Kedjenou Stew",
     "description": "Ivorian spiced chicken stew with eggplant and pepper in a polenta crust.",
+    "story": "Ivory Coast and Curaçao in one pie. Kedjenou is a stew you shake instead of stir, and the buttery polenta crust is based on Caribbean funchi.",
     "type": "savory",
     "madeWith": [
       "Meat",
@@ -639,6 +683,7 @@
   "08-boris-kok-samsa": {
     "name": "K'ok Samsa",
     "description": "Uzbek pastry with spinach, onion, dill and sesame.",
+    "story": "Boris first ate these in Uzbekistan. The recipe wants puff pastry, but phyllo was what came home from the store, and it worked.",
     "type": "savory",
     "madeWith": [
       "Vegetables"
@@ -649,6 +694,7 @@
   "08-chris-chicken-pot-pie": {
     "name": "Chicken Pot Pie",
     "description": "Chicken pot pie with a homemade filling.",
+    "story": "Chris claimed the USA’s group at the table, because nobody else had.",
     "type": "savory",
     "madeWith": [
       "Meat",
@@ -660,6 +706,7 @@
   "08-doug-group-j": {
     "name": "Group J",
     "description": "Beef with ras el hanout, cherries and almonds, plus a pomegranate yogurt sauce.",
+    "story": "Algeria and Jordan in one pie. The sauce was back too, after the last one went over so well.",
     "type": "savory",
     "madeWith": [
       "Meat",
@@ -672,6 +719,7 @@
   "08-jordan-panama-papaya": {
     "name": "Panama Papaya",
     "description": "Papaya cooked with sugar and spices, topped with toasted coconut and macadamia.",
+    "story": "For Panama. Jordan made two: one showing off the papaya, and one under whipped cream.",
     "type": "sweet",
     "madeWith": [
       "Fruit",
@@ -683,6 +731,7 @@
   "08-rob-quindim": {
     "name": "Quindim",
     "description": "Brazilian egg yolk and coconut custard that makes its own crust.",
+    "story": "For Brazil. The coconut rises as it bakes, so each one is flipped to put its macaroon-like crust on the bottom.",
     "type": "sweet",
     "madeWith": [
       "Custard and cream"
@@ -693,6 +742,7 @@
   "08-ryan-mango-tart": {
     "name": "Mango Tart",
     "description": "Mango over citrus yogurt cream with a hibiscus syrup drizzle.",
+    "story": "France brought the tart and Senegal brought the flavor. The drizzle is bissap, a hibiscus drink, cooked down to a syrup.",
     "type": "sweet",
     "madeWith": [
       "Fruit",
@@ -705,6 +755,7 @@
   "08-scott-cherry-almond-custard": {
     "name": "Cherry Almond Custard",
     "description": "Kirsch cherry custard under a layer of almonds.",
+    "story": "For Switzerland. Scott’s other countries kept pointing to meat pies, so this went the other way.",
     "type": "sweet",
     "madeWith": [
       "Fruit",
@@ -717,6 +768,7 @@
   "09-ben-plumble": {
     "name": "Plumble",
     "description": "Plum and orange in an oat crumble crust.",
+    "story": "Plum plus crumble. Ben flipped the crumble over to make it the crust, then put more on top.",
     "type": "sweet",
     "madeWith": [
       "Fruit",
@@ -728,6 +780,7 @@
   "09-boris-pikachu-empanadas": {
     "name": "Pikachu Empanadas",
     "description": "Argentine cheese and onion empanadas in a turmeric dough.",
+    "story": "Pikachu is a real kind of empanada and nothing to do with Pokémon. Boris found it in Argentina and added turmeric to turn the dough yellow.",
     "type": "savory",
     "madeWith": [
       "Cheese",
@@ -739,6 +792,7 @@
   "09-chris-chocolate-hazelnut": {
     "name": "Chocolate Hazelnut",
     "description": "Chocolate and hazelnut with orange and a candied rosemary sprig.",
+    "story": "Inspired by a bakery in London. The rosemary is candied with egg white and sugar.",
     "type": "sweet",
     "madeWith": [
       "Chocolate",
@@ -751,6 +805,7 @@
   "09-dan-eskimo": {
     "name": "Eskimo",
     "description": "Oreos, butter, ice cream and Cool Whip.",
+    "story": "Four ingredients, inspired by a trip to Alaska.",
     "type": "sweet",
     "madeWith": [
       "Chocolate"
@@ -761,6 +816,7 @@
   "09-jordan-apple": {
     "name": "Apple",
     "description": "Granny Smith apples with cinnamon under a glazed lattice.",
+    "story": "A family tradition passed down for generations, from a farm with its own apple orchard.",
     "type": "sweet",
     "madeWith": [
       "Fruit",
@@ -772,6 +828,7 @@
   "09-rob-corn-dog": {
     "name": "Corn Dog",
     "description": "Cornbread and hot dogs baked inside a pie crust.",
+    "story": "It started as a corn dog casserole. The cornbread bakes right inside the crust.",
     "type": "savory",
     "madeWith": [
       "Meat",
@@ -783,6 +840,7 @@
   "09-ryan-ube-yuzu": {
     "name": "Ube Yuzu",
     "description": "Ube with yuzu curd, latticed on top, in a coconut crust.",
+    "story": "Inspired by an ice cream flavor. There was mascarpone whipped cream on the side.",
     "type": "sweet",
     "madeWith": [
       "Citrus",
@@ -794,6 +852,7 @@
   "09-scott-sweet-potato-shepherds": {
     "name": "Sweet Potato Shepherd's",
     "description": "Ground beef, corn, peas and carrots under mashed sweet potato.",
+    "story": "Scott found the recipe in a farm bureau magazine that came with the car insurance.",
     "type": "savory",
     "madeWith": [
       "Meat",
@@ -805,6 +864,7 @@
   "10-ben-raspberry-lemon-rosemary": {
     "name": "Raspberry Lemon Rosemary",
     "description": "Raspberry lemon curd on a rosemary shortbread crust.",
+    "story": "Two families’ holiday cookies in one pie: rosemary shortbread for the crust, and a raspberry and lemon pair for the curd.",
     "type": "sweet",
     "madeWith": [
       "Fruit",
@@ -817,6 +877,7 @@
   "10-boris-vatrushki": {
     "name": "Vatrushki",
     "description": "Soft kefir dough filled with farmer's cheese and jam.",
+    "story": "Milk and kefir make the dough fluffy.",
     "type": "sweet",
     "madeWith": [
       "Cheese",
@@ -828,6 +889,7 @@
   "10-chris-beef-wellington": {
     "name": "Beef Wellington",
     "description": "Beef tenderloin, mushroom duxelles and prosciutto under puff pastry.",
+    "story": "Holiday desserts are great, but Chris wanted holiday dinner in a pie.",
     "type": "savory",
     "madeWith": [
       "Meat",
@@ -839,6 +901,7 @@
   "10-dan-pecan": {
     "name": "Pecan",
     "description": "Classic pecan pie.",
+    "story": "Brought in honor of National Pecan Day, and not at all because of Thanksgiving.",
     "type": "sweet",
     "madeWith": [
       "Nuts"
@@ -849,6 +912,7 @@
   "10-doug-key-lime": {
     "name": "Key Lime",
     "description": "Classic key lime pie.",
+    "story": "For Christmas in the Florida Keys.",
     "type": "sweet",
     "madeWith": [
       "Citrus",
@@ -860,6 +924,7 @@
   "10-gabriel-sun-and-moon": {
     "name": "Sun & Moon",
     "description": "A roasted carrot and onion galette.",
+    "story": "A solstice pie with a light half and a dark half. It took a fall in the oven, so you could say it was eclipsed.",
     "type": "savory",
     "madeWith": [
       "Vegetables"
@@ -870,6 +935,7 @@
   "10-gabriel-onion-shallot-ricotta": {
     "name": "Onion Shallot Ricotta",
     "description": "Onion, shallot and ricotta with a little harissa.",
+    "story": "Made from what was left over from Sun & Moon.",
     "type": "savory",
     "madeWith": [
       "Vegetables",
@@ -881,6 +947,7 @@
   "10-nikos-chocolate-pecan-cognac": {
     "name": "Chocolate Pecan Cognac",
     "description": "Chocolate and pecan with plenty of cognac.",
+    "story": "Usually made in Greece around Christmas. Nikos shaped the edge of the crust with one little finger.",
     "type": "sweet",
     "madeWith": [
       "Chocolate",
@@ -892,6 +959,7 @@
   "10-rob-gingerbread-candy-cane": {
     "name": "Gingerbread Candy Cane",
     "description": "Gingerbread, buttercream and crushed candy cane.",
+    "story": "Candy cane dust on top, gingerbread underneath and buttercream holding them together. Rob made a small gluten-free one for Doug.",
     "type": "sweet",
     "madeWith": [
       "Ginger and spice"
@@ -902,6 +970,7 @@
   "10-ryan-charcuterie-hand-pies": {
     "name": "Charcuterie Hand Pies",
     "description": "Brie, jam, bresaola and prosciutto on a cracker crust.",
+    "story": "A New Year’s Eve appetizer in pie form, with brie and crème fraîche inside and a dollop of jam on top.",
     "type": "savory",
     "madeWith": [
       "Meat",
@@ -913,6 +982,7 @@
   "10-scott-bullseye-cheese-pie": {
     "name": "Bullseye Cheese Pie",
     "description": "Cheesecake, cocoa and coffee in rings, in a gluten-free graham crust.",
+    "story": "A tribute to a cheese pie from family holidays. The recipe was never written down, so Scott worked from a bullseye cheesecake. Totally a pie and not a cake.",
     "type": "sweet",
     "madeWith": [
       "Cheese",
