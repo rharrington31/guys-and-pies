@@ -47,7 +47,6 @@ if (!process.argv.includes('--built')) {
   for (const id of Object.keys(results)) if (!ids.has(id)) say('src/data/results.json', `has a result for an unknown pie: ${id}`);
   for (const id of Object.keys(text)) if (!ids.has(id)) say('src/content/pies.json', `describes an unknown pie: ${id}`);
   for (const p of pies) if (!bakers.some((b) => b.name === p.baker)) say('src/content/bakers.json', `is missing ${p.baker}`);
-  for (const b of bakers) if (!ids.has(b.signaturePie)) say('src/content/bakers.json', `${b.name} has an unknown signature pie`);
 
   for (const n of new Set(pies.map((p) => p.meetup))) {
     if (!meetupText.some((m) => m.number === n)) say('src/content/meetups.json', `is missing meetup ${n}`);

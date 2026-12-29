@@ -86,13 +86,14 @@ const STATS = {
 export const bakers = bakerText
   .map((text) => {
     const own = pies.filter((p) => p.baker === text.name);
+    const best = Math.min(...own.map((p) => p.place || Infinity)); // the first meetup had no vote
     const count = (test) => own.filter(test).length;
     const b = {
       ...text,
       first: text.name.split(' ')[0],
       href: url(`/bakers/${text.slug}/`),
       pies: own, // oldest first
-      signature: own.find((p) => p.id === text.signaturePie) ?? own.at(-1),
+      signature: own.findLast((p) => p.place === best) ?? own.at(-1), // the best placing, and the newest of those
       since: day(meetupRows.find((m) => m.number === own[0].meetup).date, { month: 'long', year: 'numeric' }),
       medals: own.filter((p) => p.medal),
       wins: count((p) => p.place === 1),

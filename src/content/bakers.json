@@ -2,7 +2,6 @@
   {
     "name": "Ben Greenwald",
     "slug": "ben-greenwald",
-    "signaturePie": "03-ben-bees-knees",
     "highlight": "The most first-choice votes of anyone",
     "cardStats": [
       "firstChoiceVotes",
@@ -20,7 +19,6 @@
   {
     "name": "Boris Yuditskiy",
     "slug": "boris-yuditskiy",
-    "signaturePie": "09-boris-pikachu-empanadas",
     "highlight": "A pie at every single meetup",
     "cardStats": [
       "pies",
@@ -38,7 +36,6 @@
   {
     "name": "Chris Curtis",
     "slug": "chris-curtis",
-    "signaturePie": "09-chris-chocolate-hazelnut",
     "highlight": "Won World’s Best Pie at a second meetup",
     "cardStats": [
       "wins",
@@ -56,7 +53,6 @@
   {
     "name": "Dallas Mellott",
     "slug": "dallas-mellott",
-    "signaturePie": "03-dallas-blueberry-lemon-chia",
     "highlight": "One sweet pie, one savory pie",
     "cardStats": [
       "pies",
@@ -73,7 +69,6 @@
   {
     "name": "Dan Baer",
     "slug": "dan-baer",
-    "signaturePie": "06-dan-sweet-mexican-corn",
     "highlight": "Anti-Thanksgiving champion",
     "cardStats": [
       "wins",
@@ -91,7 +86,6 @@
   {
     "name": "Doug Sutton",
     "slug": "doug-sutton",
-    "signaturePie": "07-doug-bourbon-waffle",
     "highlight": "Top-three pies, both sweet and savory",
     "cardStats": [
       "topThrees",
@@ -109,7 +103,6 @@
   {
     "name": "Gabriel Pestre",
     "slug": "gabriel-pestre",
-    "signaturePie": "10-gabriel-onion-shallot-ricotta",
     "highlight": "Brought two pies to a first meetup",
     "cardStats": [
       "pies",
@@ -126,7 +119,6 @@
   {
     "name": "Jordan Keiffer",
     "slug": "jordan-keiffer",
-    "signaturePie": "07-jordan-beef-and-ale-hand-pies",
     "highlight": "Pi Day champion",
     "cardStats": [
       "wins",
@@ -144,7 +136,6 @@
   {
     "name": "Nikos Fytilis",
     "slug": "nikos-fytilis",
-    "signaturePie": "03-nikos-orange",
     "highlight": "Champion of the first Invitational",
     "cardStats": [
       "wins",
@@ -162,7 +153,6 @@
   {
     "name": "Pat Strickler",
     "slug": "pat-strickler",
-    "signaturePie": "03-pat-peanut-butter-oreo",
     "highlight": "Runner-up at two meetups in a row",
     "cardStats": [
       "topThrees",
@@ -179,7 +169,6 @@
   {
     "name": "Rob Greenwald",
     "slug": "rob-greenwald",
-    "signaturePie": "04-rob-lemon-pistachio",
     "highlight": "Two-time World’s Best Pie winner",
     "cardStats": [
       "wins",
@@ -197,7 +186,6 @@
   {
     "name": "Ryan Harrington",
     "slug": "ryan-harrington",
-    "signaturePie": "08-ryan-mango-tart",
     "highlight": "World Cup Invitational champion",
     "cardStats": [
       "wins",
@@ -215,7 +203,6 @@
   {
     "name": "Scott Curtis",
     "slug": "scott-curtis",
-    "signaturePie": "10-scott-bullseye-cheese-pie",
     "highlight": "Two-time World’s Best Pie winner",
     "cardStats": [
       "wins",

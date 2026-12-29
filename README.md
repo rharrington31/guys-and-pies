@@ -44,6 +44,8 @@ Then open http://localhost:4321/guys-and-pies/.
 
 **Recipes:** copy `src/content/recipes/sweet-mexican-corn.md`, set `pie` to the pie's id and fill it in. With `draft: true` it appears only in `npm run dev`. Remove that line when the recipe is finished, and it appears on the pie's page.
 
+**Featured pies:** each baker card shows the baker's best-placing pie, and the newest one when several tie. It updates by itself.
+
 **Baker quotes:** add `"quote": "..."` to a baker in `src/content/bakers.json` and it appears on their page.
 
 ## The hidden game
