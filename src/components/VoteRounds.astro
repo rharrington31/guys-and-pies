@@ -18,7 +18,7 @@ const rounds = vote?.say.length;
 {vote && (
   <section class="vote" data-vote={JSON.stringify(data)}>
     <h2 class="section-title">How the vote went</h2>
-    <p class="how">Everyone ranks up to three pies. With {vote.cast} votes, each one is 1/{vote.cast} of a pie. When a pie goes out, its slices move to those voters’ next choice. The first to fill more than half, past the pie server, wins.</p>
+    <p class="how">Everyone ranks up to three pies. With {vote.cast} votes, each one is 1/{vote.cast} of a pie. When a pie goes out, its slices move to those voters’ next choice. The pie server marks half of the votes still counting, and the first pie to pass it wins.</p>
     <svg class="table" aria-hidden="true"></svg>
     <div class="tip" aria-hidden="true" hidden></div>
     <ol class="say">{vote.say.map((t) => <li>{t}</li>)}</ol>

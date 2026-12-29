@@ -25,7 +25,7 @@ export function votesFor(meetup) {
   const say = vote.rounds.map((r, i) => {
     if (i === last) {
       const n = r.counts[meetup.winner.id];
-      return `${meetup.winner.name} has ${n} of ${live[i]} votes. That’s more than half, and World’s Best Pie.`;
+      return `${meetup.winner.name} has ${n} of the ${live[i]} votes ${live[i] < vote.votes ? 'still counting' : 'cast'}. That’s more than half, and World’s Best Pie.`;
     }
     const none = r.out.filter((id) => !r.counts[id]);
     if (none.length === r.out.length) return `Nobody has more than half. ${names(none)} ${none.length > 1 ? 'weren’t' : 'wasn’t'} anyone’s first choice and ${none.length > 1 ? 'go' : 'goes'} out.`;
@@ -40,7 +40,7 @@ export function votesFor(meetup) {
       const to = r.moves.find((m) => m.from === id).to;
       return `The ${votes(n)} for ${pie(id).name} ${to ? `${n > 1 ? 'go' : 'goes'} to ${pie(to).name}` : `had no picks left`}.`;
     });
-    const fewer = live[i + 1] < live[i] ? ` That leaves ${live[i + 1]} votes, so each slice grows from 1/${live[i]} to 1/${live[i + 1]} of the pie.` : '';
+    const fewer = live[i + 1] < live[i] ? ` That leaves ${live[i + 1]} votes counting, so the pie server moves to half of ${live[i + 1]}.` : '';
     return `Nobody is past half. ${names(r.out)} ${r.out.length > 1 ? 'go' : 'goes'} out. ${where.join(' ')}${fewer}`;
   });
 
