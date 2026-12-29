@@ -65,7 +65,7 @@ function scene(svg, vote, W) {
   const P = {};
   const plates = el(svg, 'g');
   const moving = el(svg, 'g');
-  const top = el(svg, 'g');
+  const top = el(svg, 'g', { 'pointer-events': 'none' });
   vote.plates.forEach((p, i) => {
     const row = Math.floor(i / cols);
     const inRow = Math.min(cols, n - row * cols);
@@ -91,12 +91,18 @@ function scene(svg, vote, W) {
       const mine = slices.filter((q) => at(q, out) === p.id);
       const faint = el(print, 'g', { opacity: 0.3 });
       const cut = cutter(angle(out));
-      mine.forEach((q) => put(slice(faint, q.from, q.k, angle(out), cut), x, y, seats[out].get(q) * angle(out)));
+      mine.forEach((q) => {
+        const g = slice(faint, q.from, q.k, angle(out), cut);
+        g.dataset.vote = slices.indexOf(q);
+        g.dataset.left = out;
+        put(g, x, y, seats[out].get(q) * angle(out));
+      });
+      const tag = el(print, 'g', { 'pointer-events': 'none' });
       const small = cw < 200 ? 12 : 14;
       const label = `Out in round ${out + 1}`;
       const w = label.length * small * 0.54 + 18;
-      el(print, 'rect', { x: x - w / 2, y: y - 15, width: w, height: 30, rx: 15, fill: '#fffdf8', stroke: '#1c2742', 'stroke-width': 2 });
-      el(print, 'text', { x, y: y + 5, 'text-anchor': 'middle', 'font-size': small, 'font-weight': 700 }, label);
+      el(tag, 'rect', { x: x - w / 2, y: y - 15, width: w, height: 30, rx: 15, fill: '#fffdf8', stroke: '#1c2742', 'stroke-width': 2 });
+      el(tag, 'text', { x, y: y + 5, 'text-anchor': 'middle', 'font-size': small, 'font-weight': 700 }, label);
     }
 
     // how many votes it has now, or had when it went out
@@ -128,7 +134,10 @@ function scene(svg, vote, W) {
     P[p.id] = { x, y, rim, best, server, print, disc, count, marks, out };
   });
   const cut = cutter(angle(0));
-  for (const s of slices) s.g = slice(moving, s.from, s.k, angle(0), cut);
+  slices.forEach((s, n) => {
+    s.g = slice(moving, s.from, s.k, angle(0), cut);
+    s.g.dataset.vote = n;
+  });
   // Every slice is the same size. When a vote has no picks left, n drops and they all grow together.
   const resize = (a) => {
     cut.path.setAttribute('d', wedge(a));
@@ -153,6 +162,7 @@ function scene(svg, vote, W) {
         row.forEach((m, k) => m.setAttribute('class', k < on ? 'on' : 'off'));
       });
       p.print.setAttribute('opacity', gone ? 1 : 0);
+      p.print.setAttribute('pointer-events', gone ? 'auto' : 'none');
       p.server.setAttribute('opacity', gone ? 0 : 1);
       const won = !arrived && i === last && id === vote.winner;
       p.rim.setAttribute('opacity', won ? 0 : 1);
@@ -166,7 +176,8 @@ function scene(svg, vote, W) {
       resize(a);
       for (const s of slices) {
         const p = P[at(s, i)];
-        s.g.setAttribute('opacity', p && !(p.out >= 0 && p.out < i) ? 1 : 0);
+        s.g.setAttribute('opacity', p ? 1 : 0);
+        s.g.setAttribute('pointer-events', p ? 'auto' : 'none');
         if (p) put(s.g, p.x, p.y, seats[i].get(s) * a);
       }
       dress(i);
@@ -216,6 +227,60 @@ export function drawVote(box) {
   let run = 0; // goes up whenever something new takes over, so an older play stops
   let moving = false;
 
+  // Point at a slice, or tap it, to see where that vote started and which choice is counting now
+  const names = Object.fromEntries(vote.plates.map((p) => [p.id, p.name]));
+  const tip = box.querySelector('.tip');
+  let picked = null;
+  const hide = () => {
+    picked?.classList.remove('picked');
+    picked = null;
+    tip.hidden = true;
+  };
+  const pick = (g) => {
+    if (g === picked) return;
+    hide();
+    if (!g || moving) return;
+    picked = g;
+    g.classList.add('picked');
+    g.parentNode.append(g); // so its outline is on top
+    const track = vote.tracks[g.dataset.vote];
+    const left = g.dataset.left; // set on the faint print of a slice that has moved on
+    const now = track[round];
+    const path = track.slice(0, round + 1).filter((t, i, all) => t && t[0] !== all[i - 1]?.[0]);
+    const outAt = (id) => vote.outs.findIndex((o) => o.includes(id)) + 1;
+    const line = (tag, text, name) => {
+      const e = document.createElement(tag);
+      e.textContent = text;
+      if (name) e.className = name;
+      return e;
+    };
+    const next = left && track[+left + 1];
+    const title = left ? (next ? `Moved to ${names[next[0]]}` : 'No picks left')
+      : path.length > 1 ? `Came from ${names[path.at(-2)[0]]}` : 'Here from the start';
+    const rows = document.createElement('ol');
+    for (let c = 1; c <= path.at(-1)[1]; c++) {
+      const step = path.find((t) => t[1] === c);
+      const counting = now && step && step[0] === now[0];
+      const li = line('li', '', counting ? 'counting' : '');
+      li.append(line('b', ['1st', '2nd', '3rd'][c - 1]), line('span', step ? names[step[0]] : 'A pie that was already out'));
+      if (step) li.append(line('small', counting ? 'Counting now' : `Out in round ${outAt(step[0])}`));
+      rows.append(li);
+    }
+    tip.replaceChildren(line('strong', title), rows);
+    tip.hidden = false;
+    const at = g.lastChild.getBoundingClientRect();
+    const home = box.getBoundingClientRect();
+    const x = at.left + at.width / 2 - home.left - tip.offsetWidth / 2;
+    tip.style.left = `${Math.max(0, Math.min(home.width - tip.offsetWidth, x))}px`;
+    const below = at.bottom + 10 + tip.offsetHeight < innerHeight;
+    tip.style.top = `${(below ? at.bottom + 10 : at.top - 10 - tip.offsetHeight) - home.top}px`;
+  };
+  const under = (e) => e.target.closest?.('[data-vote]:not(section)');
+  svg.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') pick(under(e)); });
+  svg.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hide(); });
+  document.addEventListener('click', (e) => pick(under(e)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+
   box.querySelector('.say').hidden = true;
   now.hidden = false;
   const buttons = box.querySelector('.buttons');
@@ -229,11 +294,12 @@ export function drawVote(box) {
     button.back.disabled = round === 0;
     button.next.disabled = round === last;
   };
-  const show = () => { moving = false; view.show(round); tell(); };
+  const show = () => { hide(); moving = false; view.show(round); tell(); };
   const step = (mine) => new Promise((done) => {
     if (still.matches) { round++; show(); done(); return; }
     const { ms, draw } = view.step(round);
     let began;
+    hide();
     moving = true;
     requestAnimationFrame(function frame(time) {
       if (mine !== run) { done(); return; }
@@ -252,9 +318,11 @@ export function drawVote(box) {
     round = 0;
     show();
     await wait(2200);
+    while (picked && mine === run) await wait(300);
     while (mine === run && round < last) {
       await step(mine);
       await wait(2600);
+      while (picked && mine === run) await wait(300); // someone is reading a slice
     }
   };
 
