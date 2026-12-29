@@ -263,7 +263,7 @@ export function drawVote(box) {
       const gone = outAt(id);
       const li = line('li', '', counting ? 'counting' : '');
       li.append(line('b', ['1st', '2nd', '3rd'][c]), line('span', names[id]),
-        line('small', counting ? 'Counting now' : gone && gone <= round ? `Out in round ${gone}` : 'Not needed'));
+        line('small', counting ? 'Counting now' : gone && gone <= round ? `Out in round ${gone}` : round < last ? 'Not needed yet' : 'Not needed'));
       rows.append(li);
     });
     tip.replaceChildren(line('strong', title), rows);
