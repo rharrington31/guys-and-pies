@@ -343,7 +343,10 @@ export function drawVote(box) {
   };
   const go = async (way) => {
     const mine = start();
-    if (moving) { round = target; show(); } // a second press skips to the end of the hop
+    if (moving) { // skip to the end of the hop, or undo it when going the other way
+      if (target - round === way) round = target;
+      show();
+    }
     else await step(mine, way);
     stop(mine);
   };

@@ -49,7 +49,10 @@ export function votesFor(meetup) {
     const n = live[Math.min(i + 1, last)];
     const done = vote.votes - n;
     if (!done) return '';
-    return `The pie server marks half of the votes still counting. ${done === 1 ? 'One ballot has' : `${done} ballots have`} no picks left, so ${n} of the ${vote.votes} votes still count. Half of ${n} is ${n / 2}, so the pie server moves from ${vote.votes / 2} slices to ${n / 2}, and a pie needs ${Math.floor(n / 2) + 1} to win.`;
+    const ran = live[i] === n
+      ? `${done === 1 ? 'One ballot has' : `${done} ballots have`} no picks left, so ${n} of the ${vote.votes} votes still count.`
+      : `After this round ${done === 1 ? 'one ballot has' : `${done} ballots have`} no picks left, so only ${n} of the ${vote.votes} votes count from then on.`;
+    return `The pie server marks half of the votes still counting. ${ran} Half of ${n} is ${n / 2}, so the pie server moves from ${vote.votes / 2} slices to ${n / 2}, and a pie needs ${Math.floor(n / 2) + 1} to win.`;
   });
 
   const order = [...meetup.pies].sort((a, b) => first(b) - first(a) || a.place - b.place);
