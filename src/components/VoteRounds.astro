@@ -7,7 +7,7 @@ const { meetup } = Astro.props;
 const vote = votesFor(meetup);
 const photo = async (p, width) => (p.photo ? (await getImage({ src: p.photo, width })).src : url(`/pie-${p.type}.svg`));
 const data = vote && {
-  cast: vote.cast, live: vote.live, tracks: vote.tracks, support: vote.support, outs: vote.outs, winner: vote.winner,
+  cast: vote.cast, live: vote.live, tracks: vote.tracks, ballots: vote.ballots, names: Object.fromEntries(meetup.pies.map((p) => [p.id, p.name])), support: vote.support, outs: vote.outs, winner: vote.winner,
   plate: url('/plate.svg'), best: url('/plate-winner.svg'),
   plates: await Promise.all(vote.plates.map(async (p) => ({ id: p.id, name: p.name, photo: await photo(p, 320) }))),
 };
@@ -28,7 +28,7 @@ const rounds = vote?.say.length;
       <button type="button" class="step" data-do="back">Previous round</button>
       <button type="button" class="step" data-do="next">Next round</button>
     </div>}
-    <p class="key"><svg width="16" height="18" viewBox="-8 -2 16 18" aria-hidden="true"><path class="on" d="M0 14L-6 1Q0 -2 6 1z" /></svg> counted <svg width="16" height="18" viewBox="-8 -2 16 18" aria-hidden="true"><path class="off" d="M0 14L-6 1Q0 -2 6 1z" /></svg> ranked, but not counted <span>Point at a slice, or tap it, to see where that vote came from.</span></p>
+    <p class="key"><svg width="16" height="18" viewBox="-8 -2 16 18" aria-hidden="true"><path class="on" d="M0 14L-6 1Q0 -2 6 1z" /></svg> counted <svg width="16" height="18" viewBox="-8 -2 16 18" aria-hidden="true"><path class="off" d="M0 14L-6 1Q0 -2 6 1z" /></svg> ranked, but not counted <span>Point at a slice, or tap it, to see that ballot.</span></p>
     <div class="sr-only"><table>
       <caption>Support for each pie</caption>
       <thead><tr><th>Pie</th><th>First choice</th><th>Second choice</th><th>Third choice</th></tr></thead>

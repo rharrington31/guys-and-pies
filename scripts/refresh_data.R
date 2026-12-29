@@ -130,10 +130,19 @@ count_moves <- function(ballots, choice, last, active) {
   })
 }
 
-# Everything the meetup page draws: votes cast, each pie's first, second and third choices, and the rounds
+# Everything the meetup page draws: votes cast, each pie's first, second and third choices, the rounds,
+# and each ballot's pies in order. Ballots carry no names and are sorted, so nothing shows whose is whose.
 make_rounds <- function(ballots) {
   support <- lapply(colnames(ballots), function(id) vapply(1:3, function(k) sum(ballots[, id] == k, na.rm = TRUE), 0L))
-  list(votes = nrow(ballots), support = setNames(support, colnames(ballots)), rounds = attr(count_votes(ballots), "rounds"))
+  picks <- lapply(seq_len(nrow(ballots)), function(i) {
+    ranked <- ballots[i, ]
+    ranked <- ranked[!is.na(ranked)]
+    if (!identical(sort(as.integer(ranked)), seq_along(ranked))) stop("A ballot skips or repeats a rank")
+    names(sort(ranked))
+  })
+  picks <- picks[order(vapply(picks, paste, "", collapse = " "), method = "radix")]
+  list(votes = nrow(ballots), support = setNames(support, colnames(ballots)), rounds = attr(count_votes(ballots), "rounds"),
+       ballots = lapply(picks, I))
 }
 
 # Placings go by how long a pie lasted, then first choices, then total support.

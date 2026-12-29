@@ -227,8 +227,8 @@ export function drawVote(box) {
   let run = 0; // goes up whenever something new takes over, so an older play stops
   let moving = false;
 
-  // Point at a slice, or tap it, to see where that vote started and which choice is counting now
-  const names = Object.fromEntries(vote.plates.map((p) => [p.id, p.name]));
+  // Point at a slice, or tap it, to see that ballot and which choice is counting now
+  const { names } = vote;
   const tip = box.querySelector('.tip');
   let picked = null;
   const hide = () => {
@@ -258,14 +258,14 @@ export function drawVote(box) {
     const title = left ? (next ? `Moved to ${names[next[0]]}` : 'No picks left')
       : path.length > 1 ? `Came from ${names[path.at(-2)[0]]}` : 'Here from the start';
     const rows = document.createElement('ol');
-    for (let c = 1; c <= path.at(-1)[1]; c++) {
-      const step = path.find((t) => t[1] === c);
-      const counting = now && step && step[0] === now[0];
+    vote.ballots[g.dataset.vote].forEach((id, c) => {
+      const counting = now?.[0] === id;
+      const gone = outAt(id);
       const li = line('li', '', counting ? 'counting' : '');
-      li.append(line('b', ['1st', '2nd', '3rd'][c - 1]), line('span', step ? names[step[0]] : 'A pie that was already out'));
-      if (step) li.append(line('small', counting ? 'Counting now' : `Out in round ${outAt(step[0])}`));
+      li.append(line('b', ['1st', '2nd', '3rd'][c]), line('span', names[id]),
+        line('small', counting ? 'Counting now' : gone && gone <= round ? `Out in round ${gone}` : 'Not needed'));
       rows.append(li);
-    }
+    });
     tip.replaceChildren(line('strong', title), rows);
     tip.hidden = false;
     const at = g.lastChild.getBoundingClientRect();

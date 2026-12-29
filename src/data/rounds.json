@@ -60,6 +60,15 @@
           "04-ryan-peach-salad": 2
         }
       }
+    ],
+    "ballots": [
+      ["04-boris-desperation", "04-rob-lemon-pistachio", "04-doug-smores"],
+      ["04-rob-lemon-pistachio", "04-ryan-peach-salad"],
+      ["04-rob-lemon-pistachio", "04-scott-american-flag", "04-ryan-peach-salad"],
+      ["04-ryan-peach-salad", "04-doug-smores", "04-ben-tex-mex"],
+      ["04-ryan-peach-salad", "04-rob-lemon-pistachio", "04-scott-american-flag"],
+      ["04-scott-american-flag", "04-rob-lemon-pistachio", "04-doug-smores"],
+      ["04-scott-american-flag", "04-rob-lemon-pistachio", "04-ryan-peach-salad"]
     ]
   },
   "5": {
@@ -82,6 +91,15 @@
           "05-boris-tomato-pie": 1
         }
       }
+    ],
+    "ballots": [
+      ["05-boris-tomato-pie", "05-rob-blueberry-poptart", "05-scott-chicken-pot-pie"],
+      ["05-pat-savory-pumpkin", "05-rob-blueberry-poptart", "05-ben-balsamic-mushroom-caramelized-onion-fig"],
+      ["05-rob-blueberry-poptart", "05-scott-chicken-pot-pie", "05-ryan-french-onion-soup"],
+      ["05-scott-chicken-pot-pie", "05-boris-tomato-pie", "05-pat-savory-pumpkin"],
+      ["05-scott-chicken-pot-pie", "05-dan-banoffee", "05-pat-savory-pumpkin"],
+      ["05-scott-chicken-pot-pie", "05-rob-blueberry-poptart", "05-pat-savory-pumpkin"],
+      ["05-scott-chicken-pot-pie", "05-ryan-french-onion-soup", "05-dan-banoffee"]
     ]
   },
   "6": {
@@ -145,6 +163,18 @@
           "06-dan-sweet-mexican-corn": 5
         }
       }
+    ],
+    "ballots": [
+      ["06-dan-sweet-mexican-corn", "06-ben-pear-ginger", "06-jordan-key-lime-2"],
+      ["06-dan-sweet-mexican-corn", "06-pat-double-cheeseburger-gf", "06-ryan-raspberry-brownie-hand-pies"],
+      ["06-dan-sweet-mexican-corn", "06-rob-cheesy-orange-marmalade-tart", "06-nikos-chocolate-bonanza"],
+      ["06-dan-sweet-mexican-corn", "06-ryan-raspberry-brownie-hand-pies", "06-jordan-key-lime-2"],
+      ["06-pat-double-cheeseburger-gf", "06-dan-sweet-mexican-corn", "06-scott-spinach-leek-quiche"],
+      ["06-pat-double-cheeseburger-gf", "06-ryan-raspberry-brownie-hand-pies", "06-jordan-key-lime-2"],
+      ["06-pat-double-cheeseburger-gf", "06-ryan-raspberry-brownie-hand-pies", "06-nikos-chocolate-bonanza"],
+      ["06-rob-cheesy-orange-marmalade-tart", "06-boris-lemon-meringue", "06-scott-spinach-leek-quiche"],
+      ["06-ryan-raspberry-brownie-hand-pies", "06-jordan-key-lime-2", "06-dan-sweet-mexican-corn"],
+      ["06-scott-spinach-leek-quiche", "06-pat-double-cheeseburger-gf", "06-dan-sweet-mexican-corn"]
     ]
   },
   "7": {
@@ -166,6 +196,15 @@
           "07-ben-pemdas-quiche": 2
         }
       }
+    ],
+    "ballots": [
+      ["07-ben-pemdas-quiche", "07-doug-bourbon-waffle", "07-boris-tangelo-lime"],
+      ["07-ben-pemdas-quiche", "07-jordan-beef-and-ale-hand-pies", "07-boris-tangelo-lime"],
+      ["07-doug-bourbon-waffle", "07-boris-tangelo-lime", "07-ben-pemdas-quiche"],
+      ["07-jordan-beef-and-ale-hand-pies", "07-ben-pemdas-quiche", "07-doug-bourbon-waffle"],
+      ["07-jordan-beef-and-ale-hand-pies", "07-doug-bourbon-waffle", "07-ben-pemdas-quiche"],
+      ["07-jordan-beef-and-ale-hand-pies", "07-doug-bourbon-waffle", "07-boris-tangelo-lime"],
+      ["07-jordan-beef-and-ale-hand-pies", "07-doug-bourbon-waffle", "07-rob-newton-two-ways"]
     ]
   },
   "8": {
@@ -239,6 +278,24 @@
           "08-ryan-mango-tart": 9
         }
       }
+    ],
+    "ballots": [
+      ["08-ben-kedjenou-stew", "08-doug-group-j", "08-ryan-mango-tart"],
+      ["08-ben-kedjenou-stew", "08-jordan-panama-papaya", "08-ryan-mango-tart"],
+      ["08-ben-kedjenou-stew", "08-rob-quindim", "08-jordan-panama-papaya"],
+      ["08-ben-kedjenou-stew", "08-ryan-mango-tart", "08-doug-group-j"],
+      ["08-ben-kedjenou-stew", "08-ryan-mango-tart", "08-jordan-panama-papaya"],
+      ["08-chris-chicken-pot-pie", "08-boris-kok-samsa", "08-ryan-mango-tart"],
+      ["08-chris-chicken-pot-pie", "08-jordan-panama-papaya", "08-ryan-mango-tart"],
+      ["08-doug-group-j", "08-ben-kedjenou-stew", "08-boris-kok-samsa"],
+      ["08-doug-group-j", "08-ben-kedjenou-stew", "08-ryan-mango-tart"],
+      ["08-rob-quindim", "08-ryan-mango-tart", "08-ben-kedjenou-stew"],
+      ["08-ryan-mango-tart", "08-ben-kedjenou-stew", "08-boris-kok-samsa"],
+      ["08-ryan-mango-tart", "08-ben-kedjenou-stew", "08-boris-kok-samsa"],
+      ["08-ryan-mango-tart", "08-ben-kedjenou-stew", "08-jordan-panama-papaya"],
+      ["08-ryan-mango-tart", "08-doug-group-j", "08-jordan-panama-papaya"],
+      ["08-ryan-mango-tart", "08-jordan-panama-papaya", "08-scott-cherry-almond-custard"],
+      ["08-ryan-mango-tart", "08-rob-quindim", "08-ben-kedjenou-stew"]
     ]
   },
   "9": {
@@ -289,6 +346,16 @@
           "09-boris-pikachu-empanadas": 3
         }
       }
+    ],
+    "ballots": [
+      ["09-boris-pikachu-empanadas", "09-chris-chocolate-hazelnut", "09-ryan-ube-yuzu"],
+      ["09-boris-pikachu-empanadas", "09-ryan-ube-yuzu", "09-ben-plumble"],
+      ["09-boris-pikachu-empanadas", "09-scott-sweet-potato-shepherds", "09-chris-chocolate-hazelnut"],
+      ["09-chris-chocolate-hazelnut", "09-boris-pikachu-empanadas", "09-scott-sweet-potato-shepherds"],
+      ["09-chris-chocolate-hazelnut", "09-ryan-ube-yuzu", "09-boris-pikachu-empanadas"],
+      ["09-chris-chocolate-hazelnut", "09-scott-sweet-potato-shepherds", "09-rob-corn-dog"],
+      ["09-ryan-ube-yuzu", "09-chris-chocolate-hazelnut", "09-rob-corn-dog"],
+      ["09-ryan-ube-yuzu", "09-rob-corn-dog", "09-jordan-apple"]
     ]
   },
   "10": {
@@ -370,6 +437,18 @@
           "10-scott-bullseye-cheese-pie": 6
         }
       }
+    ],
+    "ballots": [
+      ["10-ben-raspberry-lemon-rosemary", "10-ryan-charcuterie-hand-pies", "10-chris-beef-wellington"],
+      ["10-ben-raspberry-lemon-rosemary", "10-scott-bullseye-cheese-pie", "10-rob-gingerbread-candy-cane"],
+      ["10-chris-beef-wellington", "10-boris-vatrushki", "10-scott-bullseye-cheese-pie"],
+      ["10-chris-beef-wellington", "10-nikos-chocolate-pecan-cognac", "10-ryan-charcuterie-hand-pies"],
+      ["10-nikos-chocolate-pecan-cognac", "10-ryan-charcuterie-hand-pies", "10-chris-beef-wellington"],
+      ["10-ryan-charcuterie-hand-pies", "10-boris-vatrushki", "10-scott-bullseye-cheese-pie"],
+      ["10-scott-bullseye-cheese-pie", "10-ben-raspberry-lemon-rosemary", "10-chris-beef-wellington"],
+      ["10-scott-bullseye-cheese-pie", "10-nikos-chocolate-pecan-cognac", "10-gabriel-onion-shallot-ricotta"],
+      ["10-scott-bullseye-cheese-pie", "10-ryan-charcuterie-hand-pies", "10-chris-beef-wellington"],
+      ["10-scott-bullseye-cheese-pie", "10-ryan-charcuterie-hand-pies", "10-rob-gingerbread-candy-cane"]
     ]
   }
 }

@@ -1,4 +1,4 @@
-// Turns the round totals in src/data/rounds.json into what the meetup page draws and says.
+// Turns the ballots and round totals in src/data/rounds.json into what the meetup page draws and says.
 import rounds from '../data/rounds.json';
 
 const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
@@ -14,17 +14,12 @@ export function votesFor(meetup) {
   const total = (p) => vote.support[p.id].reduce((a, b) => a + b);
 
   // Every vote, the pie it counts for in each round, and which of that voter's choices the pie was
-  const tracks = [];
-  for (const [id, n] of Object.entries(vote.rounds[0].counts)) for (let k = 0; k < n; k++) tracks.push([[id, 1]]);
-  vote.rounds.slice(0, -1).forEach((r, i) => {
-    const moves = r.moves.map((m) => ({ ...m }));
-    for (const t of tracks) {
-      const now = t[i];
-      const move = now && moves.find((m) => m.from === now[0] && m.votes > 0);
-      if (move) move.votes--;
-      t.push(move ? (move.to ? [move.to, move.choice] : null) : now);
-    }
-  });
+  const outBefore = (id, i) => vote.rounds.slice(0, i).some((r) => r.out.includes(id));
+  const ballots = Object.keys(vote.rounds[0].counts).flatMap((id) => vote.ballots.filter((b) => b[0] === id));
+  const tracks = ballots.map((b) => vote.rounds.map((_, i) => {
+    const at = b.findIndex((id) => !outBefore(id, i));
+    return at < 0 ? null : [b[at], at + 1];
+  }));
   const live = vote.rounds.map((r) => Object.values(r.counts).reduce((a, b) => a + b));
 
   const say = vote.rounds.map((r, i) => {
@@ -50,5 +45,5 @@ export function votesFor(meetup) {
   });
 
   const order = [...meetup.pies].sort((a, b) => first(b) - first(a) || a.place - b.place);
-  return { cast: vote.votes, live, say, tracks, support: vote.support, plates: order.filter(first), others: order.filter((p) => !first(p)).sort((a, b) => total(b) - total(a)), outs: vote.rounds.map((r) => r.out ?? []), winner: meetup.winner.id };
+  return { cast: vote.votes, live, say, tracks, ballots, support: vote.support, plates: order.filter(first), others: order.filter((p) => !first(p)).sort((a, b) => total(b) - total(a)), outs: vote.rounds.map((r) => r.out ?? []), winner: meetup.winner.id };
 }

@@ -44,12 +44,16 @@ if (!process.argv.includes('--built')) {
   const meetupText = json('src/content/meetups.json');
   const ids = new Set(pies.map((p) => p.id));
   if (ids.size !== pies.length) say('src/data/pies.json', 'has two pies with the same id');
-  // Totals only, and they have to add up
+  // Ballots hold pies and nothing else, and everything has to add up
   for (const [n, vote] of Object.entries(json('src/data/rounds.json'))) {
     const where = `src/data/rounds.json, meetup ${n}`;
     const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
-    for (const key of Object.keys(vote)) if (!['votes', 'support', 'rounds'].includes(key)) say(where, `has a field that is not allowed: ${key}`);
+    for (const key of Object.keys(vote)) if (!['votes', 'support', 'rounds', 'ballots'].includes(key)) say(where, `has a field that is not allowed: ${key}`);
     for (const id of Object.keys(vote.support)) if (!ids.has(id)) say(where, `has an unknown pie: ${id}`);
+    if (vote.ballots.length !== vote.votes) say(where, 'does not have one ballot for each vote');
+    for (const b of vote.ballots) if (!b.length || b.length > 3 || new Set(b).size !== b.length || b.some((id) => !vote.support[id])) say(where, `has a ballot that is not one to three different pies: ${b}`);
+    for (const [id, s] of Object.entries(vote.support)) if (s.some((k, c) => k !== vote.ballots.filter((b) => b[c] === id).length)) say(where, `the ballots do not match the support for ${id}`);
+    if (JSON.stringify(vote.ballots.map(String)) !== JSON.stringify(vote.ballots.map(String).sort())) say(where, 'the ballots are not sorted, so their order could show whose is whose');
     if (sum(vote.rounds[0].counts) !== vote.votes) say(where, 'round 1 does not add up to the number of votes');
     vote.rounds.slice(0, -1).forEach((round, i) => {
       const next = { ...round.counts };

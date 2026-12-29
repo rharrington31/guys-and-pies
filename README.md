@@ -28,7 +28,7 @@ Then open http://localhost:4321/guys-and-pies/.
 | --- | --- |
 | Pies and meetup dates, copied from the sheet | `src/data/pies.json`, `src/data/meetups.json` |
 | Placings and first-choice votes, worked out from the ballots | `src/data/results.json` |
-| Totals for each ranked-choice round, worked out from the ballots | `src/data/rounds.json` |
+| Ranked-choice rounds and ballots, sorted and without names | `src/data/rounds.json` |
 | Pie descriptions, stories, ingredients, shape and whether it is served hot or cold | `src/content/pies.json` |
 | Baker highlights, baking styles and card stats | `src/content/bakers.json` |
 | Meetup names and themes | `src/content/meetups.json` |
