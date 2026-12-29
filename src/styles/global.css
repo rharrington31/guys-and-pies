@@ -6,7 +6,7 @@
   --edge: max(var(--pad), calc((100vw - 1400px) / 2));
 }
 * { box-sizing: border-box; }
-html { --header: 92px; scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 16px); } /* anchors land below the header that stays in view */
+html { --header: 92px; scroll-behavior: smooth; scroll-padding-top: var(--header); } /* anchors land below the header that stays in view */
 body { margin: 0; background: var(--cream); color: var(--navy); font: 400 18px/1.5 var(--body); }
 h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
 h1, h2, h3, h4, legend, .display { font-family: var(--display); font-weight: 700; font-optical-sizing: auto; }
