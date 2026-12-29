@@ -44,17 +44,14 @@ export function votesFor(meetup) {
     return `Nobody is past half. ${names(r.out)} ${r.out.length > 1 ? 'go' : 'goes'} out. ${where.join(' ')}${fewer}`;
   });
 
-  // The pie server only moves when ballots run out of picks, so say why from the round where that happens
-  const why = vote.rounds.map((_, i) => {
-    const n = live[Math.min(i + 1, last)];
-    const done = vote.votes - n;
-    if (!done) return '';
-    const ran = live[i] === n
-      ? `${done === 1 ? 'One ballot has' : `${done} ballots have`} no picks left, so ${n} of the ${vote.votes} votes still count.`
-      : `After this round ${done === 1 ? 'one ballot has' : `${done} ballots have`} no picks left, so only ${n} of the ${vote.votes} votes count from then on.`;
-    return `The pie server marks half of the votes still counting. ${ran} Half of ${n} is ${n / 2}, so the pie server moves from ${vote.votes / 2} slices to ${n / 2}, and a pie needs ${Math.floor(n / 2) + 1} to win.`;
+  // What the pie server says in each round when someone points at it
+  const server = live.map((n) => {
+    const gone = vote.votes - n;
+    const needs = `A pie needs ${Math.floor(n / 2) + 1} to win.`;
+    if (!gone) return [`Half of the ${n} votes`, `That’s ${n / 2} slices. ${needs}`];
+    return [`Half of the ${n} votes left`, `${gone === 1 ? 'One ballot has' : `${gone} ballots have`} no picks left, so ${n} of the ${vote.votes} votes still count. That moved the pie server from ${vote.votes / 2} slices to ${n / 2}. ${needs}`];
   });
 
   const order = [...meetup.pies].sort((a, b) => first(b) - first(a) || a.place - b.place);
-  return { cast: vote.votes, live, say, why, tracks, ballots, support: vote.support, plates: order.filter(first), others: order.filter((p) => !first(p)).sort((a, b) => total(b) - total(a)), outs: vote.rounds.map((r) => r.out ?? []), winner: meetup.winner.id };
+  return { cast: vote.votes, live, say, server, tracks, ballots, support: vote.support, plates: order.filter(first), others: order.filter((p) => !first(p)).sort((a, b) => total(b) - total(a)), outs: vote.rounds.map((r) => r.out ?? []), winner: meetup.winner.id };
 }
