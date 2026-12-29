@@ -5,8 +5,8 @@ import laws from '../content/pie-laws.json';
 const updated = new Date(laws.updated + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
 const plate = `background-image: url(${url('/plate.svg')})`;
 ---
-<Base title="The Pie Laws" description={laws.mission}>
-  <section class="band" style="background: var(--brick); color: var(--cream)"><h1>The Pie Laws</h1><p>{laws.mission}</p></section>
+<Base title="Pie Laws" description={laws.mission}>
+  <section class="band" style="background: var(--brick); color: var(--cream)"><h1>Pie Laws</h1><p>{laws.mission}</p></section>
   <div class="content cols">
     <nav aria-label="Pie Laws"><ol>{laws.laws.map((l) => <li><a href={`#law-${l.number}`}><span>{l.number}</span>{l.title}</a></li>)}</ol></nav>
     <div>

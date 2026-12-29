@@ -32,7 +32,7 @@ const firstSentence = (text) => text.split('. ')[0].replace(/\.$/, '') + '.';
 
   <section id="bakers" class="bakers">
     <Shelf label="Bakers">
-      <Fragment slot="head"><h2>The bakers</h2><p class="lede">One plate for every pie. Gold, silver and bronze plates finished first, second and third.</p></Fragment>
+      <Fragment slot="head"><h2>Bakers</h2><p class="lede">One plate for every pie. Gold, silver and bronze plates finished first, second and third.</p></Fragment>
       {bakers.map((b) => <BakerCard baker={b} />)}
     </Shelf>
   </section>
@@ -52,7 +52,7 @@ const firstSentence = (text) => text.split('. ')[0].replace(/\.$/, '') + '.';
 
   <section class="laws on-dark">
     <Shelf label="Pie Laws">
-      <Fragment slot="head"><h2>The Pie Laws</h2><p class="lede">{laws.mission}</p></Fragment>
+      <Fragment slot="head"><h2>Pie Laws</h2><p class="lede">{laws.mission}</p></Fragment>
       {picked.map((l) => (
         <article class="law">
           <span class="number" style={`background-image: url(${url('/plate.svg')})`}>{l.number}</span>
