@@ -12,6 +12,11 @@ const el = (parent, tag, attrs = {}, text) => {
   parent.append(e);
   return e;
 };
+const ICONS = {
+  Play: 'M7 4.5v15l12.5-7.5z',
+  Pause: 'M6.5 5v14M17.5 5v14',
+  'Play it again': 'M4.5 5v5h5M5 10a8 8 0 1 1-.6 4.5',
+};
 const MARK = 'M0 14L-6 1Q0 -2 6 1z'; // the little slice in the support rows
 let ids = 0;
 
@@ -279,7 +284,10 @@ export function drawVote(box) {
 
   const label = () => {
     if (!buttons) return;
-    button.play.textContent = busy && !paused ? 'Pause' : !busy && round === last ? 'Play it again' : 'Play';
+    const does = busy && !paused ? 'Pause' : !busy && round === last ? 'Play it again' : 'Play';
+    button.play.setAttribute('aria-label', does);
+    button.play.title = does;
+    button.play.querySelector('path').setAttribute('d', ICONS[does]);
     button.back.disabled = round === 0 && !moving;
     button.next.disabled = round === last && !moving;
   };

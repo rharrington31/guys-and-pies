@@ -22,7 +22,7 @@ const rounds = vote?.say.length;
     <svg class="table" aria-hidden="true"></svg>
     <div class="tip" aria-hidden="true" hidden></div>
     {rounds > 1 && <div class="buttons" hidden>
-      <button type="button" class="pill" data-do="play">Play</button>
+      <button type="button" class="pill" data-do="play" aria-label="Play"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" /></svg></button>
       <button type="button" class="step" data-do="back" aria-label="Previous round"><span aria-hidden="true">←</span> <span class="word">Previous round</span></button>
       <strong class="count">Round 1 of {rounds}</strong>
       <button type="button" class="step" data-do="next" aria-label="Next round"><span class="word">Next round</span> <span aria-hidden="true">→</span></button>
@@ -58,14 +58,17 @@ const rounds = vote?.say.length;
   .now { min-height: 3em; max-width: 40em; margin-top: 18px; font-size: 19px; }
   .now :global(strong) { font: 700 24px/1 var(--display); margin-right: 6px; }
   .buttons { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-  .buttons .pill { min-width: 158px; justify-content: center; text-align: center; margin-right: 14px; }
+  .buttons .pill { width: 52px; height: 52px; padding: 0; display: grid; place-items: center; }
+  .buttons .pill svg { fill: currentColor; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .buttons .pill[aria-label='Play it again'] svg { fill: none; }
   .count { min-width: 6.6em; text-align: center; font: 700 22px/1 var(--display); }
   .why { max-width: 44em; margin-top: 14px; padding: 14px 18px; background: var(--card); border: 2px solid var(--gold); border-radius: 6px; font-size: 16px; }
   .why strong { display: block; margin-bottom: 4px; }
   @media (max-width: 700px) {
-    .buttons { display: grid; grid-template-columns: auto 1fr auto; }
-    .buttons .pill { grid-column: 1 / -1; margin: 0; }
     .word { display: none; }
+    .buttons { flex-wrap: nowrap; justify-content: space-between; }
+    .count { min-width: 0; font-size: 20px; white-space: nowrap; }
+    .buttons .step { padding: 0 18px; }
   }
   .buttons button { border: 2px solid var(--navy); min-height: 48px; font-size: 16px; padding: 0 22px; border-radius: 26px; }
   .step { background: transparent; font-weight: 700; }
