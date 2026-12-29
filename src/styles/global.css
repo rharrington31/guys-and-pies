@@ -71,7 +71,7 @@ a:hover { color: var(--navy); }
 .pie .result { font-weight: 700; color: var(--brick); margin-bottom: 4px; }
 .pie .read { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 52px 32px; }
-.podium { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 32px 48px; align-items: end; }
+.podium { display: grid; grid-template-columns: 1.35fr repeat(var(--others, 2), minmax(0, 1fr)); gap: 32px 48px; align-items: end; }
 .podium .pie:first-child :is(h3) { font-size: clamp(30px, 3.4vw, 46px); }
 .podium .pie:first-child .plate > .medal { --size: 104px; }
 .section-gap { margin-bottom: 84px; }
