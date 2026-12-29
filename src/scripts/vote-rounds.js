@@ -215,6 +215,7 @@ export function drawVote(box) {
   let busy = false; // playing, or on the way to another round
   let paused = false;
   let target = 0;
+  let loaded = 0;
 
   // Point at a slice, or tap it, to see that ballot and which choice is counting now
   const { names } = vote;
@@ -362,7 +363,7 @@ export function drawVote(box) {
   new ResizeObserver(() => {
     if (Math.abs(svg.clientWidth - width) < 2) return;
     width = svg.clientWidth;
-    run++;
+    loaded = ++run;
     busy = false;
     view = scene(svg, vote, width);
     show();
@@ -370,7 +371,7 @@ export function drawVote(box) {
   const eye = new IntersectionObserver((seen) => {
     if (!seen.some((s) => s.isIntersecting)) return;
     eye.disconnect();
-    if (last > 0 && !still.matches) play();
+    if (last > 0 && !still.matches && run === loaded) play(); // unless someone already pressed a button
   }, { threshold: 0.5 });
   eye.observe(svg);
 }
