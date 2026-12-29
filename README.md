@@ -18,17 +18,16 @@ Then open http://localhost:4321/guys-and-pies/.
 ## After each meetup
 
 1. Update the Google Sheet as usual.
-2. Run `Rscript scripts/refresh_data.R`. It lists what the new pies still need. The first run needs `PIE_DB_ID` set, as described at the top of the script.
-3. Add placings to `src/data/results.json`, using the pie ids from `src/data/pies.json`.
-4. Add descriptions, photos and recipes (below).
-5. Run `npm run build`, which also runs the checks, then push to `main`. The site updates itself.
+2. Run `Rscript scripts/refresh_data.R`. It copies the new pies, works out the placings from the voting record and lists what the new pies still need. The first run needs `PIE_DB_ID` and `PIE_VOTES_ID` set, as described at the top of the script.
+3. Add descriptions, photos and recipes (below).
+4. Run `npm run build`, which also runs the checks, then push to `main`. The site updates itself.
 
 ## Where things are
 
 | What | Where |
 | --- | --- |
 | Pies and meetup dates, copied from the sheet | `src/data/pies.json`, `src/data/meetups.json` |
-| Placings and first-choice votes | `src/data/results.json` |
+| Placings and first-choice votes, worked out from the ballots | `src/data/results.json` |
 | Pie descriptions, ingredients, shape and whether it is served hot or cold | `src/content/pies.json` |
 | Baker highlights, baking styles and card stats | `src/content/bakers.json` |
 | Meetup names and themes | `src/content/meetups.json` |
@@ -37,7 +36,7 @@ Then open http://localhost:4321/guys-and-pies/.
 | Recipes, one file each | `src/content/recipes/` |
 | Pie photos, named by pie id | `src/assets/pies/` |
 
-**Placings:** `"tied": true` shows "Tied for 5th". `"pair": true` shows "7th as a pair", for two pies judged together.
+**Placings:** ranked-choice placings go by the round a pie lasted to, then its first choices in that round, then its total support, and pies equal on all three tie. Every pie tied for the fewest first choices goes out together, as the voting record's README says. Meetups 2 and 3 used single votes, and those placings are kept by hand. `"tied": true` shows "Tied for 5th". `"pair": true` shows "7th as a pair", for two pies judged together.
 
 **Photos:** save the photo as `src/assets/pies/<pie id>.jpg`, cropped around the pie, then run `npm run clean-photos`. That makes it square and removes hidden camera data. A pie without a photo shows a drawn one.
 

@@ -1,11 +1,14 @@
-# Refreshes src/data/pies.json and src/data/meetups.json from the pie database.
+# Refreshes src/data/pies.json, src/data/meetups.json and src/data/results.json
+# from the pie database and the voting record.
 # Run from the repo folder:  Rscript scripts/refresh_data.R
 #
-# Set the sheet's id once, in ~/.Renviron, so it stays out of this public repo:
-#   PIE_DB_ID=the-long-id-from-the-sheet-address
+# Set the ids of both sheets once, in ~/.Renviron, so they stay out of this public repo:
+#   PIE_DB_ID=the-long-id-from-the-pie-database-address
+#   PIE_VOTES_ID=the-long-id-from-the-voting-record-address
 #
 # Only the columns named below are ever kept. Notes, Location, Start Time,
-# End Time and the Members tab are never written to a file.
+# End Time and the Members tab are never written to a file. Votes are anonymous,
+# so ballots are only counted here and never written to a file either.
 
 library(jsonlite)
 
@@ -46,6 +49,81 @@ make_meetups <- function(sheet) {
   out[!is.na(out$number) & !is.na(out$date), ]
 }
 
+# Matches a ballot heading to a pie, since they can differ a little:
+# "Beef & Ale" is "Beef & Ale Hand Pies", "Pecan" could be spelled "Pecann"
+match_pie <- function(heading, pies) {
+  norm <- function(x) gsub("[^a-z0-9]", "", tolower(x))
+  h <- norm(heading)
+  p <- norm(pies$pie)
+  hit <- which(p == h)
+  if (length(hit) != 1) hit <- which(startsWith(p, h) | startsWith(h, p))
+  if (length(hit) != 1) {
+    d <- utils::adist(h, p)[1, ]
+    hit <- if (min(d) <= 3 && sum(d == min(d)) == 1) which.min(d) else integer()
+  }
+  if (length(hit) != 1) stop("No single pie matches the ballot heading: ", heading)
+  pies$id[hit]
+}
+
+# One row per ballot and one column per pie, holding 1, 2, 3 or NA
+read_ballots <- function(tab, pies) {
+  heading <- as.character(unlist(tab[1, ]))
+  columns <- setdiff(which(!is.na(heading) & nzchar(heading)), 1)
+  rows <- grep("^Ballot", tab[[1]])
+  ids <- vapply(heading[columns], match_pie, "", pies = pies, USE.NAMES = FALSE)
+  if (anyDuplicated(ids)) stop("Two ballot headings match one pie: ", ids[anyDuplicated(ids)])
+  if (length(left <- setdiff(pies$id, ids))) stop("Not on the ballot: ", paste(left, collapse = ", "))
+  matrix(suppressWarnings(as.integer(as.matrix(tab[rows, columns]))), length(rows), dimnames = list(NULL, ids))
+}
+
+# The club's ranked-choice rule, from the voting record's README:
+# - a pie wins with more than half of the first choices still in play
+# - otherwise every pie tied for the fewest goes out together, unless that would leave
+#   only one, and then the ones with the least total support go out
+# Returns the round each pie lasted to, its first choices in that round and its total support.
+count_votes <- function(ballots) {
+  support <- colSums(!is.na(ballots))
+  out <- data.frame(id = colnames(ballots), round = 0L, first = 0L, support = support, winner = FALSE)
+  active <- colnames(ballots)
+  round <- 0L
+  repeat {
+    round <- round + 1L
+    choice <- apply(ballots[, active, drop = FALSE], 1, function(b) if (all(is.na(b))) NA else active[which.min(b)])
+    first <- table(factor(choice, active))
+    at <- match(active, out$id)
+    out$round[at] <- round
+    out$first[at] <- as.integer(first)
+    lead <- names(first)[first == max(first)]
+    if (max(first) * 2 > sum(first) || length(active) == 1) break
+    last <- active[first == min(first)]
+    if (length(active) - length(last) < 2) last <- last[support[last] == min(support[last])]
+    if (length(last) == length(active)) stop("A full tie for first. Settle it by the Pie Laws and add the placings by hand.")
+    active <- setdiff(active, last)
+  }
+  out$winner[out$id == lead] <- TRUE
+  out
+}
+
+# Placings go by how long a pie lasted, then first choices, then total support.
+# Pies equal on all three tie. Two pies by one baker share the better one's placing.
+make_results <- function(ballots, pies) {
+  count <- count_votes(ballots)
+  score <- count$winner * 1e9 + count$round * 1e6 + count$first * 1e3 + count$support
+  baker <- pies$baker[match(count$id, pies$id)]
+  best <- tapply(score, baker, max)
+  place <- rank(-best, ties.method = "min")
+  opening <- colSums(ballots == 1L, na.rm = TRUE)
+  out <- lapply(seq_along(count$id), function(i) {
+    mine <- place[[baker[i]]]
+    c(list(place = mine),
+      if (sum(place == mine) > 1) list(tied = TRUE),
+      if (sum(baker == baker[i]) > 1) list(pair = TRUE),
+      list(firstChoiceVotes = opening[[count$id[i]]]))
+  })
+  names(out) <- count$id
+  out
+}
+
 save_json <- function(x, file) writeLines(toJSON(x, pretty = TRUE, auto_unbox = TRUE), file, useBytes = TRUE)
 
 report <- function(pies, meetups) {
@@ -56,7 +134,7 @@ report <- function(pies, meetups) {
   show <- function(title, x) if (length(x)) cat("\n", title, "\n", paste0("  ", x, "\n"), sep = "")
   cat(nrow(pies), "pies and", nrow(meetups), "meetups saved.\n")
   show("Needs a description (src/content/pies.json):", setdiff(pies$id, text))
-  show("Needs a placing (src/data/results.json):", setdiff(pies$id[pies$meetup > 1], results))
+  show("Needs a placing (no ballots in the voting record yet):", setdiff(pies$id[pies$meetup > 1], results))
   show("New bakers to add (src/content/bakers.json):", setdiff(pies$baker, bakers))
   show("Meetups to name (src/content/meetups.json):", setdiff(meetups$number, fromJSON("src/content/meetups.json")$number))
   show("Pies that were renamed or removed in the sheet:", setdiff(text, pies$id))
@@ -65,11 +143,21 @@ report <- function(pies, meetups) {
 
 main <- function() {
   db <- Sys.getenv("PIE_DB_ID")
-  if (!nzchar(db)) stop("Set PIE_DB_ID in ~/.Renviron first. See the top of this script.")
+  votes <- Sys.getenv("PIE_VOTES_ID")
+  if (!nzchar(db) || !nzchar(votes)) stop("Set PIE_DB_ID and PIE_VOTES_ID in ~/.Renviron first. See the top of this script.")
   read_tab <- function(tab) as.data.frame(googlesheets4::read_sheet(db, sheet = tab, col_types = "c", .name_repair = "minimal"))
   pies <- make_pies(read_tab("Pies"))
   meetups <- make_meetups(read_tab("Meetings"))
   if (anyDuplicated(pies$id)) stop("Two pies would share an id: ", pies$id[anyDuplicated(pies$id)])
+  # Meetups before ranked choice have no tab in the voting record, so their placings stay as they are
+  results <- fromJSON("src/data/results.json", simplifyVector = FALSE)
+  tabs <- grep("^Meeting [0-9]+$", googlesheets4::sheet_names(votes), value = TRUE)
+  for (tab in tabs) {
+    own <- pies[pies$meetup == as.integer(sub("Meeting ", "", tab)), ]
+    sheet <- as.data.frame(googlesheets4::read_sheet(votes, sheet = tab, col_names = FALSE, col_types = "c", .name_repair = "minimal"))
+    if (nrow(own) && any(grepl("^Ballot", sheet[[1]]))) results[own$id] <- make_results(read_ballots(sheet, own), own)[own$id]
+  }
+  save_json(results[intersect(pies$id, names(results))], "src/data/results.json")
   save_json(pies, "src/data/pies.json")
   save_json(meetups, "src/data/meetups.json")
   report(pies, meetups)

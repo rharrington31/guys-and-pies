@@ -131,18 +131,22 @@
   },
   "05-dan-banoffee": {
     "place": 5,
+    "tied": true,
     "firstChoiceVotes": 0
   },
   "05-pat-savory-pumpkin": {
     "place": 2,
+    "tied": true,
     "firstChoiceVotes": 1
   },
   "05-rob-blueberry-poptart": {
-    "place": 3,
+    "place": 2,
+    "tied": true,
     "firstChoiceVotes": 1
   },
   "05-ryan-french-onion-soup": {
-    "place": 6,
+    "place": 5,
+    "tied": true,
     "firstChoiceVotes": 0
   },
   "05-scott-chicken-pot-pie": {
@@ -150,11 +154,13 @@
     "firstChoiceVotes": 4
   },
   "06-ben-pear-ginger": {
-    "place": 9,
+    "place": 8,
+    "tied": true,
     "firstChoiceVotes": 0
   },
   "06-boris-lemon-meringue": {
     "place": 8,
+    "tied": true,
     "firstChoiceVotes": 0
   },
   "06-dan-sweet-mexican-corn": {
@@ -188,11 +194,11 @@
     "firstChoiceVotes": 1
   },
   "06-ryan-raspberry-brownie-hand-pies": {
-    "place": 4,
+    "place": 3,
     "firstChoiceVotes": 1
   },
   "06-scott-spinach-leek-quiche": {
-    "place": 3,
+    "place": 4,
     "firstChoiceVotes": 1
   },
   "07-ben-pemdas-quiche": {
@@ -259,6 +265,7 @@
   },
   "09-ben-plumble": {
     "place": 6,
+    "tied": true,
     "firstChoiceVotes": 0
   },
   "09-boris-pikachu-empanadas": {
@@ -274,11 +281,13 @@
     "firstChoiceVotes": 0
   },
   "09-jordan-apple": {
-    "place": 7,
+    "place": 6,
+    "tied": true,
     "firstChoiceVotes": 0
   },
   "09-rob-corn-dog": {
-    "place": 5,
+    "place": 4,
+    "tied": true,
     "firstChoiceVotes": 0
   },
   "09-ryan-ube-yuzu": {
@@ -287,18 +296,20 @@
   },
   "09-scott-sweet-potato-shepherds": {
     "place": 4,
+    "tied": true,
     "firstChoiceVotes": 0
   },
   "10-ben-raspberry-lemon-rosemary": {
-    "place": 4,
+    "place": 3,
     "firstChoiceVotes": 2
   },
   "10-boris-vatrushki": {
     "place": 6,
+    "tied": true,
     "firstChoiceVotes": 0
   },
   "10-chris-beef-wellington": {
-    "place": 3,
+    "place": 2,
     "firstChoiceVotes": 2
   },
   "10-dan-pecan": {
@@ -326,11 +337,12 @@
     "firstChoiceVotes": 1
   },
   "10-rob-gingerbread-candy-cane": {
-    "place": 7,
+    "place": 6,
+    "tied": true,
     "firstChoiceVotes": 0
   },
   "10-ryan-charcuterie-hand-pies": {
-    "place": 2,
+    "place": 4,
     "firstChoiceVotes": 1
   },
   "10-scott-bullseye-cheese-pie": {
