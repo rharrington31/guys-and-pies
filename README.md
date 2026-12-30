@@ -55,6 +55,14 @@ Then open http://localhost:4321/guys-and-pies/.
 
 Each pie page ends with a row of up to 12 similar pies: sweet with sweet, savory with savory, sharing at least one `madeWith` tag in `src/content/pies.json`. The same baker's pies come first, then everyone else's, each with the most shared tags first. Ties are mixed up. The code is `similarTo` in `src/lib/site.js`.
 
+## Voting
+
+`/voting/` counts a ranked-choice vote and plays it back on a big screen. It isn't in the menu. Type ballots in one at a time, or paste them from the voting record, then start the race. "Export for the sheet" gives the ballots, and the rounds once the race is over, laid out like a tab of the voting record. Nothing is sent anywhere: ballots are kept only in the browser they were typed into.
+
+It follows the voting record's README. When total support can't break a tie, a coin flip (or a random draw for three or more) picks which pie goes out. `scripts/refresh_data.R` has no draw, so after a meetup decided that way its placings need doing by hand.
+
+Pies are drawn from their names, since there are no photos on the day. The words it knows are in `WORDS` in `src/scripts/voting.js`. Reading and counting ballots is in `src/lib/ranked.js`.
+
 ## The hidden game
 
 Pie Stack opens on the home page when someone types `getting crusty`, or taps the seal in the footer five times quickly. It uses every pie that has a photo, so new pies join by themselves. The code is in `src/components/PieStack.astro` and `src/scripts/pie-stack.js`. Best scores are kept in each player's own browser.
