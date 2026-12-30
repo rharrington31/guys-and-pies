@@ -93,7 +93,7 @@ a:hover { color: var(--navy); }
 .shelf { display: flex; gap: 28px; list-style: none; margin: 0; overflow-x: auto; padding-top: 10px; padding-bottom: 22px; scroll-snap-type: x proximity; scroll-padding-left: var(--edge); scrollbar-width: thin; scrollbar-color: currentColor transparent; }
 .shelf > * { scroll-snap-align: start; }
 .shelf > .pie { flex: 0 0 clamp(168px, 17vw, 232px); min-width: 0; }
-.shelf > .pie h4 { font-size: 23px; }
+.shelf > .pie :is(h3, h4) { font-size: 23px; }
 
 /* baker cards */
 .baker-card { flex: 0 0 292px; position: relative; display: flex; flex-direction: column; background: var(--card); color: var(--navy); padding: 12px; border-radius: 6px; transition: translate 0.25s ease, box-shadow 0.25s ease; }

@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import Plate from '../../components/Plate.astro';
 import Pie from '../../components/Pie.astro';
-import { pies, bakerOf, meetupOf } from '../../lib/site.js';
+import Shelf from '../../components/Shelf.astro';
+import { pies, bakerOf, meetupOf, similarTo } from '../../lib/site.js';
 
 export function getStaticPaths() {
   return pies.map((pie) => ({ params: { slug: pie.id }, props: { pie } }));
@@ -11,10 +12,7 @@ const { pie } = Astro.props;
 const { recipe } = pie;
 const baker = bakerOf(pie);
 const meetup = meetupOf(pie);
-const more = pies
-  .filter((p) => p.id !== pie.id && p.type === pie.type && p.photo && p.madeWith.some((t) => pie.madeWith.includes(t)))
-  .sort((a, b) => (a.medal || 9) - (b.medal || 9))
-  .slice(0, 4);
+const more = similarTo(pie);
 ---
 <Base title={`${pie.name} by ${pie.baker}`} description={pie.description}>
   <div class="content">
@@ -38,7 +36,8 @@ const more = pies
         {recipe.credit && <p class="credit">{baker.first} worked from <a href={recipe.credit.url}>{recipe.credit.text}</a>.</p>}</section>
       <section><h2>How {baker.first} made it</h2><ol>{recipe.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol></section>
     </div>}
-    {more.length > 0 && <section><h2 class="section-title">More like this</h2><div class="grid">{more.map((p) => <Pie pie={p} baker />)}</div></section>}
+    {more.length > 4 && <section class="more"><Shelf label="More like this"><h2 slot="head" class="section-title">More like this</h2>{more.map((p) => <Pie pie={p} baker />)}</Shelf></section>}
+    {more.length > 0 && more.length <= 4 && <section><h2 class="section-title">More like this</h2><div class="grid">{more.map((p) => <Pie pie={p} baker />)}</div></section>}
   </div>
 </Base>
 <style>
@@ -57,5 +56,7 @@ const more = pies
   .cook ol h3 { font-size: 25px; color: var(--navy); margin-bottom: 6px; }
   .cook ol p { font: 400 18px/1.55 var(--body); color: var(--navy); }
   .credit { margin-top: 22px; font-size: 17px; }
+  .more { margin-inline: calc(-1 * var(--edge)); } /* the row runs to both sides of the screen, as on the home page */
+  .more .section-title { margin-bottom: 0; }
   @media (max-width: 760px) { .top, .cook { grid-template-columns: minmax(0, 1fr); } }
 </style>
