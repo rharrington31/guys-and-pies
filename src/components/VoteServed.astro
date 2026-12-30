@@ -16,7 +16,7 @@ const data = single && {
 };
 ---
 {single && (
-  <section class="single-vote" data-single-vote={JSON.stringify(data)}>
+  <section class="single-vote" id="vote" data-single-vote={JSON.stringify(data)}>
     <h2 class="section-title">How the vote went</h2>
     <p class="how">This was before ranked choice, so each vote named one pie and the most votes won. With {cast} votes, each one is 1/{cast} of a pie.</p>
     <div class="stage">

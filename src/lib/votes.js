@@ -78,5 +78,5 @@ export function supportFor(pie, meetup) {
   const when = pie.id === vote.winner ? 'when it won' : out < 0 ? 'at the end' : `when it went out in round ${out + 1}`;
   const some = counted === named ? (named === 1 ? 'It was' : `${named === 2 ? 'Both' : `All ${named}`} were`) : `${counted} of those ${counted === 1 ? 'was' : 'were'}`;
   const note = counted ? `${some} counting ${when}.` : `Nobody’s first choice${last ? ', so it went out in round 1' : ''}.`;
-  return { ranked: true, named, rows, title: named ? `On ${named} of the ${vote.cast} ballots` : 'No votes this time', note: named ? note : '' };
+  return { named, rows, title: named ? `On ${named} of the ${vote.cast} ballots` : 'No votes this time', note: named ? note : '' };
 }

@@ -17,7 +17,7 @@ const slice = 'M0 14L-6 1Q0 -2 6 1z';
   {rows.some((r) => r.on) && <span><svg viewBox="-7 -2 14 17"><path class="on" d={slice} /></svg> counted</span>}
   <span><svg viewBox="-7 -2 14 17"><path class="off" d={slice} /></svg> ranked, but not counted</span>
 </p>}
-{support.ranked && <p class="link"><a href={`${meetup.href}#vote`}>See how the vote went</a></p>}
+<p class="link"><a href={`${meetup.href}#vote`}>See how the vote went</a></p>
 <style>
   .on { fill: var(--brick); stroke: var(--brick); stroke-width: 1.5; stroke-linejoin: round; }
   .off { fill: none; stroke: var(--brick); stroke-width: 1.5; stroke-linejoin: round; }
