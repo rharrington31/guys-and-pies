@@ -169,16 +169,5 @@
     "A voting option wins if it receives either a majority or plurality of votes",
     "Tiebreaker if tie between exactly 2 options: flip a coin",
     "Tiebreaker if tie between 3 or more options: random number generator"
-  ],
-  "onHomePage": [
-    1,
-    2,
-    3,
-    4,
-    8,
-    11,
-    14,
-    15,
-    17
   ]
 }

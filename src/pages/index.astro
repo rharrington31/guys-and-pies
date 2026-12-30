@@ -14,8 +14,9 @@ import laws from '../content/pie-laws.json';
 const row = (type) => pies
   .filter((p) => p.type === type && p.photo)
   .sort((a, b) => !!b.recipe - !!a.recipe || (a.medal || 9) - (b.medal || 9) || b.meetup - a.meetup);
-const picked = laws.onHomePage.map((n) => laws.laws.find((l) => l.number === n));
-const firstSentence = (text) => text.split('. ')[0].replace(/\.$/, '') + '.';
+// The first three laws; the fourth card links to the rest. Law 0 only points to the voting procedure.
+const firstLaws = laws.laws.filter((l) => l.number > 0).slice(0, 3);
+const firstSentence = (text) => text.split(/(?<=\.”?) /)[0];
 ---
 <Base description="Pies, bakers and results from Guys & Pies, getting crusty since 2024.">
   <Hero />
@@ -51,16 +52,21 @@ const firstSentence = (text) => text.split('. ')[0].replace(/\.$/, '') + '.';
   </section>
 
   <section class="laws on-dark">
-    <Shelf label="Pie Laws">
-      <Fragment slot="head"><h2>Pie Laws</h2><p class="lede">{laws.mission}</p></Fragment>
-      {picked.map((l) => (
-        <article class="law">
-          <span class="number" style={`background-image: url(${url('/plate.svg')})`}>{l.number}</span>
-          <h3>{l.title}</h3><p>{firstSentence(l.text[0])}</p>
-        </article>
-      ))}
-    </Shelf>
-    <div class="edge"><a class="pill light" href={url('/pie-laws/')}>Read all the Pie Laws</a></div>
+    <div class="edge">
+      <h2>Pie Laws</h2><p class="lede">{laws.mission}</p>
+      <div class="law-cards">
+        {firstLaws.map((l) => (
+          <article class="law">
+            <span class="number" style={`background-image: url(${url('/plate.svg')})`}>{l.number}</span>
+            <div><h3>{l.title}</h3><p>{firstSentence(l.text[0])}</p></div>
+          </article>
+        ))}
+        <a class="law all" href={url('/pie-laws/')}>
+          <span class="number" style={`background-image: url(${url('/plate.svg')})`}><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"></path></svg></span>
+          <h3>Read all the Pie Laws</h3>
+        </a>
+      </div>
+    </div>
   </section>
 
   <PieStack />
@@ -72,13 +78,25 @@ const firstSentence = (text) => text.split('. ')[0].replace(/\.$/, '') + '.';
   .row { margin-bottom: 44px; }
   .bakers { background: var(--gold); }
   .bakers :global(.shelf) { gap: 24px; }
-  .meetups :global(.shelf), .laws :global(.shelf) { gap: 18px; }
+  .meetups :global(.shelf) { gap: 18px; }
   .next { margin-bottom: 44px; }
   .next > div { background: var(--navy); color: var(--cream); border-radius: 6px; padding: 32px clamp(22px, 3vw, 44px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 14px 48px; align-items: center; }
   .next h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.1; }
   .laws { background: var(--navy); color: var(--cream); }
-  .law { flex: 0 0 290px; background: var(--card); color: var(--navy); border-radius: 6px; padding: 24px; }
+  .law-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 32px; }
+  .law { background: var(--card); color: var(--navy); border-radius: 6px; padding: 24px; }
   .law h3 { font-size: 27px; margin-bottom: 8px; }
   .law p { font-size: 17px; }
   .number { display: flex; align-items: center; justify-content: center; width: 92px; height: 92px; margin-bottom: 18px; background-size: cover; color: var(--brick); font: 700 36px/1 var(--display); }
+  .law.all { background: var(--gold); text-decoration: none; }
+  .law.all h3 { text-wrap: balance; }
+  .law.all:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+  @media (max-width: 1080px) { .law-cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) {
+    .law-cards { grid-template-columns: 1fr; gap: 14px; }
+    .law { display: flex; align-items: center; gap: 18px; padding: 20px; }
+    .number { flex: none; width: 68px; height: 68px; margin-bottom: 0; font-size: 27px; }
+    .law h3 { font-size: 24px; margin-bottom: 4px; }
+    .law.all h3 { margin-bottom: 0; }
+  }
 </style>
