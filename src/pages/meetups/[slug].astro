@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Strip from '../../components/Strip.astro';
 import Pie from '../../components/Pie.astro';
 import VoteRounds from '../../components/VoteRounds.astro';
+import VoteServed from '../../components/VoteServed.astro';
 import { meetups, url } from '../../lib/site.js';
 
 export function getStaticPaths() {
@@ -33,6 +34,7 @@ const all = { href: url('/#meetups'), theme: 'All meetups' };
       <div class="grid">{rest.map((p) => <Pie pie={p} result={p.result} baker description />)}</div>
     </section>
     <VoteRounds meetup={m} />
+    <VoteServed meetup={m} />
     <nav class="next-prev" aria-label="More meetups">
       <a href={(before ?? all).href}><small>{before ? 'Earlier meetup' : 'Back to'}</small>{(before ?? all).theme}</a>
       <a href={(after ?? all).href}><small>{after ? 'Later meetup' : 'Back to'}</small>{(after ?? all).theme}</a>

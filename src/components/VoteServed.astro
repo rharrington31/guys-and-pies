@@ -1,0 +1,67 @@
+---
+// The vote before ranked choice, when each vote named one pie: a pie with one slice per vote is dealt out to the plates.
+import { getImage } from 'astro:assets';
+import { url } from '../lib/site.js';
+const { meetup } = Astro.props;
+const RANKED_SINCE = 4; // the first meetup with ranked choice, drawn by VoteRounds
+const single = meetup.winner && meetup.number < RANKED_SINCE;
+const photo = async (p, width) => (p.photo ? (await getImage({ src: p.photo, width })).src : url(`/pie-${p.type}.svg`));
+const order = [...meetup.pies].sort((a, b) => b.firstChoiceVotes - a.firstChoiceVotes || a.place - b.place);
+const cast = order.reduce((n, p) => n + p.firstChoiceVotes, 0);
+const voted = order.filter((p) => p.firstChoiceVotes);
+const others = single ? await Promise.all(order.filter((p) => !p.firstChoiceVotes).map(async (p) => ({ name: p.name, small: await photo(p, 160) }))) : [];
+const data = single && {
+  cast, winner: meetup.winner.id, plate: url('/plate.svg'), best: url('/plate-winner.svg'),
+  plates: await Promise.all(voted.map(async (p) => ({ id: p.id, name: p.name, votes: p.firstChoiceVotes, photo: await photo(p, 320) }))),
+};
+---
+{single && (
+  <section class="single-vote" data-single-vote={JSON.stringify(data)}>
+    <h2 class="section-title">How the vote went</h2>
+    <p class="how">This was before ranked choice, so each vote named one pie and the most votes won. With {cast} votes, each one is 1/{cast} of a pie.</p>
+    <div class="stage">
+      <svg class="table" aria-hidden="true"></svg>
+      <div class="end">
+        <button type="button" class="pill" aria-label="Play" hidden><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" /></svg></button>
+        <p>{meetup.winner.name} won with {meetup.winner.firstChoiceVotes} of the {cast} votes. That’s World’s Best Pie.</p>
+      </div>
+    </div>
+    <div class="tip" aria-hidden="true" hidden></div>
+    <div class="sr-only"><table>
+      <caption>Votes for each pie</caption>
+      <thead><tr><th>Pie</th><th>Votes</th></tr></thead>
+      <tbody>{voted.map((p) => <tr><th>{p.name}</th><td>{p.firstChoiceVotes}</td></tr>)}</tbody>
+    </table></div>
+    {others.length > 0 && <div class="others">
+      <h3>Also on the table</h3>
+      <ul>{others.map((p) => <li><img src={p.small} alt="" width="64" height="64" loading="lazy" /><strong>{p.name}</strong></li>)}</ul>
+    </div>}
+  </section>
+)}
+<style>
+  .single-vote { position: relative; overflow-x: clip; margin-inline: -14px; padding-inline: 14px; }
+  .how { max-width: 40em; margin: -14px 0 24px; }
+  .table { display: block; width: 100%; overflow: visible; }
+  .table :global(text) { fill: var(--navy); font-family: var(--body); }
+  .table :global(.big) { fill: var(--cream); font-family: var(--display); font-weight: 700; }
+  .end { display: flex; align-items: center; gap: 16px; min-height: 52px; margin-top: 22px; font-size: 19px; }
+  .pill { flex: none; width: 52px; height: 52px; padding: 0; display: grid; place-items: center; border: 2px solid var(--navy); border-radius: 26px; }
+  .pill svg { fill: currentColor; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .pill[aria-label='Play it again'] svg { fill: none; }
+  .tip { position: absolute; z-index: 3; pointer-events: none; width: max-content; max-width: 260px; padding: 12px 16px; border-radius: 6px; background: var(--navy); color: var(--cream); font-size: 15px; }
+  .tip :global(strong) { display: block; margin-bottom: 4px; font: 700 19px/1.15 var(--display); }
+  .others { margin-top: 30px; padding-top: 24px; border-top: 2px solid var(--navy); }
+  .others h3 { font-size: 26px; margin-bottom: 18px; }
+  .others ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px 28px; }
+  .others li { display: flex; gap: 14px; align-items: center; line-height: 1.2; }
+  .others img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; }
+  @media (max-width: 760px) { /* the button comes before the pies, as on the ranked-choice pages */
+    .stage { display: flex; flex-direction: column; }
+    .end { order: -1; min-height: 84px; margin: 0 0 14px; font-size: 18px; } /* room for three lines, so the pies stay put when the words change */
+    .pill { width: 44px; height: 44px; min-height: 0; }
+  }
+</style>
+<script>
+  import { serveVote } from '../scripts/vote-served.js';
+  for (const box of document.querySelectorAll<HTMLElement>('[data-single-vote]')) serveVote(box);
+</script>

@@ -37,7 +37,7 @@ Then open http://localhost:4321/guys-and-pies/.
 | Recipes, one file each | `src/content/recipes/` |
 | Pie photos, named by pie id | `src/assets/pies/` |
 
-**Placings:** ranked-choice placings go by the round a pie lasted to, then its first choices in that round, then its total support, and pies equal on all three tie. Every pie tied for the fewest first choices goes out together, as the voting record's README says. Meetups 2 and 3 used single votes, and those placings are kept by hand. `"tied": true` shows "Tied for 5th". `"pair": true` shows "7th as a pair", for two pies judged together.
+**Placings:** ranked-choice placings go by the round a pie lasted to, then its first choices in that round, then its total support, and pies equal on all three tie. Every pie tied for the fewest first choices goes out together, as the voting record's README says. Meetups 2 and 3 used single votes, and those placings and vote counts are kept by hand; their pages deal the votes out from one pie (`VoteServed.astro`). `"tied": true` shows "Tied for 5th". `"pair": true` shows "7th as a pair", for two pies judged together.
 
 **Stories:** every pie has its own page. Add `"story": "..."` to a pie in `src/content/pies.json` for a line or two about where it came from. A pie without one still gets a page.
 
