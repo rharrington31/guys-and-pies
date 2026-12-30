@@ -389,6 +389,6 @@ export function drawVote(box) {
     if (!seen.some((s) => s.isIntersecting)) return;
     eye.disconnect();
     if (last > 0 && !still.matches && run === loaded) play(); // unless someone already pressed a button
-  }, { threshold: 0.5 });
+  }, { threshold: matchMedia('(max-width: 760px)').matches ? 0.3 : 0.5 }); // on a phone the pies are taller than the screen
   eye.observe(svg);
 }
