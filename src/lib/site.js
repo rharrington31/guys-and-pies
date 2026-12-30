@@ -114,7 +114,7 @@ export const bakerOf = (pie) => bakers.find((b) => b.name === pie.baker);
 export const meetupOf = (pie) => meetups.find((m) => m.number === pie.meetup);
 export const winners = [...meetups].reverse().map((m) => m.winner).filter(Boolean);
 
-// "More like this": sweet with sweet and savory with savory, most shared "made with" tags first.
+// "More like this": sweet with sweet and savory with savory, most shared "made with" tags first, 12 at most.
 // Ties are shuffled differently for each pie, so no pie leads everywhere, but stay the same between builds.
 const shuffle = (text) => {
   let h = 2166136261;
@@ -128,6 +128,7 @@ export const similarTo = (pie) => pies
   .map((p) => ({ p, shared: p.madeWith.filter((t) => pie.madeWith.includes(t)).length, turn: shuffle(`${pie.id} ${p.id}`) }))
   .filter(({ shared }) => shared)
   .sort((a, b) => b.shared - a.shared || a.turn - b.turn)
+  .slice(0, 12)
   .map(({ p }) => p);
 
 // The hidden Pie Stack game uses every pie with a photo. The picture sheet and the names share this order.

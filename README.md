@@ -51,7 +51,7 @@ Then open http://localhost:4321/guys-and-pies/.
 
 ## More like this
 
-Each pie page ends with a row of similar pies: sweet with sweet, savory with savory, and the most shared `madeWith` tags in `src/content/pies.json` first. Ties are mixed up. The code is `similarTo` in `src/lib/site.js`.
+Each pie page ends with a row of up to 12 similar pies: sweet with sweet, savory with savory, and the most shared `madeWith` tags in `src/content/pies.json` first. Ties are mixed up. The code is `similarTo` in `src/lib/site.js`.
 
 ## The hidden game
 
