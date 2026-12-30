@@ -55,3 +55,28 @@ export function votesFor(meetup) {
   const order = [...meetup.pies].sort((a, b) => first(b) - first(a) || a.place - b.place);
   return { cast: vote.votes, live, say, server, tracks, ballots, support: vote.support, plates: order.filter(first), others: order.filter((p) => !first(p)).sort((a, b) => total(b) - total(a)), outs: vote.rounds.map((r) => r.out ?? []), winner: meetup.winner.id };
 }
+
+// The support one pie got, for its own page. Marks are 'on' when the vote was counting for the pie
+// at the end, or in the round the pie went out, as on the meetup page.
+export function supportFor(pie, meetup) {
+  const vote = votesFor(meetup);
+  if (!vote) {
+    const cast = meetup.pies.reduce((n, p) => n + p.firstChoiceVotes, 0);
+    if (!cast) return null; // no vote at this meetup
+    const n = pie.firstChoiceVotes;
+    return { named: n, rows: [{ on: n, off: 0 }], title: n ? `${n} of the ${cast} votes` : 'No votes this time', note: n ? 'Each vote named one pie.' : '' };
+  }
+  const last = vote.live.length - 1;
+  const out = vote.outs.findIndex((o) => o.includes(pie.id));
+  const end = out < 0 ? last : out;
+  const rows = vote.support[pie.id].map((n, c) => {
+    const on = vote.tracks.filter((t) => t[end]?.[0] === pie.id && t[end][1] === c + 1).length;
+    return { label: ['1st', '2nd', '3rd'][c], on, off: n - on };
+  });
+  const named = vote.support[pie.id].reduce((a, b) => a + b);
+  const counted = rows.reduce((n, r) => n + r.on, 0);
+  const when = pie.id === vote.winner ? 'when it won' : out < 0 ? 'at the end' : `when it went out in round ${out + 1}`;
+  const some = counted === named ? (named === 1 ? 'It was' : `${named === 2 ? 'Both' : `All ${named}`} were`) : `${counted} of those ${counted === 1 ? 'was' : 'were'}`;
+  const note = counted ? `${some} counting ${when}.` : `Nobody’s first choice${last ? ', so it went out in round 1' : ''}.`;
+  return { ranked: true, named, rows, title: named ? `On ${named} of the ${vote.cast} ballots` : 'No votes this time', note: named ? note : '' };
+}

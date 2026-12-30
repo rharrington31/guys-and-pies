@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import Plate from '../../components/Plate.astro';
 import Pie from '../../components/Pie.astro';
 import Shelf from '../../components/Shelf.astro';
+import Support from '../../components/Support.astro';
+import { supportFor } from '../../lib/votes.js';
 import { pies, bakerOf, meetupOf, similarTo } from '../../lib/site.js';
 
 export function getStaticPaths() {
@@ -13,6 +15,7 @@ const { recipe } = pie;
 const baker = bakerOf(pie);
 const meetup = meetupOf(pie);
 const more = similarTo(pie);
+const support = supportFor(pie, meetup);
 ---
 <Base title={`${pie.name} by ${pie.baker}`} description={pie.description}>
   <div class="content">
@@ -26,6 +29,7 @@ const more = similarTo(pie);
           <dt>Baker</dt><dd><a href={baker.href}>{pie.baker}</a></dd>
           <dt>Meetup</dt><dd><a href={meetup.href}>{meetup.theme}</a>, {meetup.shortDate}</dd>
           {pie.result && <><dt>Result</dt><dd>{pie.result}</dd></>}
+          {support && <><dt>Support</dt><dd><Support support={support} meetup={meetup} /></dd></>}
           {recipe && <><dt>Bake</dt><dd>{recipe.bake}</dd></>}
           {recipe?.serves && <><dt>Serves</dt><dd>{recipe.serves}</dd></>}
         </dl>

@@ -16,7 +16,7 @@ const choices = ['1st', '2nd', '3rd'];
 const rounds = vote?.say.length;
 ---
 {vote && (
-  <section class="vote" data-vote={JSON.stringify(data)}>
+  <section class="vote" id="vote" data-vote={JSON.stringify(data)}>
     <h2 class="section-title">How the vote went</h2>
     <p class="how">Everyone ranks up to three pies. With {vote.cast} votes, each one is 1/{vote.cast} of a pie. When a pie goes out, its slices move to those voters’ next choice. The pie server marks half of the votes still counting, and the first pie to pass it wins.</p>
     <div class="stage">

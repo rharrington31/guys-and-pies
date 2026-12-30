@@ -41,6 +41,8 @@ Then open http://localhost:4321/guys-and-pies/.
 
 **Stories:** every pie has its own page. Add `"story": "..."` to a pie in `src/content/pies.json` for a line or two about where it came from. A pie without one still gets a page.
 
+**Support:** each pie page shows the votes that pie got, worked out from the same ballots by `supportFor` in `src/lib/votes.js`. Meetups 2 and 3 show single votes, and a meetup with no vote shows nothing.
+
 **Photos:** save the photo as `src/assets/pies/<pie id>.jpg`, cropped around the pie, then run `npm run clean-photos`. That makes it square and removes hidden camera data. A pie without a photo shows a drawn one.
 
 **Recipes:** copy `src/content/recipes/sweet-mexican-corn.md`, set `pie` to the pie's id and fill it in. With `draft: true` it appears only in `npm run dev`. Remove that line when the recipe is finished, and it appears on the pie's page.

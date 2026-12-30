@@ -1,0 +1,35 @@
+---
+// How many votes a pie got, for the facts on its own page
+const { support, meetup } = Astro.props;
+const { rows, named } = support;
+const total = (r) => r.on + r.off;
+const say = (r) => `${total(r)}${r.off ? `, ${r.on} counted` : ''}`;
+const slice = 'M0 14L-6 1Q0 -2 6 1z';
+---
+<p>{support.title}</p>
+{named > 0 && <ul>{rows.map((r) => <li>
+  {r.label && <b>{r.label}</b>}
+  <span class="sr-only">{say(r)}</span>
+  <span class="marks" aria-hidden="true">{Array.from({ length: total(r) }, (_, k) => <svg viewBox="-7 -2 14 17"><path class={k < r.on ? 'on' : 'off'} d={slice} /></svg>)}{total(r) === 0 && <i>0</i>}</span>
+</li>)}</ul>}
+{support.note && <p class="note">{support.note}</p>}
+{rows.some((r) => r.off) && <p class="key" aria-hidden="true">
+  {rows.some((r) => r.on) && <span><svg viewBox="-7 -2 14 17"><path class="on" d={slice} /></svg> counted</span>}
+  <span><svg viewBox="-7 -2 14 17"><path class="off" d={slice} /></svg> ranked, but not counted</span>
+</p>}
+{support.ranked && <p class="link"><a href={`${meetup.href}#vote`}>See how the vote went</a></p>}
+<style>
+  .on { fill: var(--brick); stroke: var(--brick); stroke-width: 1.5; stroke-linejoin: round; }
+  .off { fill: none; stroke: var(--brick); stroke-width: 1.5; stroke-linejoin: round; }
+  ul { list-style: none; padding: 0; margin: 8px 0 0; }
+  li { display: flex; align-items: center; min-height: 26px; }
+  li b { width: 42px; font-weight: 600; font-size: 16px; }
+  .marks { display: flex; gap: 4px; }
+  .marks svg { width: 18px; height: 22px; }
+  i { font-style: normal; opacity: 0.6; font-size: 16px; }
+  .note { margin-top: 8px; font-size: 16px; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; font-size: 15px; }
+  .key span { display: flex; align-items: center; gap: 6px; }
+  .key svg { width: 14px; height: 17px; }
+  .link { margin-top: 8px; }
+</style>
